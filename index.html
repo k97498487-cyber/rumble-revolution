@@ -83,6 +83,31 @@
   @keyframes logoIn { from { opacity: 0; transform: translateY(18px) scale(.85); } to { opacity: 1; transform: none; } }
   @keyframes crownIn { from { opacity: 0; transform: translateY(-14px) scale(.6); } to { opacity: 1; transform: none; } }
 
+  /* ===== ЗАСТАВКА-ФОТО ===== */
+  #screen-load {
+    padding: 0;
+    background: url('4fe6e6b2-3517-47b1-94a1-740bdaeca46d.jpg') center / cover no-repeat;
+  }
+  .load-cover {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
+    background: linear-gradient(180deg, transparent, rgba(12,5,26,.95) 50%);
+  }
+  .load-ui { position: absolute; left: 0; right: 0; bottom: 6%; }
+  .load-track {
+    width: min(300px, 76vw); height: 20px; margin: 0 auto;
+    background: rgba(0,0,0,.45); border-radius: 12px;
+    border: 2px solid rgba(255,255,255,.18);
+    box-shadow: inset 0 3px 8px rgba(0,0,0,.5);
+    overflow: hidden;
+  }
+  .load-fill {
+    height: 100%; width: 0%; border-radius: 10px;
+    background: linear-gradient(90deg, #ffd23e, #ff9d00);
+    box-shadow: 0 0 14px rgba(255,180,40,.8);
+    transition: width .3s ease;
+  }
+  .load-percent { margin-top: 12px; font-size: 14px; font-weight: 800; color: #ffe9b0; letter-spacing: 1px; text-shadow: 0 2px 6px rgba(0,0,0,.8); }
+
   /* ===== КНОПКИ ===== */
   .btn {
     display: flex; align-items: center; justify-content: center; gap: 12px;
@@ -128,29 +153,6 @@
     margin-top: 18px; color: #b7a6e6; font-size: 13px; font-weight: 600;
   }
   .login-note svg { width: 16px; height: 16px; flex-shrink: 0; }
-
-  /* ===== ЗАГРУЗКА ===== */
-  .load-ring {
-    width: 74px; height: 74px; margin: 46px auto 22px;
-    border: 5px solid rgba(255,255,255,.12);
-    border-top-color: #ffd23e; border-radius: 50%;
-    animation: spin 1s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .load-track {
-    width: min(300px, 76vw); height: 20px; margin: 0 auto;
-    background: rgba(0,0,0,.45); border-radius: 12px;
-    border: 2px solid rgba(255,255,255,.18);
-    box-shadow: inset 0 3px 8px rgba(0,0,0,.5);
-    overflow: hidden;
-  }
-  .load-fill {
-    height: 100%; width: 0%; border-radius: 10px;
-    background: linear-gradient(90deg, #ffd23e, #ff9d00);
-    box-shadow: 0 0 14px rgba(255,180,40,.8);
-    transition: width .3s ease;
-  }
-  .load-percent { margin-top: 12px; font-size: 14px; font-weight: 800; color: #d9c8ff; letter-spacing: 1px; }
 
   /* ===== ПРОФИЛЬ ===== */
   .profile-card {
@@ -348,9 +350,7 @@
   .result-title { font-size: 40px; font-weight: 900; font-style: italic; margin: 18px 0 10px; text-shadow: 0 4px 0 rgba(0,0,0,.35); }
   .win { color: #ffd23e; }
   .lose { color: #ff8a80; }
-  .result-sub {
-    display: flex; gap: 14px; margin-bottom: 26px;
-  }
+  .result-sub { display: flex; gap: 14px; margin-bottom: 26px; }
   .reward-pill {
     display: flex; align-items: center; gap: 8px;
     background: rgba(10,4,24,.85); border: 2px solid rgba(255,255,255,.22);
@@ -381,20 +381,13 @@
 
 <div class="world"></div>
 
-<!-- ЗАГРУЗКА -->
+<!-- ЗАГРУЗКА (твоя заставка-фото) -->
 <div id="screen-load" class="screen active">
-  <div class="logo-wrap in">
-    <svg class="logo-crown" viewBox="0 0 60 44" fill="none">
-      <path d="M6 38 L2 12 L18 24 L30 4 L42 24 L58 12 L54 38 Z" fill="url(#cg)" stroke="#7c3a00" stroke-width="2.5" stroke-linejoin="round"/>
-      <circle cx="30" cy="30" r="3.5" fill="#ff5c5c"/>
-      <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="44"><stop stop-color="#ffe27a"/><stop offset="1" stop-color="#ff9d00"/></linearGradient></defs>
-    </svg>
-    <div class="logo-main">RUMBLE</div>
-    <div class="logo-sub">REVOLUTION</div>
+  <div class="load-cover"></div>
+  <div class="load-ui">
+    <div class="load-track"><div class="load-fill" id="load-fill"></div></div>
+    <div class="load-percent" id="load-percent">ЗАГРУЗКА АРЕНЫ… 0%</div>
   </div>
-  <div class="load-ring"></div>
-  <div class="load-track"><div class="load-fill" id="load-fill"></div></div>
-  <div class="load-percent" id="load-percent">ЗАГРУЗКА АРЕНЫ… 0%</div>
 </div>
 
 <!-- ВХОД -->
@@ -583,8 +576,6 @@
   }
 
   let me = { uid: null, nickname: '', coins: 0, gems: 0, level: 1, trophies: 0 };
-  let ready = false;      // профиль загружен
-  let loaded = false;     // экран загрузки отработал
   let botTimer = null, tickTimer = null;
 
   // ===== ЗАГРУЗКА =====
@@ -595,12 +586,11 @@
     $('load-percent').textContent = 'ЗАГРУЗКА АРЕНЫ… ' + Math.floor(p) + '%';
     if (p >= 100) {
       clearInterval(loadTimer);
-      setTimeout(() => { loaded = true; enterGame(); }, 350);
+      setTimeout(() => enterGame(), 350);
     }
   }, 90);
 
   function enterGame() {
-    if (!loaded) return;
     if (!me.uid) { show('screen-login'); return; }
     renderMenu();
     show('screen-menu');
@@ -758,7 +748,6 @@
   auth.onAuthStateChanged(async user => {
     if (!user) {
       me = { uid: null, nickname: '', coins: 0, gems: 0, level: 1, trophies: 0 };
-      ready = true;
       enterGame();
       return;
     }
@@ -780,7 +769,6 @@
         coins: data.coins || 0, gems: data.gems || 0,
         level: data.level || 1, trophies: data.trophies || 0
       };
-      ready = true;
       enterGame();
     } catch (e) {
       toast('Ошибка базы: ' + (e.code || ''), true);
