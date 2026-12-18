@@ -130,11 +130,14 @@ button {
  font-size:21px;
 }
 
+/* ЗАСТАВКА — твоя фотография + затемнение */
 #loading {
  z-index:100;
  display:grid;
  place-items:center;
- background:radial-gradient(ellipse at center,#563486,#120b21 70%);
+ background:
+  linear-gradient(180deg,#100b20b0 0%,#100b2060 40%,#100b20f2 100%),
+  url('4fe6e6b2-3517-47b1-94a1-740bdaeca46d.jpg') center / cover no-repeat;
 }
 
 .load-content {
@@ -629,7 +632,11 @@ button {
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
-<!-- Three.js --><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"></script>'use strict';
+<!-- Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"></script>
+
+<script>
+'use strict';
 
 const $ = id => document.getElementById(id);
 
@@ -755,6 +762,7 @@ async function loadPlayer(user) {
  } catch(error) {
   console.error(error);
   toast('Ошибка загрузки профиля');
+  show('login');
  }
 }
 
@@ -923,9 +931,13 @@ const pageTemplates = {
    <button class="secondary" disabled>СКОРО</button>
   </article>
  </div>
- `,
+ `
+};
 
- profilePage: `
+function buildPageHTML(page) {
+
+ if(page === 'profilePage') {
+  return `
  <h1>ПРОФИЛЬ</h1>
  <p class="page-description">
  Информация о твоём бойце.
@@ -958,8 +970,11 @@ const pageTemplates = {
  <button class="secondary" onclick="changeNickname()">
  ИЗМЕНИТЬ НИК
  </button>
- `
-};
+ `;
+ }
+
+ return pageTemplates[page] || '';
+}
 
 function openPage(page) {
 
@@ -968,7 +983,7 @@ function openPage(page) {
   return;
  }
 
- pageContent.innerHTML = pageTemplates[page] || '';
+ pageContent.innerHTML = buildPageHTML(page);
 
  show('pages');
 
@@ -1016,6 +1031,8 @@ function changeNickname() {
  }
 }
 
+$('playButton').onclick = () => startBattle();
+
 // ------------------------------
 // 3D NEX
 // ------------------------------
@@ -1024,7 +1041,7 @@ let nex = null;
 let nexRenderer = null;
 let nexScene = null;
 let nexCamera = null;
-let nexClock = new THREE.Clock();
+let nexClock = window.THREE ? new THREE.Clock() : null;
 
 function initNex() {
 
@@ -1063,7 +1080,9 @@ function initNex() {
  );
 
  light.position.set(4,5,5);
- nexScene.add(light);const rim = new THREE.PointLight(
+ nexScene.add(light);
+
+ const rim = new THREE.PointLight(
   0x9955ff,
   3,
   10
@@ -1112,7 +1131,6 @@ function initNex() {
   );
 
   mesh.position.set(x,y,z);
-  mesh.scale.set(1,1,1);
 
   nex.add(mesh);
 
@@ -1233,7 +1251,7 @@ function initNex() {
 
   requestAnimationFrame(animate);
 
-  const t = nexClock.getElapsedTime();
+  const t = nexClock ? nexClock.getElapsedTime() : 0;
 
   nex.position.y = -.12 + Math.sin(t*1.6)*.035;
 
@@ -1280,13 +1298,12 @@ const loadingTimer = setInterval(() => {
 
 },100);
 
-// ------------------------------
-// ГОТОВО
-// ------------------------------
-
 window.openPage = openPage;
 window.initNex = initNex;
-window.me = me;// ==========================================
+</script>
+
+<script>
+// ==========================================
 // RUMBLE REVOLUTION — BATTLE ENGINE
 // ==========================================
 
@@ -1577,6 +1594,9 @@ function createBattleScreen() {
   screen.style.display = 'none';
   show('menu');
  };
+
+ // Джойстик подключается сразу после создания экрана
+ setupBattleControls();
 }
 
 // ==========================================
@@ -1709,7 +1729,9 @@ function makeBattleFighter(mainColor,skinColor) {
  const main = new THREE.MeshStandardMaterial({
   color:mainColor,
   roughness:.4
- });const skin = new THREE.MeshStandardMaterial({
+ });
+
+ const skin = new THREE.MeshStandardMaterial({
   color:skinColor
  });
 
@@ -1810,8 +1832,6 @@ const movement = {
  y:0
 };
 
-const pad = document.getElementById('movePad');
-
 function setupBattleControls() {
 
  const movePad=$('movePad');
@@ -1860,8 +1880,6 @@ function setupBattleControls() {
  movePad.addEventListener('pointercancel',reset);
 
 }
-
-setupBattleControls();
 
 // ==========================================
 // АТАКИ
@@ -1920,7 +1938,8 @@ function battleSuper() {
  );
 
  if(distance>5) {
-  toast('Слишком далеко!');updateBattleHUD();
+  toast('Слишком далеко!');
+  updateBattleHUD();
   return;
  }
 
@@ -2080,14 +2099,14 @@ async function finishBattle(won) {
  }
 }
 
-// ==========================================
-// ПОДКЛЮЧЕНИЕ К МЕНЮ
-// ==========================================
-
 window.startBattle=startBattle;
 window.battleAttack=battleAttack;
 window.battleSuper=battleSuper;
-window.finishBattle=finishBattle;// ==========================================
+window.finishBattle=finishBattle;
+</script>
+
+<script>
+// ==========================================
 // RUMBLE REVOLUTION — DEVELOPER PANEL
 // ==========================================
 
@@ -2312,7 +2331,8 @@ function createAdminPanel() {
     </button>
     <button class="admin-tab" data-admin="balance">
      Баланс
-    </button><button class="admin-tab" data-admin="announcement">
+    </button>
+    <button class="admin-tab" data-admin="announcement">
      Объявление
     </button>
     <button class="admin-tab" data-admin="settings">
@@ -2495,7 +2515,8 @@ function renderAdmin(section) {
     <select class="admin-input" id="newProductType">
      <option>Скин</option>
      <option>Эффект</option>
-     <option>Аксессуар</option></select>
+     <option>Аксессуар</option>
+    </select>
 
     <button class="admin-action" id="addProduct">
      ДОБАВИТЬ ПРЕДМЕТ
@@ -2669,12 +2690,12 @@ function renderAdmin(section) {
 }
 
 // ==========================================
-// ПОДКЛЮЧЕНИЕ НАГРАД К БАЛАНСУ
+// НАГРАДЫ С УЧЁТОМ БАЛАНСА ИЗ ПАНЕЛИ
 // ==========================================
 
-const originalFinishBattle=finishBattle;
+const originalFinishBattle = finishBattle;
 
-finishBattle=async function(won) {
+finishBattle = async function(won) {
 
  if(Battle.over) return;
 
@@ -2685,7 +2706,9 @@ finishBattle=async function(won) {
  Battle.trophiesReward=won?RRAdmin.config.battleTrophies:0;
 
  $('resultTitle').textContent=
-  won?'ПОБЕДА!':'ПОРАЖЕНИЕ';$('resultDescription').textContent=
+  won?'ПОБЕДА!':'ПОРАЖЕНИЕ';
+
+ $('resultDescription').textContent=
   won?'NEX одержал победу на арене!':
       'В этот раз победил соперник. Попробуй ещё раз!';
 
@@ -2712,22 +2735,18 @@ finishBattle=async function(won) {
  }
 };
 
+window.originalFinishBattle = originalFinishBattle;
+
 // ==========================================
 // ДОСТУП К ПАНЕЛИ
 // ==========================================
 
-// Панель создаётся, но не открывается автоматически.
-// Не добавляем публичную кнопку администратора.
-// Для открытия в консоли разработчика:
-// openAdmin();
+// Панель не открывается автоматически.
+// Открыть в консоли разработчика: openAdmin()
 
 window.openAdmin=openAdmin;
 window.closeAdmin=closeAdmin;
 window.RRAdmin=RRAdmin;
-
-// ==========================================
-// ФИНАЛЬНАЯ ИНИЦИАЛИЗАЦИЯ
-// ==========================================
 
 console.log('%c RUMBLE REVOLUTION ',
  'background:#6735a6;color:#fff;font-size:20px;font-weight:bold');
@@ -2735,3 +2754,6 @@ console.log('%c RUMBLE REVOLUTION ',
 console.log('Developer Studio подключена.');
 console.log('Боевая система подключена.');
 console.log('Firebase:',db?'готов':'не подключён');
+</script>
+</body>
+</html>
