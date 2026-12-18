@@ -2,1145 +2,2736 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#100b20">
 <title>RUMBLE REVOLUTION</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { height: 100%; }
-  body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    color: #fff; user-select: none;
-    background: #150a2e;
-    overflow: hidden;
-    touch-action: manipulation;
-  }
+:root {
+ --bg:#100b20;
+ --panel:#211632;
+ --panel2:#302047;
+ --purple:#965cff;
+ --purple2:#c19aff;
+ --gold:#ffd16b;
+ --white:#fff;
+ --muted:#a99bbd;
+ --green:#65e6a2;
+ --red:#ff647c;
+}
 
-  /* ===== ФОН МИРА ===== */
-  .world {
-    position: fixed; inset: 0; z-index: 0;
-    background:
-      radial-gradient(ellipse 90% 55% at 50% -10%, rgba(168,85,247,.35), transparent 60%),
-      radial-gradient(ellipse 70% 45% at 50% 115%, rgba(59,130,246,.22), transparent 60%),
-      radial-gradient(circle at 15% 25%, rgba(255,190,60,.10), transparent 40%),
-      radial-gradient(circle at 85% 80%, rgba(236,72,153,.10), transparent 40%),
-      linear-gradient(180deg, #241040 0%, #1a0c33 45%, #12081f 100%);
-  }
-  .world::before {
-    content: ''; position: absolute; inset: 0;
-    background:
-      radial-gradient(circle 2px at 12% 18%, rgba(255,255,255,.5) 0, transparent 100%),
-      radial-gradient(circle 2px at 78% 12%, rgba(255,255,255,.4) 0, transparent 100%),
-      radial-gradient(circle 3px at 88% 38%, rgba(255,255,255,.35) 0, transparent 100%),
-      radial-gradient(circle 2px at 22% 62%, rgba(255,255,255,.3) 0, transparent 100%),
-      radial-gradient(circle 2px at 60% 8%, rgba(255,255,255,.4) 0, transparent 100%),
-      radial-gradient(circle 2px at 40% 80%, rgba(255,255,255,.25) 0, transparent 100%);
-    animation: twinkle 5s ease-in-out infinite alternate;
-  }
-  @keyframes twinkle { from { opacity: .5; } to { opacity: 1; } }
-  .world::after {
-    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
-    background:
-      radial-gradient(circle at 8% 100%, rgba(20,8,40,.9) 0 60px, transparent 61px),
-      radial-gradient(circle at 24% 105%, rgba(28,12,54,.9) 0 80px, transparent 81px),
-      radial-gradient(circle at 45% 108%, rgba(20,8,40,.9) 0 70px, transparent 71px),
-      radial-gradient(circle at 68% 104%, rgba(28,12,54,.9) 0 90px, transparent 91px),
-      radial-gradient(circle at 90% 100%, rgba(20,8,40,.9) 0 65px, transparent 66px),
-      linear-gradient(180deg, transparent, rgba(10,4,22,.85));
-  }
+* {
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
 
-  /* ===== ЭКРАНЫ ===== */
-  .screen {
-    display: none; position: relative; z-index: 1;
-    width: 100%; height: 100%;
-    flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 24px;
-  }
-  .screen.active { display: flex; animation: screenIn .45s cubic-bezier(.2,.9,.3,1); }
-  @keyframes screenIn { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: scale(1); } }
+body {
+ background:var(--bg);
+ color:white;
+ font-family:Manrope,sans-serif;
+ overflow:hidden;
+}
 
-  /* ===== ЛОГОТИП ===== */
-  .logo-wrap { position: relative; display: inline-block; margin-bottom: 10px; }
-  .logo-crown { width: 54px; height: 40px; margin: 0 auto -6px; display: block; filter: drop-shadow(0 4px 10px rgba(255,190,40,.5)); }
-  .logo-main {
-    font-size: clamp(52px, 14vw, 84px); font-weight: 900; font-style: italic;
-    letter-spacing: 2px; line-height: .95;
-    background: linear-gradient(180deg, #fff3a0 0%, #ffd23e 45%, #ff9d00 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 3px 0 #7c3a00) drop-shadow(0 8px 18px rgba(0,0,0,.55));
-  }
-  .logo-sub {
-    display: inline-block; margin-top: 2px; padding: 4px 18px;
-    font-size: clamp(18px, 5vw, 26px); font-weight: 900; font-style: italic; letter-spacing: 4px;
-    color: #fff;
-    background: linear-gradient(180deg, #8b3df2, #5b1bb8);
-    border: 2px solid rgba(255,255,255,.25); border-radius: 10px;
-    box-shadow: 0 4px 0 #3a0d85, 0 10px 24px rgba(0,0,0,.45);
-    transform: rotate(-1.5deg);
-  }
-  .logo-wrap.in .logo-main { animation: logoIn .7s cubic-bezier(.2,1.3,.4,1) both; }
-  .logo-wrap.in .logo-sub { animation: logoIn .7s .15s cubic-bezier(.2,1.3,.4,1) both; }
-  .logo-wrap.in .logo-crown { animation: crownIn .7s .05s cubic-bezier(.2,1.3,.4,1) both; }
-  @keyframes logoIn { from { opacity: 0; transform: translateY(18px) scale(.85); } to { opacity: 1; transform: none; } }
-  @keyframes crownIn { from { opacity: 0; transform: translateY(-14px) scale(.6); } to { opacity: 1; transform: none; } }
+button {
+ font-family:inherit;
+ cursor:pointer;
+ border:0;
+ color:white;
+ font-weight:900;
+}
 
-  /* ===== ЗАСТАВКА-ФОТО ===== */
-  #screen-load {
-    padding: 0;
-    background: url('4fe6e6b2-3517-47b1-94a1-740bdaeca46d.jpg') center / cover no-repeat;
-  }
-  .load-cover {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
-    background: linear-gradient(180deg, transparent, rgba(12,5,26,.95) 50%);
-  }
-  .load-ui { position: absolute; left: 0; right: 0; bottom: 6%; }
-  .load-track {
-    width: min(300px, 76vw); height: 20px; margin: 0 auto;
-    background: rgba(0,0,0,.45); border-radius: 12px;
-    border: 2px solid rgba(255,255,255,.18);
-    box-shadow: inset 0 3px 8px rgba(0,0,0,.5);
-    overflow: hidden;
-  }
-  .load-fill {
-    height: 100%; width: 0%; border-radius: 10px;
-    background: linear-gradient(90deg, #ffd23e, #ff9d00);
-    box-shadow: 0 0 14px rgba(255,180,40,.8);
-    transition: width .3s ease;
-  }
-  .load-percent { margin-top: 12px; font-size: 14px; font-weight: 800; color: #ffe9b0; letter-spacing: 1px; text-shadow: 0 2px 6px rgba(0,0,0,.8); }
+.hidden {display:none!important;}
 
-  /* ===== КНОПКИ ===== */
-  .btn {
-    display: flex; align-items: center; justify-content: center; gap: 12px;
-    width: 100%; padding: 17px 20px; border: none; border-radius: 16px;
-    font-size: 17px; font-weight: 900; letter-spacing: .5px;
-    cursor: pointer; transition: transform .08s, box-shadow .08s, filter .15s;
-    position: relative; user-select: none;
-  }
-  .btn:active:not(:disabled) { transform: translateY(5px); }
-  .btn:disabled { filter: grayscale(.7) brightness(.7); cursor: default; }
-  .btn-google {
-    background: linear-gradient(180deg, #ffffff, #e8eaf2);
-    color: #1f2330; box-shadow: 0 6px 0 #b9bfcc, 0 12px 24px rgba(0,0,0,.4);
-  }
-  .btn-google:active:not(:disabled) { box-shadow: 0 1px 0 #b9bfcc, 0 6px 14px rgba(0,0,0,.4); }
-  .btn-google svg { width: 24px; height: 24px; }
-  .btn-gold {
-    background: linear-gradient(180deg, #ffe27a 0%, #ffc21e 55%, #ff9d00 100%);
-    color: #4a2600; text-shadow: 0 1px 0 rgba(255,255,255,.4);
-    box-shadow: 0 6px 0 #a35f00, 0 12px 26px rgba(255,160,0,.35);
-  }
-  .btn-gold:active:not(:disabled) { box-shadow: 0 1px 0 #a35f00, 0 6px 14px rgba(0,0,0,.35); }
-  .btn-dark {
-    background: linear-gradient(180deg, #4c2a8f, #35176a);
-    color: #fff; box-shadow: 0 6px 0 #200a4d, 0 12px 24px rgba(0,0,0,.4);
-  }
-  .btn-dark:active:not(:disabled) { box-shadow: 0 1px 0 #200a4d, 0 6px 14px rgba(0,0,0,.4); }
-  .btn-red {
-    background: linear-gradient(180deg, #ff7a7a, #d23131);
-    color: #fff; box-shadow: 0 6px 0 #7f1616, 0 12px 24px rgba(0,0,0,.4);
-  }
-  .btn-red:active:not(:disabled) { box-shadow: 0 1px 0 #7f1616, 0 6px 14px rgba(0,0,0,.4); }
+#game {
+ width:100%;
+ height:100dvh;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 40%,#493078 0%,#211533 42%,#100b20 100%);
+}
 
-  /* ===== ЭКРАН ВХОДА ===== */
-  .login-slogan {
-    margin-top: 6px; font-size: 15px; font-weight: 800; letter-spacing: 1.5px;
-    color: #ffd23e; text-transform: uppercase;
-    text-shadow: 0 2px 8px rgba(0,0,0,.6);
-  }
-  .login-panel { width: 100%; max-width: 340px; margin-top: 34px; }
-  .login-note {
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    margin-top: 18px; color: #b7a6e6; font-size: 13px; font-weight: 600;
-  }
-  .login-note svg { width: 16px; height: 16px; flex-shrink: 0; }
+.screen {
+ position:absolute;
+ inset:0;
+ overflow:auto;
+}
 
-  /* ===== ПРОФИЛЬ ===== */
-  .profile-card {
-    width: 100%; max-width: 350px;
-    background: linear-gradient(180deg, rgba(64,34,120,.55), rgba(38,18,74,.65));
-    border: 2px solid rgba(255,255,255,.14);
-    border-radius: 24px; padding: 26px 22px 22px;
-    box-shadow: 0 18px 40px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
-    position: relative;
-  }
-  .avatar-wrap { position: relative; width: 108px; margin: 0 auto 16px; }
-  .avatar {
-    width: 108px; height: 108px; border-radius: 50%;
-    background: linear-gradient(160deg, #a855f7, #6d28d9 60%, #4c1d95);
-    border: 4px solid rgba(255,255,255,.85);
-    box-shadow: 0 10px 26px rgba(124,58,237,.45), inset 0 -8px 18px rgba(0,0,0,.25);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 46px; font-weight: 900; color: #fff;
-    text-shadow: 0 3px 6px rgba(0,0,0,.4);
-  }
-  .avatar-crown {
-    position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
-    width: 40px; height: 30px;
-    filter: drop-shadow(0 3px 6px rgba(0,0,0,.45));
-    animation: bob 2.8s ease-in-out infinite;
-  }
-  @keyframes bob { 0%,100% { transform: translateX(-50%) translateY(0);} 50% { transform: translateX(-50%) translateY(-4px);} }
-  .level-pill {
-    position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
-    background: linear-gradient(180deg, #ffe27a, #ff9d00);
-    color: #4a2600; font-size: 12px; font-weight: 900;
-    padding: 3px 12px; border-radius: 20px; white-space: nowrap;
-    border: 2px solid rgba(255,255,255,.6);
-    box-shadow: 0 3px 8px rgba(0,0,0,.4);
-  }
-  .field { margin-top: 14px; text-align: left; }
-  .field-label {
-    font-size: 11px; font-weight: 800; letter-spacing: 1.2px;
-    text-transform: uppercase; color: #b7a6e6; margin-bottom: 6px;
-  }
-  .nick-box {
-    display: flex; align-items: center; gap: 10px;
-    background: rgba(0,0,0,.35); border: 2px solid rgba(255,255,255,.16);
-    border-radius: 12px; padding: 2px 6px 2px 14px;
-    transition: border-color .2s;
-  }
-  .nick-box:focus-within { border-color: #ffd23e; }
-  .nick-box input {
-    flex: 1; min-width: 0; background: transparent; border: none; outline: none;
-    color: #fff; font-size: 17px; font-weight: 800; padding: 12px 0;
-    font-family: inherit;
-  }
-  .nick-pen {
-    width: 34px; height: 34px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(255,255,255,.1); border-radius: 9px; cursor: pointer;
-    transition: background .15s;
-  }
-  .nick-pen:active { background: rgba(255,255,255,.22); }
-  .nick-pen svg { width: 16px; height: 16px; fill: #ffd23e; }
-  .id-box {
-    background: rgba(0,0,0,.4); border-radius: 12px; padding: 11px 14px;
-    font-family: 'Consolas', monospace; font-size: 15px; font-weight: 700;
-    color: #7ef0c0; letter-spacing: 1px; word-break: break-all;
-    border: 2px solid rgba(126,240,192,.25);
-  }
-  .profile-actions { width: 100%; max-width: 350px; margin-top: 18px; }
-  .profile-actions .btn { margin-top: 12px; }
-  .profile-actions .btn:first-child { margin-top: 0; }
+.logo {
+ font-family:'Russo One';
+ font-size:clamp(25px,5vw,45px);
+ letter-spacing:1px;
+ line-height:1.05;
+}
 
-  /* ===== ГЛАВНОЕ МЕНЮ ===== */
-  #screen-menu { padding: 0; justify-content: flex-start; }
-  .menu-hud {
-    width: 100%; display: flex; justify-content: space-between; align-items: center;
-    padding: 14px 14px 0;
-  }
-  .me-chip {
-    display: flex; align-items: center; gap: 10px; cursor: pointer;
-    background: rgba(10,4,24,.75); border: 2px solid rgba(255,255,255,.18);
-    border-radius: 16px; padding: 6px 14px 6px 6px;
-    box-shadow: 0 6px 16px rgba(0,0,0,.45);
-    transition: transform .1s;
-  }
-  .me-chip:active { transform: scale(.95); }
-  .me-mini-avatar {
-    width: 46px; height: 46px; border-radius: 50%;
-    background: linear-gradient(160deg, #a855f7, #6d28d9);
-    border: 3px solid rgba(255,255,255,.85);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 21px; font-weight: 900;
-  }
-  .me-mini-info { text-align: left; }
-  .me-mini-name { font-size: 15px; font-weight: 900; line-height: 1.1; }
-  .me-mini-lvl { font-size: 11px; font-weight: 800; color: #ffd23e; letter-spacing: .5px; }
-  .hud-right { display: flex; gap: 8px; align-items: center; }
-  .res-pill {
-    display: flex; align-items: center; gap: 6px;
-    background: rgba(10,4,24,.75); border: 2px solid rgba(255,255,255,.18);
-    border-radius: 12px; padding: 8px 12px;
-    font-size: 14px; font-weight: 900;
-    box-shadow: 0 6px 16px rgba(0,0,0,.45);
-  }
-  .res-pill .r-ico { width: 20px; height: 20px; }
-  .menu-hero {
-    position: absolute; inset: 0; top: 70px; bottom: 150px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    pointer-events: none;
-  }
-  .rank-badge { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 10px; }
-  .rank-plate {
-    background: rgba(10,4,24,.8); border: 2px solid #ffd23e; border-radius: 12px;
-    padding: 6px 18px; font-weight: 900;
-    box-shadow: 0 6px 16px rgba(0,0,0,.45);
-  }
-  .rank-plate .rk { color: #b7a6e6; font-size: 11px; letter-spacing: 1px; }
-  .rank-plate .val { color: #ffd23e; font-size: 20px; }
-  .menu-trophies {
-    display: flex; align-items: center; gap: 8px;
-    background: rgba(10,4,24,.8); border: 2px solid #ff8a2a; border-radius: 12px;
-    padding: 6px 16px; font-size: 18px; font-weight: 900; color: #ffd23e;
-    box-shadow: 0 6px 16px rgba(0,0,0,.45);
-  }
-  .menu-trophies .r-ico { width: 22px; height: 22px; }
-  .menu-name {
-    font-size: 20px; font-weight: 900; text-shadow: 0 3px 8px rgba(0,0,0,.6);
-    margin-top: 6px;
-  }
-  /* Слот 3D-бойца */
-  .nex-slot { position: relative; width: 100%; display: flex; justify-content: center; }
-  .nex-slot.big { height: clamp(230px, 38vh, 320px); pointer-events: auto; }
-  .nex-slot.mid { height: 210px; }
-  .nex-slot.small { height: 110px; }
-  .nex-slot canvas { width: 100%; height: 100%; touch-action: none; cursor: grab; }
-  .nex-slot canvas:active { cursor: grabbing; }
-  .nex-fb { display: none; align-items: center; justify-content: center; height: 100%; font-size: 90px; filter: drop-shadow(0 14px 10px rgba(0,0,0,.5)); }
-  .nex-fb.show { display: flex; }
-  .menu-bottom {
-    position: absolute; left: 0; right: 0; bottom: 0;
-    padding: 18px 20px 22px;
-    background: linear-gradient(180deg, transparent, rgba(10,4,22,.75) 45%);
-  }
-  .menu-bottom .row { display: flex; gap: 12px; width: 100%; max-width: 420px; margin: 0 auto; }
-  .event-plate {
-    flex: 1; text-align: left;
-    background: rgba(10,4,24,.85); border: 2px solid rgba(255,255,255,.22);
-    border-radius: 16px; padding: 12px 16px;
-    box-shadow: 0 8px 20px rgba(0,0,0,.45);
-  }
-  .event-plate .ev-title { font-size: 10px; color: #b7a6e6; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
-  .event-plate .ev-name { font-size: 15px; font-weight: 900; margin-top: 3px; }
-  .btn-play {
-    flex: none; width: 200px; padding: 22px 10px; border: 3px solid #1c1030; border-radius: 18px;
-    background: linear-gradient(180deg, #ffe27a 0%, #ffc21e 55%, #ff9d00 100%);
-    color: #4a2600; font-size: 28px; font-weight: 900; font-style: italic; letter-spacing: 2px;
-    cursor: pointer; box-shadow: 0 8px 0 #a35f00, 0 14px 30px rgba(0,0,0,.45);
-    transition: transform .08s, box-shadow .08s;
-    animation: pulse 1.6s ease-in-out infinite;
-  }
-  .btn-play:active { transform: translateY(6px); box-shadow: 0 2px 0 #a35f00; }
-  @keyframes pulse { 0%,100% { filter: brightness(1);} 50% { filter: brightness(1.1);} }
+.logo span {color:var(--gold);}
 
-  /* ===== БОЙ ===== */
-  #screen-battle { justify-content: flex-start; padding-top: 16px; }
-  .battle-top {
-    width: 100%; max-width: 420px;
-    display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
-  }
-  .bt-name { font-size: 15px; font-weight: 900; color: #ffd23e; text-shadow: 0 2px 6px rgba(0,0,0,.5); }
-  .bt-timer { font-size: 15px; font-weight: 900; background: rgba(10,4,24,.7); border: 2px solid rgba(255,255,255,.2); border-radius: 10px; padding: 5px 14px; }
-  .arena {
-    width: 100%; max-width: 420px;
-    background: rgba(0,0,0,.3); border: 2px solid rgba(255,255,255,.16);
-    border-radius: 22px; padding: 14px; margin-bottom: 14px;
-    box-shadow: 0 14px 34px rgba(0,0,0,.5);
-  }
-  .fighter { margin-bottom: 12px; }
-  .fighter:last-child { margin-bottom: 0; }
-  .f-row { display: flex; justify-content: space-between; font-size: 14px; font-weight: 900; margin-bottom: 5px; }
-  .hp-bar { height: 20px; background: rgba(0,0,0,.55); border-radius: 10px; overflow: hidden; border: 2px solid rgba(0,0,0,.5); }
-  .hp-fill { height: 100%; width: 100%; border-radius: 8px; transition: width .25s; }
-  .hp-fill.me { background: linear-gradient(90deg, #7ef29a, #2fae56); }
-  .hp-fill.enemy { background: linear-gradient(90deg, #ff7a7a, #b71c1c); }
-  .emoji-big { font-size: 54px; margin: 6px 0; filter: drop-shadow(0 8px 8px rgba(0,0,0,.4)); }
-  .emoji-big .nex-fb { font-size: 54px; }
-  @keyframes hit { 0% { transform: scale(1);} 50% { transform: scale(1.18) rotate(-4deg);} 100% { transform: scale(1);} }
-  .hit { animation: hit .18s; }
-  @keyframes shake { 0%,100% { transform: translateX(0);} 25% { transform: translateX(-6px);} 75% { transform: translateX(6px);} }
-  .shake { animation: shake .2s; }
-  .battle-log { color: #ffd23e; font-size: 15px; min-height: 22px; margin-bottom: 14px; font-weight: 800; text-shadow: 0 2px 6px rgba(0,0,0,.5); }
-  .battle-bottom { width: 100%; max-width: 420px; }
-  .btn-attack {
-    width: 100%; padding: 22px; border: 3px solid #1c1030; border-radius: 18px;
-    background: linear-gradient(180deg, #ffe27a, #ffc21e);
-    color: #4a2600; font-size: 26px; font-weight: 900; font-style: italic; letter-spacing: 1px;
-    cursor: pointer; box-shadow: 0 7px 0 #a35f00; transition: transform .08s, box-shadow .08s;
-  }
-  .btn-attack:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 2px 0 #a35f00; }
-  .btn-attack:disabled { filter: grayscale(.8); opacity: .6; }
+.primary {
+ background:linear-gradient(180deg,#bd94ff,#783de0);
+ border:2px solid #d5b9ff;
+ border-radius:15px;
+ padding:15px 26px;
+ box-shadow:0 6px 0 #48218b,0 12px 30px #8244dc66;
+ font-size:14px;
+}
 
-  /* ===== РЕЗУЛЬТАТ ===== */
-  .result-title { font-size: 40px; font-weight: 900; font-style: italic; margin: 6px 0 10px; text-shadow: 0 4px 0 rgba(0,0,0,.35); }
-  .win { color: #ffd23e; }
-  .lose { color: #ff8a80; }
-  .result-sub { display: flex; gap: 14px; margin-bottom: 22px; }
-  .reward-pill {
-    display: flex; align-items: center; gap: 8px;
-    background: rgba(10,4,24,.85); border: 2px solid rgba(255,255,255,.22);
-    border-radius: 14px; padding: 10px 18px; font-size: 17px; font-weight: 900;
-  }
-  .reward-pill.up { color: #7ef0c0; }
-  .reward-pill.down { color: #ff8a80; }
-  .result-sub .r-ico { width: 22px; height: 22px; }
-  .result-actions { width: 100%; max-width: 320px; }
-  .result-actions .btn { margin-top: 12px; }
-  .result-actions .btn:first-child { margin-top: 0; }
+.gold {
+ background:linear-gradient(180deg,#ffe5a0,#d69b39);
+ color:#40250a;
+ border-radius:13px;
+ padding:13px 20px;
+ box-shadow:0 5px 0 #87541b;
+}
 
-  /* ===== ТОСТ ===== */
-  .toast {
-    position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(90px);
-    background: linear-gradient(180deg, #34c46e, #1f8b4d);
-    color: #fff; padding: 13px 24px; border-radius: 14px;
-    font-size: 14px; font-weight: 800;
-    box-shadow: 0 8px 24px rgba(0,0,0,.5);
-    opacity: 0; transition: transform .3s cubic-bezier(.2,1.2,.4,1), opacity .3s; z-index: 999;
-  }
-  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-  .toast.error { background: linear-gradient(180deg, #ef5350, #b71c1c); }
+.secondary {
+ background:#ffffff10;
+ border:1px solid #ffffff25;
+ border-radius:13px;
+ padding:12px 17px;
+}
+
+.topbar {
+ height:72px;
+ padding:12px 25px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:relative;
+ z-index:5;
+}
+
+.resources {
+ display:flex;
+ gap:9px;
+}
+
+.resource {
+ background:#241936;
+ border:1px solid #ffffff20;
+ padding:9px 13px;
+ border-radius:12px;
+ font-size:13px;
+ font-weight:900;
+}
+
+.resource b {color:var(--gold);}
+
+.avatar {
+ width:42px;
+ height:42px;
+ border-radius:14px;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(145deg,#b98aff,#5424aa);
+ border:2px solid var(--gold);
+ font-size:21px;
+}
+
+#loading {
+ z-index:100;
+ display:grid;
+ place-items:center;
+ background:radial-gradient(ellipse at center,#563486,#120b21 70%);
+}
+
+.load-content {
+ width:min(440px,85%);
+ text-align:center;
+}
+
+.emblem {
+ width:125px;
+ height:125px;
+ margin:0 auto 25px;
+ border-radius:35px;
+ background:linear-gradient(145deg,#c59aff,#6127c4);
+ border:3px solid var(--gold);
+ display:grid;
+ place-items:center;
+ font-size:60px;
+ box-shadow:0 0 70px #a76aff88;
+ transform:rotate(-6deg);
+}
+
+.loading-track {
+ height:9px;
+ background:#ffffff20;
+ border-radius:20px;
+ margin-top:30px;
+ overflow:hidden;
+}
+
+.loading-progress {
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#9256ff,#ffd16b);
+ transition:width .2s;
+}
+
+#login,#profile {
+ display:grid;
+ place-items:center;
+ padding:20px;
+}
+
+.auth-card {
+ width:min(430px,100%);
+ background:linear-gradient(145deg,#302047,#171023);
+ border:1px solid #ffffff25;
+ border-radius:25px;
+ padding:30px;
+ text-align:center;
+ box-shadow:0 25px 80px #0008;
+}
+
+.auth-card h1 {
+ font:30px 'Russo One';
+ margin:15px 0;
+}
+
+.auth-card p {
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.7;
+ margin-bottom:15px;
+}
+
+.input {
+ width:100%;
+ padding:15px;
+ border-radius:13px;
+ background:#100b1b;
+ border:1px solid #ffffff25;
+ color:white;
+ margin:10px 0;
+ outline:none;
+}
+
+.wide {width:100%;margin-top:12px;}
+
+#menu {
+ background:radial-gradient(ellipse at 50% 40%,#493071,#171024 75%);
+}
+
+.menu-layout {
+ max-width:1500px;
+ margin:auto;
+ padding:10px 25px;
+ display:grid;
+ grid-template-columns:235px minmax(300px,1fr) 230px;
+ gap:18px;
+}
+
+.panel {
+ background:linear-gradient(145deg,#2c1e43e8,#171023ed);
+ border:1px solid #ffffff20;
+ border-radius:20px;
+ padding:16px;
+}
+
+.player-info {
+ display:flex;
+ align-items:center;gap:12px;
+}
+
+.player-avatar {
+ width:55px;
+ height:55px;
+ border-radius:17px;
+ background:linear-gradient(145deg,#ad7aff,#52249c);
+ border:2px solid var(--gold);
+ display:grid;
+ place-items:center;
+ font-size:28px;
+}
+
+.player-name {font-weight:900;}
+
+.muted {
+ color:var(--muted);
+ font-size:11px;
+}
+
+.nav-title {
+ color:#c8b7e5;
+ font:12px 'Russo One';
+ letter-spacing:2px;
+ margin:3px 0 12px;
+}
+
+.nav-button {
+ width:100%;
+ background:#ffffff08;
+ border:1px solid #ffffff12;
+ border-radius:13px;
+ padding:13px;
+ margin:4px 0;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ text-align:left;
+}
+
+.nav-button:hover,
+.nav-button.active {
+ background:#9255ff32;
+ border-color:#b78aff88;
+}
+
+.nav-button span:first-child {
+ font-size:22px;
+}
+
+.arena {
+ position:relative;
+ min-height:520px;
+ border-radius:25px;
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:flex-end;
+ background:
+ radial-gradient(ellipse at 50% 65%,#a36bff66,transparent 55%);
+}
+
+.arena-ring {
+ position:absolute;
+ width:75%;
+ aspect-ratio:1;
+ bottom:50px;
+ border:2px solid #c99cff44;
+ border-radius:50%;
+ transform:perspective(500px) rotateX(68deg);
+ box-shadow:0 0 0 25px #b58aff08,0 0 60px #9b64ff55;
+}
+
+.arena-floor {
+ position:absolute;
+ bottom:30px;
+ width:85%;
+ height:100px;
+ border-radius:50%;
+ background:radial-gradient(ellipse,#c5a1ff55,transparent 70%);
+}
+
+#fighterCanvas {
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:2;
+ touch-action:pan-y;
+}
+
+.hero-fallback {
+ position:absolute;
+ bottom:100px;
+ font-size:160px;
+ filter:drop-shadow(0 20px 25px #0008);
+}
+
+.hero-title {
+ position:relative;
+ z-index:3;
+ text-align:center;
+ margin-bottom:20px;
+}
+
+.hero-title h2 {
+ font:38px 'Russo One';
+}
+
+.hero-title p {
+ font-size:10px;
+ color:#d5c3f1;
+ letter-spacing:4px;
+}
+
+.hero-actions {
+ display:flex;
+ gap:12px;
+ margin-bottom:15px;
+ z-index:4;
+}
+
+.quest {
+ display:flex;
+ gap:12px;
+ align-items:center;
+ padding:13px 0;
+ border-bottom:1px solid #ffffff15;
+}
+
+.quest-icon {font-size:23px;}
+
+.quest b {font-size:11px;}
+
+.progress {
+ height:6px;
+ background:#ffffff20;
+ border-radius:10px;
+ margin-top:7px;
+ overflow:hidden;
+}
+
+.progress i {
+ display:block;
+ height:100%;
+ width:0;
+ background:var(--gold);
+}
+
+.page {
+ padding:20px 30px;
+ max-width:1300px;
+ margin:auto;
+}
+
+.page h1 {
+ font:35px 'Russo One';
+ margin-bottom:8px;
+}
+
+.page-description {
+ color:var(--muted);
+ font-size:12px;
+ margin-bottom:25px;
+}
+
+.cards {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:15px;
+}
+
+.card {
+ background:linear-gradient(145deg,#302047,#171023);
+ border:1px solid #ffffff20;
+ border-radius:20px;
+ padding:18px;
+ min-height:210px;
+}
+
+.card-art {
+ height:100px;
+ display:grid;
+ place-items:center;
+ font-size:65px;
+ background:radial-gradient(circle,#9c69ff44,transparent 70%);
+}
+
+.card h3 {
+ font:18px 'Russo One';
+ margin:10px 0;
+}
+
+.card p {
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.6;
+}
+
+@media(max-width:850px) {
+ .menu-layout {
+  grid-template-columns:190px 1fr;
+ }
+ .right-panel {display:none;}
+}
+
+@media(max-width:600px) {
+ .topbar {padding:10px;}
+ .menu-layout {
+  display:flex;
+  flex-direction:column;
+  padding:8px 12px;
+ }
+ .arena {min-height:430px;order:1;}
+ .left-panel {order:2;}
+ .left-panel .navigation {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+ }
+ .resource {padding:7px 9px;}
+ .page {padding:15px;}
+}
 </style>
 </head>
+
 <body>
+<div id="game">
 
-<div class="world"></div>
-
-<!-- ЗАГРУЗКА (твоя заставка-фото) -->
-<div id="screen-load" class="screen active">
-  <div class="load-cover"></div>
-  <div class="load-ui">
-    <div class="load-track"><div class="load-fill" id="load-fill"></div></div>
-    <div class="load-percent" id="load-percent">ЗАГРУЗКА АРЕНЫ… 0%</div>
+<section id="loading" class="screen">
+ <div class="load-content">
+  <div class="emblem">⚔️</div>
+  <div class="logo">RUMBLE<br><span>REVOLUTION</span></div>
+  <p style="margin-top:12px;color:#c5b4df;font-size:10px;letter-spacing:5px">
+   THE ARENA IS CALLING
+  </p>
+  <div class="loading-track">
+   <div id="loadProgress" class="loading-progress"></div>
   </div>
+ </div>
+</section>
+
+<section id="login" class="screen hidden">
+ <div class="auth-card">
+  <div class="emblem">⚔️</div>
+  <h1>ВОЙДИ В АРЕНУ</h1><p>Создай своего бойца и начни путь к вершине Rumble Revolution.</p>
+  <button class="primary wide" id="googleLogin">ВОЙТИ ЧЕРЕЗ GOOGLE</button>
+  <button class="secondary wide" id="guestLogin">ИГРАТЬ БЕЗ ВХОДА</button>
+ </div>
+</section>
+
+<section id="profile" class="screen hidden">
+ <div class="auth-card">
+  <div class="emblem">👑</div>
+  <h1>СОЗДАЙ ПРОФИЛЬ</h1>
+  <p>Придумай имя, которое увидят остальные бойцы.</p>
+  <input id="nickname" class="input" maxlength="18" placeholder="Твой никнейм">
+  <button class="primary wide" id="saveProfile">СОХРАНИТЬ</button>
+ </div>
+</section>
+
+<section id="menu" class="screen hidden">
+
+<header class="topbar">
+ <div class="logo" style="font-size:20px">
+  RUMBLE <span>REVOLUTION</span>
+ </div>
+
+ <div class="resources">
+  <div class="resource">◈ <span id="coins">0</span></div>
+  <div class="resource">✦ <span id="gems">0</span></div>
+  <div class="resource">🏆 <span id="trophies">0</span></div>
+  <div class="avatar">👑</div>
+ </div>
+</header>
+
+<div class="menu-layout">
+
+<aside class="left-panel">
+
+ <div class="panel">
+  <div class="player-info">
+   <div class="player-avatar">👑</div>
+   <div>
+    <div class="player-name" id="playerName">Игрок</div>
+    <div class="muted" id="playerLevel">УРОВЕНЬ 1</div>
+   </div>
+  </div>
+  <div class="progress"><i style="width:10%"></i></div>
+ </div>
+
+ <div class="panel navigation" style="margin-top:12px">
+  <div class="nav-title">КОМАНДНЫЙ ШТАБ</div>
+
+  <button class="nav-button active" data-page="home">
+   <span>🏟️</span> Главная
+  </button>
+
+  <button class="nav-button" data-page="fighters">
+   <span>🦸</span> Бойцы
+  </button>
+
+  <button class="nav-button" data-page="shop">
+   <span>🛍️</span> Магазин
+  </button>
+
+  <button class="nav-button" data-page="modes">
+   <span>⚡</span> Режимы
+  </button>
+
+  <button class="nav-button" data-page="profilePage">
+   <span>👤</span> Профиль
+  </button>
+ </div>
+
+ <div class="panel" style="margin-top:12px">
+  <div class="nav-title">СЕЗОН 01</div>
+  <b>ПУТЬ ЛЕГЕНДЫ</b>
+  <p class="muted" style="margin-top:8px">
+   Твой путь только начинается.
+  </p>
+ </div>
+
+</aside>
+
+<main id="content">
+
+ <div class="arena">
+
+  <div class="arena-ring"></div>
+  <div class="arena-floor"></div>
+
+  <canvas id="fighterCanvas"></canvas>
+  <div class="hero-fallback" id="fallback">🦸🏻‍♂️</div>
+
+  <div class="hero-title">
+   <h2>NEX</h2>
+   <p>ПЕРВЫЙ СТРАЖ • ЭПИЧЕСКИЙ</p>
+  </div>
+
+  <div class="hero-actions">
+   <button class="primary" id="playButton">ИГРАТЬ</button>
+   <button class="secondary" data-page="fighters">БОЙЦЫ</button>
+  </div>
+
+ </div>
+
+</main>
+
+<aside class="right-panel">
+ <div class="panel">
+  <div class="nav-title">ЗАДАНИЯ</div>
+
+  <div class="quest">
+   <div class="quest-icon">⚔️</div>
+   <div><b>Первая схватка</b><p class="muted">Сыграй один бой</p></div>
+  </div>
+
+  <div class="quest">
+   <div class="quest-icon">🏆</div>
+   <div><b>Путь чемпиона</b><p class="muted">Заработай трофеи</p></div>
+  </div>
+
+  <div class="quest">
+   <div class="quest-icon">💰</div>
+   <div><b>Золотой запас</b><p class="muted">Собери монеты</p></div>
+  </div>
+ </div>
+</aside>
+
+</div>
+</section>
+
+<section id="pages" class="screen hidden">
+ <header class="topbar">
+  <div class="logo" style="font-size:20px">RUMBLE <span>REVOLUTION</span></div>
+  <button class="secondary" id="backHome">← НАЗАД</button>
+ </header>
+ <main id="pageContent" class="page"></main>
+</section>
+
+<div id="toast" style="
+ position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
+ background:#302047;padding:13px 20px;border-radius:12px;
+ border:1px solid #b78aff;z-index:200;display:none">
 </div>
 
-<!-- ВХОД -->
-<div id="screen-login" class="screen">
-  <div class="logo-wrap in">
-    <svg class="logo-crown" viewBox="0 0 60 44" fill="none">
-      <path d="M6 38 L2 12 L18 24 L30 4 L42 24 L58 12 L54 38 Z" fill="url(#cg2)" stroke="#7c3a00" stroke-width="2.5" stroke-linejoin="round"/>
-      <circle cx="30" cy="30" r="3.5" fill="#ff5c5c"/>
-      <defs><linearGradient id="cg2" x1="0" y1="0" x2="0" y2="44"><stop stop-color="#ffe27a"/><stop offset="1" stop-color="#ff9d00"/></linearGradient></defs>
-    </svg>
-    <div class="logo-main">RUMBLE</div>
-    <div class="logo-sub">REVOLUTION</div>
-  </div>
-  <div class="login-slogan">Твоя арена ждёт!</div>
-  <div class="login-panel">
-    <button class="btn btn-google" id="btn-login">
-      <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.4 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.6-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.7l6.2 5.2C36.9 40.4 44 35 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
-      ВОЙТИ ЧЕРЕЗ GOOGLE
-    </button>
-    <div class="login-note">
-      <svg viewBox="0 0 24 24" fill="#7ef0c0"><path d="M12 1 4 5v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V5l-8-4zm-1 15-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6z"/></svg>
-      Прогресс сохранится на всех устройствах
-    </div>
-  </div>
 </div>
 
-<!-- ПРОФИЛЬ -->
-<div id="screen-profile" class="screen">
-  <div class="profile-card">
-    <div class="avatar-wrap">
-      <svg class="avatar-crown" viewBox="0 0 60 44" fill="none">
-        <path d="M6 38 L2 12 L18 24 L30 4 L42 24 L58 12 L54 38 Z" fill="url(#cg3)" stroke="#7c3a00" stroke-width="2.5" stroke-linejoin="round"/>
-        <circle cx="30" cy="30" r="3.5" fill="#ff5c5c"/>
-        <defs><linearGradient id="cg3" x1="0" y1="0" x2="0" y2="44"><stop stop-color="#ffe27a"/><stop offset="1" stop-color="#ff9d00"/></linearGradient></defs>
-      </svg>
-      <div class="avatar" id="avatar">R</div>
-      <div class="level-pill">УРОВЕНЬ <span id="p-level">1</span></div>
-    </div>
-    <div class="field">
-      <div class="field-label">Никнейм</div>
-      <div class="nick-box">
-        <input id="nickname" maxlength="16" placeholder="Твой ник" autocomplete="off">
-        <div class="nick-pen" id="btn-edit-nick" title="Изменить ник">
-          <svg viewBox="0 0 24 24"><path d="M3 17.2V21h3.8L17.9 9.9l-3.8-3.8L3 17.2zM20.7 7.1c.4-.4.4-1 0-1.4l-2.4-2.4a1 1 0 0 0-1.4 0l-1.8 1.8 3.8 3.8 1.8-1.8z"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="field">
-      <div class="field-label">ID игрока</div>
-      <div class="id-box" id="player-id">#——————</div>
-    </div>
-  </div>
-  <div class="profile-actions">
-    <button class="btn btn-gold" id="btn-save">СОХРАНИТЬ</button>
-    <button class="btn btn-dark" id="btn-back-menu">В МЕНЮ</button>
-    <button class="btn btn-red" id="btn-logout">ВЫЙТИ</button>
-  </div>
-</div>
-
-<!-- ГЛАВНОЕ МЕНЮ -->
-<div id="screen-menu" class="screen">
-  <div class="menu-hud">
-    <div class="me-chip" id="chip-profile">
-      <div class="me-mini-avatar" id="m-avatar">R</div>
-      <div class="me-mini-info">
-        <div class="me-mini-name" id="m-nickname">Игрок</div>
-        <div class="me-mini-lvl">УРОВЕНЬ <span id="m-level">1</span></div>
-      </div>
-    </div>
-    <div class="hud-right">
-      <div class="res-pill">
-        <svg class="r-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#2ecc71"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span id="m-gems">0</span>
-      </div>
-      <div class="res-pill">
-        <svg class="r-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffc21e" stroke="#a35f00" stroke-width="1.5"/><text x="12" y="16.5" text-anchor="middle" font-size="11" font-weight="900" fill="#7c3a00">C</text></svg>
-        <span id="m-coins">0</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="menu-hero">
-    <div class="rank-badge">
-      <div class="rank-plate"><span class="rk">РАНГ</span> <span class="val" id="m-rank">1</span></div>
-      <div class="menu-trophies">
-        <svg class="r-ico" viewBox="0 0 24 24"><path fill="#ffd23e" stroke="#a35f00" stroke-width="1.2" d="M6 3h12v3h3v2a5 5 0 0 1-4.6 5A6 6 0 0 1 13 16v2h3v3H8v-3h3v-2a6 6 0 0 1-3.4-3A5 5 0 0 1 3 8V6h3V3z"/></svg>
-        <span id="m-trophies">0</span>
-      </div>
-    </div>
-    <div id="nex-slot-menu" class="nex-slot big"><div class="nex-fb" id="fb-menu">🥷</div></div>
-    <div class="menu-name" id="m-nickname2">Игрок</div>
-  </div>
-
-  <div class="menu-bottom">
-    <div class="row">
-      <div class="event-plate">
-        <div class="ev-title">Событие</div>
-        <div class="ev-name">Одиночный РУМБЛ</div>
-      </div>
-      <button class="btn-play" id="btn-fight">ИГРАТЬ</button>
-    </div>
-  </div>
-</div>
-
-<!-- БОЙ -->
-<div id="screen-battle" class="screen">
-  <div class="battle-top">
-    <div class="bt-name" id="b-myname">Ты</div>
-    <div class="bt-timer" id="b-timer">60</div>
-    <div class="bt-name" id="b-enname">Бот</div>
-  </div>
-  <div class="arena">
-    <div class="fighter">
-      <div class="f-row"><span>Ты</span><span id="b-myhp-text">100</span></div>
-      <div class="hp-bar"><div class="hp-fill me" id="b-myhp"></div></div>
-      <div id="nex-slot-battle" class="nex-slot small"><div class="nex-fb" id="fb-battle">🥷</div></div>
-    </div>
-    <div class="fighter">
-      <div class="emoji-big" id="b-enemyemoji">🤖</div>
-      <div class="f-row"><span id="b-enlabel">Бот</span><span id="b-enhp-text">100</span></div>
-      <div class="hp-bar"><div class="hp-fill enemy" id="b-enhp"></div></div>
-    </div>
-  </div>
-  <div class="battle-bottom">
-    <div class="battle-log" id="b-log">Бой начался!</div>
-    <button class="btn-attack" id="btn-attack">УДАРИТЬ!</button>
-    <button class="btn btn-dark" id="btn-flee" style="margin-top:12px;">СБЕЖАТЬ</button>
-  </div>
-</div>
-
-<!-- РЕЗУЛЬТАТ -->
-<div id="screen-result" class="screen">
-  <div id="nex-slot-result" class="nex-slot mid"><div class="nex-fb" id="fb-result">🏆</div></div>
-  <div class="result-title" id="r-title">ПОБЕДА!</div>
-  <div class="result-sub">
-    <div class="reward-pill" id="r-trophies">
-      <svg class="r-ico" viewBox="0 0 24 24"><path fill="#ffd23e" stroke="#a35f00" stroke-width="1.2" d="M6 3h12v3h3v2a5 5 0 0 1-4.6 5A6 6 0 0 1 13 16v2h3v3H8v-3h3v-2a6 6 0 0 1-3.4-3A5 5 0 0 1 3 8V6h3V3z"/></svg>
-      <span id="r-troph">+5</span>
-    </div>
-    <div class="reward-pill" id="r-coins-wrap">
-      <svg class="r-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffc21e" stroke="#a35f00" stroke-width="1.5"/><text x="12" y="16.5" text-anchor="middle" font-size="11" font-weight="900" fill="#7c3a00">C</text></svg>
-      <span id="r-coins">+10</span>
-    </div>
-  </div>
-  <div class="result-actions">
-    <button class="btn btn-gold" id="btn-again">ЕЩЁ БОЙ</button>
-    <button class="btn btn-dark" id="btn-to-menu">В МЕНЮ</button>
-  </div>
-</div>
-
-<canvas id="nex-canvas" style="display:none; position:relative; z-index:2;"></canvas>
-<div class="toast" id="toast"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script>
-  const firebaseConfig = {
-    apiKey: "AIzaSyDcSFZG6WCU28ajq6HLf7jyC4VmhVd_Q3c",
-    authDomain: "rumble-revolution.firebaseapp.com",
-    projectId: "rumble-revolution",
-    storageBucket: "rumble-revolution.firebasestorage.app",
-    messagingSenderId: "741505705436",
-    appId: "1:741505705436:web:5884bf2bc8ab28f65edb19"
-  };
-  firebase.initializeApp(firebaseConfig);
-  const auth = firebase.auth();
-  const db = firebase.firestore();
 
-  const $ = id => document.getElementById(id);
-  const screens = ['screen-load','screen-login','screen-profile','screen-menu','screen-battle','screen-result'];
-  function show(id) {
-    screens.forEach(s => $(s).classList.toggle('active', s === id));
-    mountNexFor(id);
-  }
+<!-- Three.js --><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"></script>'use strict';
 
-  function toast(msg, isError = false) {
-    const t = $('toast');
-    t.textContent = msg;
-    t.className = 'toast show' + (isError ? ' error' : '');
-    clearTimeout(t._timer);
-    t._timer = setTimeout(() => t.classList.remove('show'), 2600);
-  }
+const $ = id => document.getElementById(id);
 
-  function shortId(uid) {
-    let n = 0;
-    for (let i = 0; i < uid.length; i++) n = (n * 31 + uid.charCodeAt(i)) % 100000000;
-    return '#' + String(n).padStart(8, '0').replace(/(\d{2})(\d{3})(\d{3})/, '$1-$2-$3');
-  }
+const firebaseConfig = {
+ apiKey: "AIzaSyDcSFZG6WCU28ajq6HLf7jyC4VmhVd_Q3c",
+ authDomain: "rumble-revolution.firebaseapp.com",
+ projectId: "rumble-revolution",
+ storageBucket: "rumble-revolution.firebasestorage.app",
+ messagingSenderId: "741505705436",
+ appId: "1:741505705436:web:5884bf2bc8ab28f65edb19"
+};
 
-  let me = { uid: null, nickname: '', coins: 0, gems: 0, level: 1, trophies: 0 };
-  let botTimer = null, tickTimer = null;
+let auth = null;
+let db = null;
 
-  // ============================================================
-  //  NEX — 3D-БОЕЦ (сцена, скелет, анимации)
-  // ============================================================
-  let nex = null; // { setAnim(name), tick(dt,t), setReady() }
+let me = {
+ uid:null,
+ nickname:'Игрок',
+ coins:0,
+ gems:0,
+ level:1,
+ trophies:0
+};
 
-  function initNex() {
-    if (!window.THREE) return false;
-    const canvas = $('nex-canvas');
-    let renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    } catch (e) { return false; }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+let guest = false;
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
-    scene.add(new THREE.HemisphereLight(0xc9b8ff, 0x2a1050, 1.05));
-    const sun = new THREE.DirectionalLight(0xffffff, 1.1);
-    sun.position.set(2, 4, 3);
-    scene.add(sun);
+try {
+ firebase.initializeApp(firebaseConfig);
+ auth = firebase.auth();
+ db = firebase.firestore();
+} catch(error) {
+ console.error('Firebase:',error);
+}
 
-    // --- материалы ---
-    const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .85, metalness: .05 }, o));
-    const mSkin = M(0xffd9b3);
-    const mHairA = M(0x8b2ff2, { roughness: .55 });
-    const mHairB = M(0x6d28d9, { roughness: .55 });
-    const mDark = M(0x241a38);
-    const mPurple = M(0x7b2ff7, { roughness: .6 });
-    const mGold = M(0xffc21e, { metalness: .55, roughness: .3 });
-    const mWhite = M(0xf2f0fa);
-    const mBlack = M(0x14101f);
-    const mIris = M(0x5b1bb8);
-    const allMats = [mSkin, mHairA, mHairB, mDark, mPurple, mGold, mWhite, mBlack, mIris];
+function show(id) {
+ document.querySelectorAll('.screen').forEach(el => {
+  el.classList.add('hidden');
+ });
+ $(id).classList.remove('hidden');
+}
 
-    function add(parent, geom, mat, x, y, z, rx, ry, rz, sx, sy, sz) {
-      const m = new THREE.Mesh(geom, mat);
-      m.position.set(x || 0, y || 0, z || 0);
-      if (rx || ry || rz) m.rotation.set(rx || 0, ry || 0, rz || 0);
-      if (sx || sy || sz) m.scale.set(sx || 1, sy || 1, sz || 1);
-      parent.add(m);
-      return m;
-    }
+function toast(message) {
+ const el = $('toast');
+ el.textContent = message;
+ el.style.display = 'block';
 
-    // --- скелет (иерархия костей) ---
-    const root = new THREE.Group(); scene.add(root);
+ clearTimeout(window.toastTimer);
 
-    const shadow = add(root, new THREE.CircleGeometry(0.42, 24), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.3 }), 0, 0.01, 0, -Math.PI / 2);
+ window.toastTimer = setTimeout(() => {
+  el.style.display = 'none';
+ },2500);
+}
 
-    const hips = new THREE.Group(); hips.position.y = 0.62; root.add(hips);
-    add(hips, new THREE.BoxGeometry(0.46, 0.22, 0.28), mDark, 0, 0.05, 0);
-    add(hips, new THREE.BoxGeometry(0.47, 0.08, 0.29), mPurple, 0, -0.04, 0); // пояс
+function shortId(uid) {
+ if(!uid) return '#GUEST';
+ return '#' + uid.slice(0,2).toUpperCase() + '-' +
+ uid.slice(-6).toUpperCase();
+}
 
-    const spine = new THREE.Group(); spine.position.y = 0.18; hips.add(spine);
-    add(spine, new THREE.BoxGeometry(0.52, 0.42, 0.3), mDark, 0, 0.26, 0);           // торс
-    add(spine, new THREE.BoxGeometry(0.5, 0.16, 0.31), mPurple, 0, 0.12, 0);          // низ толстовки
-    add(spine, new THREE.BoxGeometry(0.56, 0.1, 0.32), mDark, 0, 0.46, 0);            // плечевой пояс
+function updateHUD() {
+ $('coins').textContent = me.coins;
+ $('gems').textContent = me.gems;
+ $('trophies').textContent = me.trophies;
 
-    // эмблема-корона на груди
-    const emblem = new THREE.Group(); emblem.position.set(0, 0.3, 0.16); spine.add(emblem);
-    add(emblem, new THREE.BoxGeometry(0.14, 0.035, 0.02), mGold);
-    add(emblem, new THREE.BoxGeometry(0.035, 0.06, 0.02), mGold, -0.045, 0.045, 0);
-    add(emblem, new THREE.BoxGeometry(0.035, 0.08, 0.02), mGold, 0, 0.055, 0);
-    add(emblem, new THREE.BoxGeometry(0.035, 0.06, 0.02), mGold, 0.045, 0.045, 0);
+ $('playerName').textContent = me.nickname;
+ $('playerLevel').textContent = 'УРОВЕНЬ ' + me.level;
+}
 
-    // капюшон за головой
-    const hood = new THREE.Group(); hood.position.set(0, 0.62, -0.1); spine.add(hood);
-    add(hood, new THREE.SphereGeometry(0.3, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.75), mPurple, 0, 0, -0.02, 0, Math.PI, 0);
+async function loadPlayer(user) {
 
-    // голова
-    const head = new THREE.Group(); head.position.y = 0.78; spine.add(head);
-    add(head, new THREE.SphereGeometry(0.34, 24, 18), mSkin, 0, 0.1, 0, 0, 0, 0, 1, 0.95, 0.95);
-
-    // глаза
-    function makeEye(x) {
-      const g = new THREE.Group(); g.position.set(x, 0.12, 0.27); head.add(g);
-      add(g, new THREE.SphereGeometry(0.082, 12, 10), mWhite, 0, 0, 0, 0, 0, 0, 1, 1.2, 0.45);
-      add(g, new THREE.SphereGeometry(0.048, 10, 8), mIris, 0, 0, 0.045);
-      add(g, new THREE.SphereGeometry(0.022, 8, 6), mBlack, 0, 0, 0.07);
-      add(g, new THREE.SphereGeometry(0.013, 6, 5), M(0xffffff), 0.02, 0.025, 0.085);
-      return g;
-    }
-    const eyeL = makeEye(-0.13), eyeR = makeEye(0.13);
-
-    // брови
-    add(head, new THREE.BoxGeometry(0.13, 0.032, 0.03), mBlack, -0.13, 0.24, 0.28, 0, 0, 0.22);
-    add(head, new THREE.BoxGeometry(0.13, 0.032, 0.03), mBlack, 0.13, 0.24, 0.28, 0, 0, -0.22);
-
-    // рот
-    const mouth = add(head, new THREE.SphereGeometry(0.055, 10, 8), M(0x3a1030), 0, -0.03, 0.3, 0, 0, 0, 1.15, 0.75, 0.4);
-
-    // волосы — растрёпанные шипы
-    const hairSpikes = [
-      [-0.14, 0.34, 0.05, 0.5, -0.25], [0.02, 0.4, 0.0, 0.0, 0.05], [0.16, 0.34, 0.05, -0.45, 0.25],
-      [-0.24, 0.26, -0.02, 0.35, -0.5], [0.26, 0.26, -0.02, -0.35, 0.5], [0.0, 0.3, -0.18, -0.1, 0.0], [-0.1, 0.36, -0.1, 0.2, -0.2]
-    ];
-    hairSpikes.forEach((s, i) => {
-      add(head, new THREE.ConeGeometry(0.13, 0.34, 8), i % 2 ? mHairB : mHairA, s[0], s[1], s[2], s[3], s[4], 0, 1, 1.15, 1);
-    });
-    add(head, new THREE.SphereGeometry(0.33, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.42), mHairA, 0, 0.12, -0.02, Math.PI, 0, 0, 1.02, 1.1, 1.02); // основа волос
-
-    // наушники (золотые)
-    const band = add(head, new THREE.TorusGeometry(0.375, 0.035, 8, 24, Math.PI), mGold, 0, 0.14, 0, 0, 0, 0);
-    add(head, new THREE.CylinderGeometry(0.105, 0.105, 0.06, 14), mGold, -0.36, 0.1, 0, 0, 0, Math.PI / 2);
-    add(head, new THREE.CylinderGeometry(0.105, 0.105, 0.06, 14), mGold, 0.36, 0.1, 0, 0, 0, Math.PI / 2);
-    add(head, new THREE.CylinderGeometry(0.07, 0.07, 0.065, 12), mBlack, -0.36, 0.1, 0, 0, 0, Math.PI / 2);
-    add(head, new THREE.CylinderGeometry(0.07, 0.07, 0.065, 12), mBlack, 0.36, 0.1, 0, 0, 0, Math.PI / 2);
-
-    // руки
-    function makeArm(side) { // side: -1 левая, +1 правая
-      const sh = new THREE.Group(); sh.position.set(side * 0.33, 0.42, 0); spine.add(sh);
-      add(sh, new THREE.CylinderGeometry(0.075, 0.07, 0.26, 10), mDark, 0, -0.13, 0);
-      const el = new THREE.Group(); el.position.y = -0.26; sh.add(el);
-      add(el, new THREE.CylinderGeometry(0.065, 0.06, 0.24, 10), mPurple, 0, -0.12, 0);
-      add(el, new THREE.SphereGeometry(0.075, 10, 8), mSkin, 0, -0.27, 0); // ладонь
-      return { sh, el };
-    }
-    const armL = makeArm(-1), armR = makeArm(1);
-
-    // ноги
-    function makeLeg(side) {
-      const hip = new THREE.Group(); hip.position.set(side * 0.14, -0.02, 0); hips.add(hip);
-      add(hip, new THREE.CylinderGeometry(0.095, 0.085, 0.3, 10), mDark, 0, -0.15, 0);
-      const knee = new THREE.Group(); knee.position.y = -0.3; hip.add(knee);
-      add(knee, new THREE.CylinderGeometry(0.08, 0.075, 0.26, 10), mDark, 0, -0.13, 0);
-      const shoe = new THREE.Group(); shoe.position.y = -0.28; knee.add(shoe);
-      add(shoe, new THREE.BoxGeometry(0.17, 0.09, 0.26), mWhite, 0, -0.04, 0.03);
-      add(shoe, new THREE.BoxGeometry(0.18, 0.035, 0.27), mPurple, 0, -0.09, 0.03);
-      add(shoe, new THREE.BoxGeometry(0.08, 0.03, 0.02), mGold, 0, 0.005, 0.165);
-      return { hip, knee };
-    }
-    const legL = makeLeg(-1), legR = makeLeg(1);
-
-    // --- анимационная машина ---
-    const pose = {
-      hipsY: 0, spineX: 0, headYaw: 0, headPitch: 0, headRoll: 0,
-      aLz: -0.16, aRx: 0, aLelb: -0.25, aRz: 0.16, aRx: 0, aRelb: -0.25,
-      mouthX: 1.15, mouthY: 0.75, eyeOpen: 1, legBend: 0, bob: 0
-    };
-    const target = Object.assign({}, pose);
-    let mood = { name: 'idle', t: 0, dur: 0 };
-    let nextBlink = 2, blinking = 0, nextIdleEvent = 5;
-
-    function setAnim(name) { mood = { name, t: 0, dur: 0 }; }
-
-    const lerp = (a, b, k) => a + (b - a) * k;
-    const smooth = p => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-
-    function computeTargets(dt, t) {
-      // базовые значения
-      Object.assign(target, {
-        hipsY: 0, spineX: 0.02, headYaw: 0, headPitch: 0, headRoll: 0,
-        aLz: -0.16, aLx: 0.08, aLelb: -0.25,
-        aRz: 0.16, aRx: 0.08, aRelb: -0.25,
-        mouthX: 1.15, mouthY: 0.75, eyeOpen: 1, legBend: 0, bob: 0
-      });
-      const idleBob = Math.sin(t * 2.2) * 0.02;
-      const breathe = 1 + Math.sin(t * 2.2) * 0.02;
-
-      if (mood.name === 'idle') {
-        target.bob = idleBob;
-        target.headYaw = Math.sin(t * 0.55) * 0.09;
-        target.headPitch = Math.sin(t * 0.85) * 0.03;
-        target.aLz = -0.16 + Math.sin(t * 2.2 + 1.2) * 0.04;
-        target.aRz = 0.16 - Math.sin(t * 2.2 + 1.2) * 0.04;
-        chest.scale.y = breathe;
-
-        // случайные события
-        if (t > nextIdleEvent) {
-          const r = Math.random();
-          if (r < 0.45) setAnim('lookAround');
-          else if (r < 0.7) setAnim('yawn');
-          else setAnim('smile');
-          nextIdleEvent = t + 4 + Math.random() * 4;
-        }
-        if (t > nextBlink) { blinking = 0.12; nextBlink = t + 2.5 + Math.random() * 2.5; }
-      }
-      else if (mood.name === 'lookAround') {
-        mood.dur += dt;
-        const p = Math.min(1, mood.dur / 2.2);
-        const s = smooth(Math.min(1, p * 2)) * smooth(Math.max(0, (p - 0.5) * 2));
-        target.headYaw = (mood._dir || (mood._dir = Math.random() < 0.5 ? -1 : 1)) * 0.55 * s;
-        if (p >= 1) setAnim('idle');
-      }
-      else if (mood.name === 'yawn') {
-        mood.dur += dt;
-        const p = mood.dur / 2.8;
-        if (p < 0.35) { const s = smooth(p / 0.35); target.aLz = -2.3 * s; target.aRz = 2.3 * s; target.aLx = -0.2 * s; target.aRx = -0.2 * s; target.headPitch = -0.12 * s; target.mouthY = 0.75 + 1.9 * s; target.mouthX = 1.15 - 0.25 * s; target.eyeOpen = 1 - 0.5 * s; }
-        else if (p < 0.65) { target.aLz = -2.3; target.aRz = 2.3; target.mouthY = 2.65; target.mouthX = 0.9; }
-        else { const s = smooth((p - 0.65) / 0.35); target.aLz = -2.3 * (1 - s) - 0.16 * s; target.aRz = 2.3 * (1 - s) + 0.16 * s; target.mouthY = 2.65 - 1.9 * s; }
-        if (p >= 1) setAnim('idle');
-      }
-      else if (mood.name === 'smile') {
-        mood.dur += dt;
-        const p = mood.dur / 2.4;
-        const s = smooth(Math.min(1, p * 2)) * smooth(Math.max(0, (p - 0.6) * 2.5));
-        target.mouthX = 1.15 + 0.5 * s; target.mouthY = 0.75 - 0.2 * s;
-        target.headRoll = 0.1 * s; target.eyeOpen = 1 - 0.3 * s;
-        if (p >= 1) setAnim('idle');
-      }
-      else if (mood.name === 'victory') {
-        mood.dur += dt;
-        const p = mood.dur / 2.6;
-        const s = smooth(Math.min(1, p * 1.6)) * (p < 0.8 ? 1 : smooth(Math.max(0, (1 - p) / 0.2)));
-        target.aLz = -2.6 * s - 0.16 * (1 - s); target.aRz = 2.6 * s + 0.16 * (1 - s);
-        target.aLelb = -0.25 - 0.6 * s; target.aRelb = -0.25 - 0.6 * s;
-        target.mouthX = 1.15 + 0.6 * s; target.mouthY = 0.75 - 0.15 * s;
-        target.eyeOpen = 1 - 0.8 * s;
-        target.bob = Math.abs(Math.sin(mood.dur * 9)) * 0.09 * s;
-        target.headRoll = Math.sin(mood.dur * 6) * 0.12 * s;
-        if (p >= 1) setAnim('idle');
-      }
-      else if (mood.name === 'defeat') {
-        mood.dur += dt;
-        const p = mood.dur / 2.8;
-        const s = smooth(Math.min(1, p * 1.3)) * (p < 0.75 ? 1 : smooth(Math.max(0, (1 - p) / 0.25)));
-        target.headPitch = 0.5 * s; target.spineX = 0.22 * s;
-        target.aLz = 0.5 * s - 0.16 * (1 - s); target.aRz = -0.5 * s + 0.16 * (1 - s);
-        target.mouthY = 0.75 - 0.45 * s; target.mouthX = 1.15 - 0.3 * s;
-        target.eyeOpen = 1 - 0.4 * s;
-        target.hipsY = -0.06 * s;
-        if (p >= 1) setAnim('idle');
-      }
-      else if (mood.name === 'hit') {
-        mood.dur += dt;
-        const p = mood.dur / 0.38;
-        const s = Math.sin(Math.min(1, p) * Math.PI);
-        target.spineX = -0.35 * s; target.headPitch = -0.25 * s;
-        target.aLz = -0.16 - 0.9 * s; target.aRz = 0.16 + 0.9 * s;
-        target.eyeOpen = 1 - 0.7 * s;
-        if (p >= 1) { setAnim('idle'); flash(0); }
-      }
-      else if (mood.name === 'battleStart') {
-        mood.dur += dt;
-        const p = Math.min(1, mood.dur / 1.1);
-        const s = smooth(p);
-        target.hipsY = -0.13 * s; target.spineX = 0.22 * s;
-        target.aLx = -0.9 * s + 0.08 * (1 - s); target.aRx = -0.9 * s + 0.08 * (1 - s);
-        target.aLelb = -0.25 - 1.5 * s; target.aRelb = -0.25 - 1.5 * s;
-        target.aLz = -0.16 - 0.35 * s; target.aRz = 0.16 + 0.35 * s;
-        target.legBend = 0.4 * s;
-        target.headPitch = -0.06 * s;
-        if (p >= 1) { mood.name = 'battleHold'; }
-      }
-      else if (mood.name === 'battleHold') {
-        // держим боевую стойку с лёгким покачиванием
-        target.hipsY = -0.13 + Math.sin(t * 3) * 0.015;
-        target.spineX = 0.22 + Math.sin(t * 3) * 0.02;
-        target.aLx = -0.9; target.aRx = -0.9;
-        target.aLelb = -1.75; target.aRelb = -1.75;
-        target.aLz = -0.51; target.aRz = 0.51;
-        target.legBend = 0.4;
-        target.headPitch = -0.06;
-        if (t > nextBlink) { blinking = 0.12; nextBlink = t + 2 + Math.random() * 2; }
-      }
-
-      if (blinking > 0) { blinking -= dt; target.eyeOpen = Math.min(target.eyeOpen, 0.08); }
-    }
-
-    let flashT = 0;
-    function flash(v) { allMats.forEach(m => { if (m.emissive) m.emissive.setHex(v); }); }
-    function doFlash() { flashT = 0.25; allMats.forEach(m => { if (m.emissive) m.emissive.setHex(0xff3333); }); }
-
-    function applyTargets(dt) {
-      const k = 1 - Math.pow(0.0001, dt);
-      for (const key in pose) pose[key] = lerp(pose[key], target[key], k);
-
-      hips.position.y = 0.62 + pose.hipsY + pose.bob;
-      spine.rotation.x = pose.spineX;
-      head.rotation.y = pose.headYaw;
-      head.rotation.x = pose.headPitch;
-      head.rotation.z = pose.headRoll;
-      armL.sh.rotation.z = pose.aLz; armL.sh.rotation.x = pose.aLx; armL.el.rotation.x = pose.aLelb;
-      armR.sh.rotation.z = pose.aRz; armR.sh.rotation.x = pose.aRx; armR.el.rotation.x = pose.aRelb;
-      mouth.scale.set(pose.mouthX, pose.mouthY, 0.4);
-      [eyeL, eyeR].forEach(e => e.scale.y = Math.max(0.06, pose.eyeOpen));
-      legL.hip.rotation.x = pose.legBend; legR.hip.rotation.x = pose.legBend;
-      legL.knee.rotation.x = -pose.legBend * 1.4; legR.knee.rotation.x = -pose.legBend * 1.4;
-      hips.position.y -= pose.legBend * 0.1;
-      if (flashT > 0) { flashT -= dt; if (flashT <= 0) flash(0); }
-    }
-
-    // --- вращение пальцем ---
-    let yaw = 0, targetYaw = 0, dragging = false, lastX = 0;
-    canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; canvas.setPointerCapture(e.pointerId); });
-    canvas.addEventListener('pointermove', e => {
-      if (!dragging) return;
-      targetYaw += (e.clientX - lastX) * 0.012;
-      lastX = e.clientX;
-    });
-    const stopDrag = () => { dragging = false; targetYaw = 0; };
-    canvas.addEventListener('pointerup', stopDrag);
-    canvas.addEventListener('pointercancel', stopDrag);
-
-    // --- размеры ---
-    function resize() {
-      const slot = canvas.parentElement;
-      if (!slot) return;
-      const w = slot.clientWidth || 100, h = slot.clientHeight || 100;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      const hf = THREE.MathUtils.degToRad(17.5);
-      const distH = 1.25 / Math.tan(hf);
-      const distW = 0.62 / (Math.tan(hf) * camera.aspect);
-      camera.position.set(0, 1.0, Math.max(distH, distW) + 0.35);
-      camera.lookAt(0, 0.95, 0);
-      camera.updateProjectionMatrix();
-    }
-    window.addEventListener('resize', resize);
-
-    const clock = new THREE.Clock();
-    function loop() {
-      requestAnimationFrame(loop);
-      if (canvas.style.display === 'none' || !canvas.parentElement) return;
-      const dt = Math.min(0.05, clock.getDelta());
-      const t = clock.elapsedTime;
-      computeTargets(dt, t);
-      applyTargets(dt);
-      if (!dragging) targetYaw = lerp(targetYaw, 0, 1 - Math.pow(0.02, dt));
-      yaw = lerp(yaw, targetYaw, 1 - Math.pow(0.001, dt));
-      root.rotation.y = yaw;
-      renderer.render(scene, camera);
-    }
-    loop();
-
-    nex = {
-      setAnim,
-      hit: () => { doFlash(); setAnim('hit'); },
-      victory: () => setAnim('victory'),
-      defeat: () => setAnim('defeat'),
-      battleStart: () => setAnim('battleStart'),
-      resize
-    };
-    return true;
-  }
-
-  const has3D = initNex();
-  if (has3D) { ['fb-menu','fb-battle','fb-result'].forEach(id => $(id).style.display = 'none'); }
-
-  const nexSlots = { 'screen-menu': 'nex-slot-menu', 'screen-battle': 'nex-slot-battle', 'screen-result': 'nex-slot-result' };
-  const nexFbBySlot = { 'nex-slot-menu': 'fb-menu', 'nex-slot-battle': 'fb-battle', 'nex-slot-result': 'fb-result' };
-  function mountNexFor(screenId) {
-    const canvas = $('nex-canvas');
-    if (!has3D) return;
-    const slotId = nexSlots[screenId];
-    if (!slotId) { canvas.style.display = 'none'; return; }
-    const slot = $(slotId);
-    slot.appendChild(canvas);
-    canvas.style.display = 'block';
-    Object.values(nexSlots).forEach(s => { if (s !== slotId) $(nexFbBySlot[s]).classList.remove('show'); });
-    requestAnimationFrame(() => nex.resize());
-    if (screenId === 'screen-menu' && (moodName() === 'battleHold')) nex.setAnim('idle');
-  }
-  function moodName() { return nex ? nex.mood || 'idle' : 'idle'; }
-
-  // ===== ЭКРАН ЗАГРУЗКИ =====
-  const loadTimer = setInterval(() => {
-    let p = parseFloat($('load-fill').style.width) || 0;
-    p = Math.min(100, p + 4 + Math.random() * 8);
-    $('load-fill').style.width = p + '%';
-    $('load-percent').textContent = 'ЗАГРУЗКА АРЕНЫ… ' + Math.floor(p) + '%';
-    if (p >= 100) {
-      clearInterval(loadTimer);
-      setTimeout(() => enterGame(), 350);
-    }
-  }, 90);
-
-  function enterGame() {
-    if (!me.uid) { show('screen-login'); return; }
-    renderMenu();
-    show('screen-menu');
-  }
-
-  // ===== ВХОД =====
-  $('btn-login').onclick = () => {
-    $('btn-login').disabled = true;
-    auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
-      .catch(err => toast('Ошибка входа: ' + err.code, true))
-      .finally(() => $('btn-login').disabled = false);
+ if(!user) {
+  me = {
+   uid:null,
+   nickname:'Гость',
+   coins:0,
+   gems:0,
+   level:1,
+   trophies:0
   };
 
-  // ===== ПРОФИЛЬ =====
-  function renderProfile() {
-    $('nickname').value = me.nickname;
-    $('player-id').textContent = shortId(me.uid);
-    $('avatar').textContent = (me.nickname || 'R').charAt(0).toUpperCase();
-    $('p-level').textContent = me.level;
+  guest = true;
+  enterGame();
+  return;
+ }
+
+ guest = false;
+
+ try {
+  const ref = db.collection('players').doc(user.uid);
+  const snap = await ref.get();
+
+  let data = snap.data();
+
+  if(!data) {
+   data = {
+    uid:user.uid,
+    nickname:user.displayName || 'Игрок',
+    coins:0,
+    gems:0,
+    level:1,
+    trophies:0,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   };
+
+   await ref.set(data);
   }
 
-  function renderMenu() {
-    $('m-nickname').textContent = me.nickname;
-    $('m-nickname2').textContent = me.nickname;
-    $('m-avatar').textContent = (me.nickname || 'R').charAt(0).toUpperCase();
-    $('m-level').textContent = me.level;
-    $('m-rank').textContent = me.level;
-    $('m-coins').textContent = me.coins;
-    $('m-gems').textContent = me.gems;
-    $('m-trophies').textContent = me.trophies;
-  }
-
-  $('btn-edit-nick').onclick = () => $('nickname').focus();
-
-  $('btn-save').onclick = async () => {
-    const user = auth.currentUser;
-    if (!user) return;
-    const name = $('nickname').value.trim();
-    if (name.length < 2) { toast('Ник: минимум 2 символа', true); return; }
-    $('btn-save').disabled = true;
-    try {
-      await db.collection('players').doc(user.uid).update({ nickname: name });
-      me.nickname = name;
-      toast('Сохранено! ✅');
-      renderProfile(); renderMenu();
-    } catch (e) {
-      await db.collection('players').doc(user.uid).set({
-        uid: user.uid, nickname: name,
-        coins: 0, gems: 0, level: 1, trophies: 0,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
-      me.nickname = name;
-      toast('Профиль создан! 🎉');
-      renderProfile(); renderMenu();
-    }
-    $('btn-save').disabled = false;
+  me = {
+   uid:user.uid,
+   nickname:data.nickname || user.displayName || 'Игрок',
+   coins:Number(data.coins) || 0,
+   gems:Number(data.gems) || 0,
+   level:Number(data.level) || 1,
+   trophies:Number(data.trophies) || 0
   };
 
-  $('btn-logout').onclick = () => auth.signOut();
-  $('btn-back-menu').onclick = () => { renderMenu(); show('screen-menu'); };
-  $('chip-profile').onclick = () => { renderProfile(); show('screen-profile'); };
-
-  // ===== БОЙ =====
-  const BOT_NAMES = ['Танк Толя', 'Мега Пупс', 'Громобой', 'Кикбоксёр Кузя'];
-  const BOT_EMOJI = ['🤖', '🦍', '🧟', '🤡'];
-  let battle = null;
-
-  $('btn-fight').onclick = startBattle;
-  $('btn-again').onclick = startBattle;
-  $('btn-to-menu').onclick = () => { renderMenu(); show('screen-menu'); };
-
-  function startBattle() {
-    clearInterval(botTimer); clearInterval(tickTimer);
-    battle = {
-      myHp: 100, enHp: 100,
-      enName: BOT_NAMES[Math.floor(Math.random() * BOT_NAMES.length)],
-      time: 60, over: false
-    };
-    $('b-myname').textContent = me.nickname;
-    $('b-enname').textContent = battle.enName;
-    $('b-enlabel').textContent = battle.enName;
-    $('b-enemyemoji').textContent = BOT_EMOJI[Math.floor(Math.random() * BOT_EMOJI.length)];
-    updateBars();
-    $('b-log').textContent = 'Бой начался!';
-    $('btn-attack').disabled = false;
-    if (has3D) nex.battleStart();
-    show('screen-battle');
-
-    botTimer = setInterval(() => {
-      if (battle.over) return;
-      const dmg = 8 + Math.floor(Math.random() * 8);
-      battle.myHp = Math.max(0, battle.myHp - dmg);
-      $('b-log').textContent = battle.enName + ' бьёт тебя на ' + dmg + '!';
-      $('b-enemyemoji').classList.remove('hit'); void $('b-enemyemoji').offsetWidth;
-      $('b-enemyemoji').classList.add('hit');
-      document.body.classList.add('shake');
-      setTimeout(() => document.body.classList.remove('shake'), 200);
-      if (has3D) nex.hit();
-      updateBars();
-      if (battle.myHp <= 0) endBattle(false);
-    }, 1400);
-
-    tickTimer = setInterval(() => {
-      if (battle.over) return;
-      battle.time--;
-      $('b-timer').textContent = battle.time;
-      if (battle.time <= 0) endBattle(battle.myHp >= battle.enHp);
-    }, 1000);
+  if(!data.nickname) {
+   show('profile');
+  } else {
+   enterGame();
   }
 
-  $('btn-attack').onclick = () => {
-    if (!battle || battle.over) return;
-    const dmg = 10 + Math.floor(Math.random() * 9);
-    battle.enHp = Math.max(0, battle.enHp - dmg);
-    $('b-log').textContent = 'Ты бьёшь ' + battle.enName + ' на ' + dmg + '!';
-    $('b-enemyemoji').classList.remove('hit'); void $('b-enemyemoji').offsetWidth;
-    $('b-enemyemoji').classList.add('hit');
-    updateBars();
-    if (battle.enHp <= 0) endBattle(true);
-  };
+ } catch(error) {
+  console.error(error);
+  toast('Ошибка загрузки профиля');
+ }
+}
 
-  $('btn-flee').onclick = () => {
-    if (battle && !battle.over) { battle.over = true; clearInterval(botTimer); clearInterval(tickTimer); }
-    renderMenu(); show('screen-menu');
-  };
+function enterGame() {
+ updateHUD();
+ show('menu');
+ initNex();
+}
 
-  function updateBars() {
-    $('b-myhp').style.width = battle.myHp + '%';
-    $('b-enhp').style.width = battle.enHp + '%';
-    $('b-myhp-text').textContent = battle.myHp;
-    $('b-enhp-text').textContent = battle.enHp;
+$('googleLogin').onclick = async () => {
+ if(!auth) {
+  toast('Firebase недоступен');
+  return;
+ }
+
+ try {
+  $('googleLogin').disabled = true;
+
+  await auth.signInWithPopup(
+   new firebase.auth.GoogleAuthProvider()
+  );
+
+ } catch(error) {
+  toast('Ошибка входа: ' + error.code);
+ } finally {
+  $('googleLogin').disabled = false;
+ }
+};
+
+$('guestLogin').onclick = () => {
+ guest = true;
+
+ me = {
+  uid:null,
+  nickname:'Гость',
+  coins:0,
+  gems:0,
+  level:1,
+  trophies:0
+ };
+
+ $('nickname').value = '';
+ show('profile');
+};
+
+$('saveProfile').onclick = async () => {
+
+ const name = $('nickname').value.trim();
+
+ if(name.length < 2) {
+  toast('Минимум 2 символа');
+  return;
+ }
+
+ $('saveProfile').disabled = true;
+
+ try {
+
+  if(auth && auth.currentUser) {
+   await db.collection('players')
+    .doc(auth.currentUser.uid)
+    .update({nickname:name});
   }
 
-  async function endBattle(win) {
-    battle.over = true;
-    clearInterval(botTimer); clearInterval(tickTimer);
-    $('btn-attack').disabled = true;
+  me.nickname = name;
 
-    const dTroph = win ? 5 : -3;
-    const dCoins = win ? 10 : 2;
-    me.trophies = Math.max(0, me.trophies + dTroph);
-    me.coins += dCoins;
+  toast('Профиль сохранён');
 
-    $('r-title').textContent = win ? 'ПОБЕДА!' : 'ПОРАЖЕНИЕ';
-    $('r-title').className = 'result-title ' + (win ? 'win' : 'lose');
-    $('r-troph').textContent = (dTroph >= 0 ? '+' : '') + dTroph;
-    $('r-coins').textContent = '+' + dCoins;
-    $('r-trophies').className = 'reward-pill ' + (dTroph >= 0 ? 'up' : 'down');
-    if (has3D) (win ? nex.victory() : nex.defeat());
-    show('screen-result');
+  enterGame();
 
-    try {
-      await db.collection('players').doc(me.uid).update({ trophies: me.trophies, coins: me.coins });
-    } catch (e) { /* не критично */ }
-  }
+ } catch(error) {
+  toast('Ошибка сохранения');
+ } finally {
+  $('saveProfile').disabled = false;
+ }
+};
 
-  // ===== ЗАПУСК =====
-  auth.onAuthStateChanged(async user => {
-    if (!user) {
-      me = { uid: null, nickname: '', coins: 0, gems: 0, level: 1, trophies: 0 };
-      enterGame();
-      return;
-    }
-    try {
-      const snap = await db.collection('players').doc(user.uid).get();
-      let data = snap.data();
-      if (!data) {
-        data = {
-          uid: user.uid,
-          nickname: user.displayName || 'Игрок',
-          coins: 0, gems: 0, level: 1, trophies: 0,
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        };
-        await db.collection('players').doc(user.uid).set(data);
-      }
-      me = {
-        uid: user.uid,
-        nickname: data.nickname || user.displayName || 'Игрок',
-        coins: data.coins || 0, gems: data.gems || 0,
-        level: data.level || 1, trophies: data.trophies || 0
-      };
-      enterGame();
-    } catch (e) {
-      toast('Ошибка базы: ' + (e.code || ''), true);
-      show('screen-login');
-    }
+if(auth) {
+ auth.onAuthStateChanged(loadPlayer);
+} else {
+ setTimeout(() => {
+  show('login');
+ },500);
+}
+
+// ------------------------------
+// НАВИГАЦИЯ
+// ------------------------------
+
+const pageContent = $('pageContent');
+
+const pageTemplates = {
+
+ fighters: `
+ <h1>БОЙЦЫ</h1>
+ <p class="page-description">
+ Коллекция героев Rumble Revolution.
+ </p>
+
+ <div class="cards">
+  <article class="card">
+   <div class="card-art">🦸🏻‍♂️</div>
+   <h3>NEX</h3>
+   <p>Первый страж. Универсальный боец.</p><p style="color:#ffd16b;margin-top:12px">
+   ВЫБРАН
+   </p>
+  </article>
+
+  <article class="card">
+   <div class="card-art">🛡️</div>
+   <h3>НОВЫЙ БОЕЦ</h3>
+   <p>Новые герои будут добавляться в коллекцию.</p>
+   <p style="color:#a99bbd;margin-top:12px">СКОРО</p>
+  </article>
+ </div>
+ `,
+
+ shop: `
+ <h1>МАГАЗИН</h1>
+ <p class="page-description">
+ Коллекция предметов и косметики.
+ </p>
+
+ <div class="cards">
+  <article class="card">
+   <div class="card-art">👑</div>
+   <h3>КОРОНА ЧЕМПИОНА</h3>
+   <p>Особый облик для настоящего победителя.</p>
+   <button class="secondary" disabled>СКОРО</button>
+  </article>
+
+  <article class="card">
+   <div class="card-art">✨</div>
+   <h3>ЗОЛОТОЙ ЭФФЕКТ</h3>
+   <p>Особый визуальный эффект.</p>
+   <button class="secondary" disabled>СКОРО</button>
+  </article>
+ </div>
+ `,
+
+ modes: `
+ <h1>РЕЖИМЫ</h1>
+ <p class="page-description">
+ Выбери испытание.
+ </p>
+
+ <div class="cards">
+  <article class="card">
+   <div class="card-art">⚔️</div>
+   <h3>ДУЭЛЬ</h3>
+   <p>Тренировочная битва против ИИ.</p>
+   <button class="primary" onclick="startBattle()">ИГРАТЬ</button>
+  </article>
+
+  <article class="card">
+   <div class="card-art">💠</div>
+   <h3>ЗАХВАТ ЯДРА</h3>
+   <p>Командный режим находится в разработке.</p>
+   <button class="secondary" disabled>СКОРО</button>
+  </article>
+
+  <article class="card">
+   <div class="card-art">👥</div>
+   <h3>КОМАНДНЫЙ БОЙ</h3>
+   <p>Матчи 3 на 3 будут добавлены позже.</p>
+   <button class="secondary" disabled>СКОРО</button>
+  </article>
+ </div>
+ `,
+
+ profilePage: `
+ <h1>ПРОФИЛЬ</h1>
+ <p class="page-description">
+ Информация о твоём бойце.
+ </p>
+
+ <div class="cards">
+  <article class="card">
+   <div class="card-art">👑</div>
+   <h3>${me.nickname}</h3>
+   <p>${shortId(me.uid)}</p>
+  </article>
+
+  <article class="card">
+   <h3>🏆 ТРОФЕИ</h3>
+   <div class="card-art">${me.trophies}</div>
+  </article>
+
+  <article class="card">
+   <h3>◈ МОНЕТЫ</h3>
+   <div class="card-art">${me.coins}</div>
+  </article>
+
+  <article class="card">
+   <h3>✦ КРИСТАЛЛЫ</h3>
+   <div class="card-art">${me.gems}</div>
+  </article>
+ </div>
+
+ <br>
+ <button class="secondary" onclick="changeNickname()">
+ ИЗМЕНИТЬ НИК
+ </button>
+ `
+};
+
+function openPage(page) {
+
+ if(page === 'home') {
+  show('menu');
+  return;
+ }
+
+ pageContent.innerHTML = pageTemplates[page] || '';
+
+ show('pages');
+
+ document.querySelectorAll('.nav-button').forEach(button => {
+  button.classList.toggle(
+   'active',
+   button.dataset.page === page
+  );
+ });
+}
+
+document.querySelectorAll('[data-page]').forEach(button => {
+ button.addEventListener('click',() => {
+  openPage(button.dataset.page);
+ });
+});
+
+$('backHome').onclick = () => {
+ show('menu');
+};
+
+function changeNickname() {
+
+ const name = prompt('Новый никнейм:',me.nickname);
+
+ if(!name || name.trim().length < 2) return;
+
+ const newName = name.trim().slice(0,18);
+
+ if(auth && auth.currentUser) {
+  db.collection('players')
+   .doc(me.uid)
+   .update({nickname:newName})
+   .then(() => {
+    me.nickname = newName;
+    updateHUD();
+    openPage('profilePage');
+    toast('Ник сохранён');
+   })
+   .catch(() => toast('Ошибка сохранения'));
+ } else {
+  me.nickname = newName;
+  updateHUD();
+  openPage('profilePage');
+ }
+}
+
+// ------------------------------
+// 3D NEX
+// ------------------------------
+
+let nex = null;
+let nexRenderer = null;
+let nexScene = null;
+let nexCamera = null;
+let nexClock = new THREE.Clock();
+
+function initNex() {
+
+ if(nexRenderer || !window.THREE) return;
+
+ const canvas = $('fighterCanvas');
+
+ nexScene = new THREE.Scene();
+
+ nexCamera = new THREE.PerspectiveCamera(
+  35,
+  1,
+  0.1,
+  100
+ );
+
+ nexCamera.position.set(0,1.3,6);
+
+ nexRenderer = new THREE.WebGLRenderer({
+  canvas:canvas,
+  alpha:true,
+  antialias:true
+ });
+
+ nexRenderer.setPixelRatio(
+  Math.min(window.devicePixelRatio,2)
+ );
+
+ nexScene.add(
+  new THREE.HemisphereLight(0xffffff,0x382050,2)
+ );
+
+ const light = new THREE.DirectionalLight(
+  0xffe1b4,
+  3
+ );
+
+ light.position.set(4,5,5);
+ nexScene.add(light);const rim = new THREE.PointLight(
+  0x9955ff,
+  3,
+  10
+ );
+
+ rim.position.set(-3,2,-2);
+ nexScene.add(rim);
+
+ nex = new THREE.Group();
+ nexScene.add(nex);
+
+ const material = (color,metalness=0,roughness=.5) =>
+  new THREE.MeshStandardMaterial({
+   color,
+   metalness,
+   roughness
   });
-</script>
-</body>
-</html>
+
+ const skin = material(0xffc49c);
+ const hair = material(0x7738cf,.15);
+ const dark = material(0x21162f,.35);
+ const purple = material(0x6733b2,.2);
+ const gold = material(0xf4c65e,.7,.25);
+ const white = material(0xffffff);
+
+ function sphere(x,y,z,sx,sy,sz,mat) {
+
+  const mesh = new THREE.Mesh(
+   new THREE.SphereGeometry(1,24,18),
+   mat
+  );
+
+  mesh.position.set(x,y,z);
+  mesh.scale.set(sx,sy,sz);
+
+  nex.add(mesh);
+
+  return mesh;
+ }
+
+ function cube(x,y,z,sx,sy,sz,mat) {
+
+  const mesh = new THREE.Mesh(
+   new THREE.BoxGeometry(sx,sy,sz),
+   mat
+  );
+
+  mesh.position.set(x,y,z);
+  mesh.scale.set(1,1,1);
+
+  nex.add(mesh);
+
+  return mesh;
+ }
+
+ // ТЕЛО
+
+ sphere(0,1.15,0,.62,.75,.38,dark);
+
+ cube(0,1.35,0,1.05,.72,.68,purple);
+
+ cube(0,1.48,.36,.38,.2,.05,gold);
+
+ // НОГИ
+
+ cube(-.28,.53,0,.38,.55,.42,dark);
+ cube(.28,.53,0,.38,.55,.42,dark);
+
+ cube(-.29,.22,.12,.48,.18,.65,purple);
+ cube(.29,.22,.12,.48,.18,.65,purple);
+
+ // РУКИ
+
+ sphere(-.66,1.35,0,.23,.5,.25,dark);
+ sphere(.66,1.35,0,.23,.5,.25,dark);
+
+ sphere(-.68,.95,.02,.2,.24,.2,skin);
+ sphere(.68,.95,.02,.2,.24,.2,skin);
+
+ // ГОЛОВА
+
+ sphere(0,2.1,0,.55,.62,.48,skin);
+
+ // ВОЛОСЫ
+
+ sphere(0,2.55,-.03,.61,.36,.48,hair);
+ sphere(-.48,2.2,0,.18,.42,.3,hair);
+ sphere(.48,2.2,0,.18,.42,.3,hair);
+ sphere(0,2.75,.06,.24,.18,.3,hair);
+
+ // ГЛАЗА
+
+ sphere(-.22,2.14,.42,.065,.09,.04,dark);
+ sphere(.22,2.14,.42,.065,.09,.04,dark);
+
+ sphere(-.22,2.17,.455,.025,.035,.015,white);
+ sphere(.22,2.17,.455,.025,.035,.015,white);
+
+ // УЛЫБКА
+
+ sphere(0,1.94,.45,.16,.045,.03,material(0x8c2947));
+
+ // НАУШНИКИ
+
+ sphere(-.59,2.18,0,.16,.3,.16,gold);
+ sphere(.59,2.18,0,.16,.3,.16,gold);
+
+ sphere(-.59,2.18,.06,.1,.22,.1,dark);
+ sphere(.59,2.18,.06,.1,.22,.1,dark);
+
+ nex.position.y=-.12;
+
+ // ВРАЩЕНИЕ ПАЛЬЦЕМ
+
+ let dragging = false;
+ let previousX = 0;
+
+ canvas.addEventListener('pointerdown',event => {
+  dragging = true;
+  previousX = event.clientX;
+  canvas.setPointerCapture(event.pointerId);
+ });
+
+ canvas.addEventListener('pointermove',event => {
+
+  if(!dragging) return;
+
+  const delta = event.clientX - previousX;
+
+  nex.rotation.y += delta * .012;
+
+  previousX = event.clientX;
+ });
+
+ canvas.addEventListener('pointerup',() => {
+  dragging = false;
+ });
+
+ canvas.addEventListener('pointercancel',() => {
+  dragging = false;
+ });
+
+ function resize() {
+
+  const rect = canvas.getBoundingClientRect();
+
+  if(!rect.width || !rect.height) return;
+
+  nexRenderer.setSize(
+   rect.width,
+   rect.height,
+   false
+  );
+
+  nexCamera.aspect = rect.width / rect.height;
+
+  nexCamera.updateProjectionMatrix();
+ }
+
+ window.addEventListener('resize',resize);
+
+ new ResizeObserver(resize).observe(canvas);
+
+ resize();
+
+ function animate() {
+
+  requestAnimationFrame(animate);
+
+  const t = nexClock.getElapsedTime();
+
+  nex.position.y = -.12 + Math.sin(t*1.6)*.035;
+
+  nexRenderer.render(nexScene,nexCamera);
+ }
+
+ animate();
+
+ $('fallback').classList.add('hidden');
+}
+
+// ------------------------------
+// ЗАГРУЗКА
+// ------------------------------
+
+let progress = 0;
+
+const loadingTimer = setInterval(() => {
+
+ progress += Math.random()*9 + 3;
+
+ progress = Math.min(progress,100);
+
+ $('loadProgress').style.width = progress+'%';
+
+ if(progress >= 100) {
+
+  clearInterval(loadingTimer);
+
+  setTimeout(() => {
+
+   if(auth) {
+    if(auth.currentUser) {
+     loadPlayer(auth.currentUser);
+    } else {
+     show('login');
+    }
+   } else {
+    show('login');
+   }
+
+  },400);
+ }
+
+},100);
+
+// ------------------------------
+// ГОТОВО
+// ------------------------------
+
+window.openPage = openPage;
+window.initNex = initNex;
+window.me = me;// ==========================================
+// RUMBLE REVOLUTION — BATTLE ENGINE
+// ==========================================
+
+const Battle = {
+ active:false,
+ over:false,
+ hp:100,
+ enemyHp:100,
+ superCharge:0,
+ coinsReward:0,
+ trophiesReward:0,
+ lastAttack:0,
+ lastEnemyAttack:0,
+ keys:{},
+ arena:null,
+ renderer:null,
+ scene:null,
+ camera:null,
+ player:null,
+ enemy:null,
+ clock:new THREE.Clock()
+};
+
+function battleStyles() {
+ if($('battleStyles')) return;
+
+ const style = document.createElement('style');
+ style.id = 'battleStyles';
+
+ style.textContent = `
+ #battleScreen {
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:#100b20;
+  color:white;
+  display:none;
+  overflow:hidden;
+  font-family:Arial,sans-serif;
+ }
+
+ #battleCanvas {
+  width:100%;
+  height:100%;
+  display:block;
+  touch-action:none;
+ }
+
+ .battle-hud {
+  position:absolute;
+  top:15px;
+  left:15px;
+  right:15px;
+  display:flex;
+  justify-content:space-between;
+  pointer-events:none;
+  gap:12px;
+ }
+
+ .battle-health {
+  width:170px;
+  max-width:42vw;
+  background:#21182e;
+  padding:10px;
+  border-radius:14px;
+  border:1px solid #ffffff25;
+ }
+
+ .health-track {
+  height:12px;
+  background:#49374e;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:7px;
+ }
+
+ .health-fill {
+  height:100%;
+  width:100%;
+  background:linear-gradient(90deg,#ff4b62,#ff9b55);
+  transition:width .2s;
+ }
+
+ .enemy-fill {
+  background:linear-gradient(90deg,#ffb33e,#ffe17b);
+ }
+
+ .battle-controls {
+  position:absolute;
+  bottom:25px;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  padding:0 25px;
+  pointer-events:none;
+ }
+
+ .battle-controls button {
+  pointer-events:auto;
+  border:3px solid #ffffff35;
+  border-radius:50%;
+  color:white;
+  font-weight:900;
+  background:linear-gradient(145deg,#8549dc,#46217c);
+  box-shadow:0 7px 0 #291443;
+  cursor:pointer;
+  touch-action:none;
+ }
+
+ #attackButton {
+  width:88px;
+  height:88px;
+  font-size:15px;
+ }
+
+ #superButton {
+  width:76px;
+  height:76px;
+  font-size:12px;
+  background:linear-gradient(145deg,#e9b64d,#a76519);
+  color:#291700;
+ }
+
+ #superButton.ready {
+  box-shadow:0 0 25px #ffd45b;
+ }
+
+ #movePad {
+  width:125px;
+  height:125px;
+  border-radius:50%;
+  background:#ffffff19;
+  border:2px solid #ffffff35;
+  position:relative;
+  pointer-events:auto;
+  touch-action:none;
+ }
+
+ #moveStick {
+  width:47px;
+  height:47px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#d9c7ff,#7953ba);
+  position:absolute;
+  left:37px;
+  top:37px;
+  pointer-events:none;
+ }
+
+ #battleResult {
+  position:absolute;
+  inset:0;
+  background:#100b20dd;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+ }
+
+ .result-panel {
+  width:min(390px,95vw);
+  padding:30px;
+  background:linear-gradient(150deg,#38205c,#171026);
+  border:1px solid #d5ad5c88;
+  border-radius:25px;
+  box-shadow:0 20px 70px #0009;
+ }
+
+ .result-title {
+  font-size:38px;
+  font-weight:1000;
+  color:#ffd16b;
+  margin-bottom:15px;
+ }
+
+ .result-rewards {
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  margin:22px 0;
+  font-size:20px;
+ }
+
+ .result-panel button {
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(90deg,#f3c35f,#e59a36);
+  color:#26142d;
+  font-weight:900;
+  font-size:16px;
+  margin-top:10px;
+ }
+
+ @media(max-width:600px) {
+  .battle-controls {
+   padding:0 14px;
+   bottom:20px;
+  }
+  #movePad {
+   width:110px;
+   height:110px;
+  }
+  #moveStick {
+   left:31px;
+   top:31px;
+  }
+ }
+ `;
+
+ document.head.appendChild(style);
+}
+
+function createBattleScreen() {
+
+ if($('battleScreen')) return;
+
+ battleStyles();
+
+ const screen = document.createElement('div');
+ screen.id = 'battleScreen';
+
+ screen.innerHTML = `
+  <canvas id="battleCanvas"></canvas>
+
+  <div class="battle-hud">
+   <div class="battle-health">
+    <strong id="myBattleName">NEX</strong>
+    <div id="myHpText">100 / 100</div>
+    <div class="health-track"><div id="myHpBar" class="health-fill"></div>
+    </div>
+   </div>
+
+   <div class="battle-health">
+    <strong>СОПЕРНИК</strong>
+    <div id="enemyHpText">100 / 100</div>
+    <div class="health-track">
+     <div id="enemyHpBar" class="health-fill enemy-fill"></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="battle-controls">
+   <div id="movePad">
+    <div id="moveStick"></div>
+   </div>
+
+   <button id="superButton">СУПЕР</button>
+   <button id="attackButton">АТАКА</button>
+  </div>
+
+  <div id="battleResult">
+   <div class="result-panel">
+    <div class="result-title" id="resultTitle">ПОБЕДА!</div>
+    <p id="resultDescription">Ты одержал победу!</p>
+
+    <div class="result-rewards">
+     <span id="rewardCoins">+0 ◈</span>
+     <span id="rewardTrophies">+0 🏆</span>
+    </div>
+
+    <button id="againButton">ЕЩЁ РАЗ</button>
+    <button id="exitBattleButton">В МЕНЮ</button>
+   </div>
+  </div>
+ `;
+
+ document.body.appendChild(screen);
+
+ $('attackButton').addEventListener('pointerdown',e => {
+  e.preventDefault();
+  battleAttack();
+ });
+
+ $('superButton').addEventListener('pointerdown',e => {
+  e.preventDefault();
+  battleSuper();
+ });
+
+ $('againButton').onclick = () => startBattle();
+
+ $('exitBattleButton').onclick = () => {
+  Battle.active = false;
+  screen.style.display = 'none';
+  show('menu');
+ };
+}
+
+// ==========================================
+// СОЗДАНИЕ АРЕНЫ
+// ==========================================
+
+function createArena() {
+
+ const canvas = $('battleCanvas');
+
+ Battle.scene = new THREE.Scene();
+ Battle.scene.background = new THREE.Color(0x17102b);
+ Battle.scene.fog = new THREE.Fog(0x17102b,12,35);
+
+ Battle.camera = new THREE.PerspectiveCamera(
+  48,
+  window.innerWidth/window.innerHeight,
+  .1,
+  100
+ );
+
+ Battle.camera.position.set(0,8,11);
+ Battle.camera.lookAt(0,0,0);
+
+ Battle.renderer = new THREE.WebGLRenderer({
+  canvas,
+  antialias:true
+ });
+
+ Battle.renderer.setPixelRatio(
+  Math.min(window.devicePixelRatio,2)
+ );
+
+ Battle.renderer.setSize(
+  window.innerWidth,
+  window.innerHeight
+ );
+
+ Battle.scene.add(
+  new THREE.HemisphereLight(0xffffff,0x44305d,2)
+ );
+
+ const sun = new THREE.DirectionalLight(0xffe4bd,2.5);
+ sun.position.set(4,8,5);
+ Battle.scene.add(sun);
+
+ const purpleLight = new THREE.PointLight(0x914cff,25,20);
+ purpleLight.position.set(-5,4,-3);
+ Battle.scene.add(purpleLight);
+
+ const floor = new THREE.Mesh(
+  new THREE.CylinderGeometry(8,8,.6,64),
+  new THREE.MeshStandardMaterial({
+   color:0x49316b,
+   roughness:.8
+  })
+ );
+
+ floor.position.y=-.4;
+ Battle.scene.add(floor);
+
+ const innerFloor = new THREE.Mesh(
+  new THREE.CircleGeometry(7.5,64),
+  new THREE.MeshStandardMaterial({
+   color:0x28203c,
+   roughness:.9
+  })
+ );
+
+ innerFloor.rotation.x=-Math.PI/2;
+ innerFloor.position.y=-.08;
+ Battle.scene.add(innerFloor);
+
+ const ring = new THREE.Mesh(
+  new THREE.TorusGeometry(6.7,.12,12,80),
+  new THREE.MeshStandardMaterial({
+   color:0xe9bd58,
+   metalness:.7,
+   roughness:.3
+  })
+ );
+
+ ring.rotation.x=Math.PI/2;
+ ring.position.y=.05;
+ Battle.scene.add(ring);
+
+ // ДЕКОР АРЕНЫ
+
+ for(let i=0;i<12;i++) {
+
+  const angle=i/12*Math.PI*2;
+
+  const pillar = new THREE.Mesh(
+   new THREE.CylinderGeometry(.28,.4,2.3,8),
+   new THREE.MeshStandardMaterial({
+    color:0x60418c,
+    metalness:.4
+   })
+  );
+
+  pillar.position.set(
+   Math.cos(angle)*8,
+   .75,
+   Math.sin(angle)*8
+  );
+
+  Battle.scene.add(pillar);
+ }
+
+ Battle.player = makeBattleFighter(0x7738cf,0xffc49c);
+ Battle.player.position.set(-2,0,1);
+
+ Battle.enemy = makeBattleFighter(0xb83c54,0xffc49c);
+ Battle.enemy.position.set(2,0,-1);
+
+ Battle.scene.add(Battle.player);
+ Battle.scene.add(Battle.enemy);
+
+ window.addEventListener('resize',resizeBattle);
+}
+
+// ==========================================
+// ПРОЦЕДУРНЫЙ БОЕЦ
+// ==========================================
+
+function makeBattleFighter(mainColor,skinColor) {
+
+ const group = new THREE.Group();
+
+ const main = new THREE.MeshStandardMaterial({
+  color:mainColor,
+  roughness:.4
+ });const skin = new THREE.MeshStandardMaterial({
+  color:skinColor
+ });
+
+ const dark = new THREE.MeshStandardMaterial({
+  color:0x21162f
+ });
+
+ const gold = new THREE.MeshStandardMaterial({
+  color:0xf0bf54,
+  metalness:.6,
+  roughness:.25
+ });
+
+ function part(x,y,z,sx,sy,sz,mat) {
+
+  const mesh = new THREE.Mesh(
+   new THREE.SphereGeometry(1,18,14),
+   mat
+  );
+
+  mesh.position.set(x,y,z);
+  mesh.scale.set(sx,sy,sz);
+  group.add(mesh);
+
+  return mesh;
+ }
+
+ part(0,.9,0,.52,.62,.35,main);
+ part(0,1.8,0,.43,.48,.39,skin);
+ part(0,2.12,-.02,.46,.25,.4,main);
+
+ part(-.2,1.85,.35,.045,.06,.035,dark);
+ part(.2,1.85,.35,.045,.06,.035,dark);
+
+ part(-.62,1.05,0,.2,.4,.2,main);
+ part(.62,1.05,0,.2,.4,.2,main);
+
+ part(-.25,.25,0,.25,.35,.25,dark);
+ part(.25,.25,0,.25,.35,.25,dark);
+
+ part(-.45,1.8,0,.1,.25,.1,gold);
+ part(.45,1.8,0,.1,.25,.1,gold);
+
+ return group;
+}
+
+// ==========================================
+// ЗАПУСК БИТВЫ
+// ==========================================
+
+function startBattle() {
+
+ createBattleScreen();
+
+ $('battleScreen').style.display='block';
+ $('battleResult').style.display='none';
+
+ Battle.hp=100;
+ Battle.enemyHp=100;
+ Battle.superCharge=0;
+ Battle.active=true;
+ Battle.over=false;
+ Battle.lastAttack=0;
+ Battle.lastEnemyAttack=0;
+
+ if(Battle.renderer) {
+  Battle.renderer.dispose();
+  Battle.renderer=null;
+ }
+
+ createArena();
+ updateBattleHUD();
+
+ toast('БИТВА НАЧАЛАСЬ!');
+
+ battleLoop();
+}
+
+function resizeBattle() {
+
+ if(!Battle.renderer || !Battle.camera) return;
+
+ Battle.camera.aspect=window.innerWidth/window.innerHeight;
+ Battle.camera.updateProjectionMatrix();
+
+ Battle.renderer.setSize(
+  window.innerWidth,
+  window.innerHeight
+ );
+}
+
+// ==========================================
+// УПРАВЛЕНИЕ
+// ==========================================
+
+const movement = {
+ x:0,
+ y:0
+};
+
+const pad = document.getElementById('movePad');
+
+function setupBattleControls() {
+
+ const movePad=$('movePad');
+ const stick=$('moveStick');
+
+ if(!movePad || movePad.dataset.ready) return;
+
+ movePad.dataset.ready='1';
+
+ function movePointer(event) {
+
+  const rect=movePad.getBoundingClientRect();
+
+  const dx=event.clientX-(rect.left+rect.width/2);
+  const dy=event.clientY-(rect.top+rect.height/2);
+
+  const distance=Math.sqrt(dx*dx+dy*dy);
+  const max=rect.width*.34;
+  const scale=Math.min(1,max/Math.max(distance,1));
+
+  const x=dx*scale;
+  const y=dy*scale;
+
+  stick.style.transform=`translate(${x}px,${y}px)`;
+
+  movement.x=x/max;
+  movement.y=y/max;
+ }
+
+ movePad.addEventListener('pointerdown',event => {
+  movePad.setPointerCapture(event.pointerId);
+  movePointer(event);
+ });
+
+ movePad.addEventListener('pointermove',event => {
+  if(event.buttons) movePointer(event);
+ });
+
+ function reset() {
+  movement.x=0;
+  movement.y=0;
+  stick.style.transform='translate(0,0)';
+ }
+
+ movePad.addEventListener('pointerup',reset);
+ movePad.addEventListener('pointercancel',reset);
+
+}
+
+setupBattleControls();
+
+// ==========================================
+// АТАКИ
+// ==========================================
+
+function battleAttack() {
+
+ if(!Battle.active || Battle.over) return;
+
+ const now=Date.now();
+
+ if(now-Battle.lastAttack<450) return;
+
+ Battle.lastAttack=now;
+
+ const player=Battle.player;
+ const enemy=Battle.enemy;
+
+ const distance=player.position.distanceTo(enemy.position);
+
+ if(distance>3.5) {
+  toast('Подойди ближе!');
+  return;
+ }
+
+ enemy.position.x+=.55;
+
+ Battle.enemyHp=Math.max(0,Battle.enemyHp-18);
+
+ Battle.superCharge=Math.min(100,Battle.superCharge+22);
+
+ updateBattleHUD();
+
+ if(Battle.enemyHp<=0) {
+  finishBattle(true);
+ }
+}
+
+// ==========================================
+// СУПЕРСПОСОБНОСТЬ
+// ==========================================
+
+function battleSuper() {
+
+ if(!Battle.active || Battle.over) return;
+
+ if(Battle.superCharge<100) {
+  toast('Супер ещё заряжается!');
+  return;
+ }
+
+ Battle.superCharge=0;
+
+ const distance=Battle.player.position.distanceTo(
+  Battle.enemy.position
+ );
+
+ if(distance>5) {
+  toast('Слишком далеко!');updateBattleHUD();
+  return;
+ }
+
+ Battle.enemyHp=Math.max(0,Battle.enemyHp-45);
+
+ Battle.enemy.position.x+=1;
+
+ updateBattleHUD();
+
+ if(Battle.enemyHp<=0) {
+  finishBattle(true);
+ }
+}
+
+// ==========================================
+// ИИ ПРОТИВНИКА
+// ==========================================
+
+function enemyAI() {
+
+ if(!Battle.active || Battle.over) return;
+
+ const player=Battle.player;
+ const enemy=Battle.enemy;
+
+ const distance=player.position.distanceTo(enemy.position);
+
+ const direction=new THREE.Vector3()
+  .subVectors(player.position,enemy.position)
+  .normalize();
+
+ if(distance>1.8) {
+  enemy.position.addScaledVector(direction,.018);
+ } else {
+
+  const now=Date.now();
+
+  if(now-Battle.lastEnemyAttack>1100) {
+
+   Battle.lastEnemyAttack=now;
+
+   Battle.hp=Math.max(0,Battle.hp-9);
+
+   updateBattleHUD();
+
+   if(Battle.hp<=0) {
+    finishBattle(false);
+   }
+  }
+ }
+}
+
+// ==========================================
+// ЦИКЛ ИГРЫ
+// ==========================================
+
+function battleLoop() {
+
+ if(!Battle.active || Battle.over) return;
+
+ requestAnimationFrame(battleLoop);
+
+ const player=Battle.player;
+
+ player.position.x+=movement.x*.055;
+ player.position.z+=movement.y*.055;
+
+ player.position.x=Math.max(-6,Math.min(6,player.position.x));
+ player.position.z=Math.max(-6,Math.min(6,player.position.z));
+
+ if(Math.abs(movement.x)+Math.abs(movement.y)>.1) {
+  player.rotation.y=Math.atan2(movement.x,movement.y);
+ }
+
+ player.position.y=Math.sin(Date.now()*.006)*.025;
+
+ enemyAI();
+
+ if(Battle.renderer && Battle.scene) {
+  Battle.renderer.render(
+   Battle.scene,
+   Battle.camera
+  );
+ }
+}
+
+// ==========================================
+// ИНТЕРФЕЙС БОЯ
+// ==========================================
+
+function updateBattleHUD() {
+
+ $('myHpText').textContent=Battle.hp+' / 100';
+ $('enemyHpText').textContent=Battle.enemyHp+' / 100';
+
+ $('myHpBar').style.width=Battle.hp+'%';
+ $('enemyHpBar').style.width=Battle.enemyHp+'%';
+
+ $('superButton').classList.toggle(
+  'ready',
+  Battle.superCharge>=100
+ );
+
+ $('superButton').textContent=
+  Battle.superCharge>=100
+  ? 'СУПЕР!'
+  : 'СУПЕР '+Battle.superCharge+'%';
+}
+
+// ==========================================
+// ЗАВЕРШЕНИЕ БОЯ
+// ==========================================
+
+async function finishBattle(won) {
+
+ if(Battle.over) return;
+
+ Battle.over=true;
+ Battle.active=false;
+
+ Battle.coinsReward=won?25:5;
+ Battle.trophiesReward=won?8:0;
+
+ $('resultTitle').textContent=
+  won?'ПОБЕДА!':'ПОРАЖЕНИЕ';
+
+ $('resultDescription').textContent=
+  won
+  ?'NEX одержал победу на арене!'
+  :'В этот раз победил соперник. Попробуй ещё раз!';
+
+ $('rewardCoins').textContent='+'+Battle.coinsReward+' ◈';
+ $('rewardTrophies').textContent='+'+Battle.trophiesReward+' 🏆';
+
+ $('battleResult').style.display='flex';
+
+ me.coins+=Battle.coinsReward;
+ me.trophies+=Battle.trophiesReward;
+
+ updateHUD();
+
+ if(auth && auth.currentUser) {
+
+  try {
+
+   await db.collection('players')
+    .doc(me.uid)
+    .update({
+     trophies:me.trophies,
+     coins:me.coins
+    });
+
+  } catch(error) {
+   console.error('Ошибка сохранения наград:',error);
+   toast('Награды пока не сохранены в облаке');
+  }
+ }
+}
+
+// ==========================================
+// ПОДКЛЮЧЕНИЕ К МЕНЮ
+// ==========================================
+
+window.startBattle=startBattle;
+window.battleAttack=battleAttack;
+window.battleSuper=battleSuper;
+window.finishBattle=finishBattle;// ==========================================
+// RUMBLE REVOLUTION — DEVELOPER PANEL
+// ==========================================
+
+const RRAdmin = {
+ open:false,
+ products:[
+  {
+   id:'skin_nex_gold',
+   name:'Золотой NEX',
+   price:500,
+   type:'Скин',
+   enabled:true
+  },
+  {
+   id:'effect_violet',
+   name:'Фиолетовая аура',
+   price:250,
+   type:'Эффект',
+   enabled:true
+  }
+ ],
+ fighters:[
+  {
+   id:'nex',
+   name:'NEX',
+   rarity:'Эпический',
+   enabled:true
+  }
+ ],
+ config:{
+  battleCoins:25,
+  battleTrophies:8,
+  maintenance:false,
+  announcement:'Добро пожаловать в Rumble Revolution!'
+ }
+};
+
+// ------------------------------------------
+// СТИЛИ
+// ------------------------------------------
+
+function adminStyles() {
+
+ if($('adminStyles')) return;
+
+ const style=document.createElement('style');
+ style.id='adminStyles';
+
+ style.textContent=`
+ #adminPanel {
+  position:fixed;
+  inset:0;
+  z-index:2000;
+  display:none;
+  background:#0c0914;
+  color:#fff;
+  overflow:auto;
+  font-family:Arial,sans-serif;
+ }
+
+ .admin-header {
+  padding:22px;
+  background:linear-gradient(120deg,#38205c,#171024);
+  border-bottom:1px solid #ffffff20;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+ }
+
+ .admin-layout {
+  display:grid;
+  grid-template-columns:230px 1fr;
+  min-height:calc(100vh - 85px);
+ }
+
+ .admin-sidebar {
+  background:#130e20;
+  padding:18px;
+  border-right:1px solid #ffffff15;
+ }
+
+ .admin-tab {
+  display:block;
+  width:100%;
+  padding:14px;
+  margin-bottom:8px;
+  text-align:left;
+  color:#d8cde9;
+  background:#ffffff08;
+  border:1px solid #ffffff12;
+  border-radius:10px;
+  cursor:pointer;
+ }
+
+ .admin-tab.active {
+  background:#6535a3;
+  color:white;
+ }
+
+ .admin-content {
+  padding:25px;
+  min-width:0;
+ }
+
+ .admin-card {
+  background:#1b1429;
+  border:1px solid #ffffff16;
+  border-radius:15px;
+  padding:18px;
+  margin-bottom:15px;
+ }
+
+ .admin-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:13px;
+ }
+
+ .admin-input {
+  width:100%;
+  padding:12px;
+  margin:8px 0 15px;
+  border:1px solid #594476;
+  background:#100b1b;
+  color:white;
+  border-radius:9px;
+  box-sizing:border-box;
+ }
+
+ .admin-action {
+  border:0;
+  border-radius:9px;
+  padding:12px 16px;
+  background:linear-gradient(100deg,#8a54cf,#59329a);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+ }
+
+ .admin-danger {
+  background:#a9364e;
+ }
+
+ .admin-close {
+  border:1px solid #ffffff30;
+  background:#ffffff10;
+  color:white;
+  border-radius:10px;
+  padding:12px 16px;
+ }
+
+ .admin-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:13px;
+  background:#ffffff08;
+  border-radius:10px;
+  margin:8px 0;
+ }
+
+ @media(max-width:650px) {
+  .admin-layout {
+   grid-template-columns:1fr;
+  }
+  .admin-sidebar {
+   display:flex;
+   overflow-x:auto;
+   gap:7px;
+   padding:10px;
+  }
+  .admin-tab {
+   min-width:120px;
+   margin:0;
+   text-align:center;
+  }
+  .admin-content {
+   padding:14px;
+  }
+ }
+ `;
+
+ document.head.appendChild(style);
+}
+
+// ------------------------------------------
+// СОЗДАНИЕ ПАНЕЛИ
+// ------------------------------------------
+
+function createAdminPanel() {
+
+ if($('adminPanel')) return;
+
+ adminStyles();
+
+ const panel=document.createElement('div');
+ panel.id='adminPanel';
+
+ panel.innerHTML=`
+  <div class="admin-header">
+   <div>
+    <div style="font-size:11px;color:#d9b66b;letter-spacing:3px">
+     RUMBLE REVOLUTION
+    </div>
+    <h2 style="margin:5px 0">DEVELOPER STUDIO</h2>
+   </div>
+   <button class="admin-close" id="adminClose">ЗАКРЫТЬ</button>
+  </div>
+
+  <div class="admin-layout">
+   <aside class="admin-sidebar">
+    <button class="admin-tab active" data-admin="dashboard">
+     Обзор
+    </button>
+    <button class="admin-tab" data-admin="fighters">
+     Бойцы
+    </button>
+    <button class="admin-tab" data-admin="shop">
+     Магазин
+    </button>
+    <button class="admin-tab" data-admin="balance">
+     Баланс
+    </button><button class="admin-tab" data-admin="announcement">
+     Объявление
+    </button>
+    <button class="admin-tab" data-admin="settings">
+     Настройки
+    </button>
+   </aside>
+
+   <main class="admin-content" id="adminContent"></main>
+  </div>
+ `;
+
+ document.body.appendChild(panel);
+
+ $('adminClose').onclick=closeAdmin;
+
+ panel.querySelectorAll('[data-admin]').forEach(button=>{
+  button.onclick=()=>{
+   panel.querySelectorAll('[data-admin]').forEach(b=>{
+    b.classList.remove('active');
+   });
+
+   button.classList.add('active');
+   renderAdmin(button.dataset.admin);
+  };
+ });
+
+ renderAdmin('dashboard');
+}
+
+function openAdmin() {
+ createAdminPanel();
+ $('adminPanel').style.display='block';
+ RRAdmin.open=true;
+}
+
+function closeAdmin() {
+ $('adminPanel').style.display='none';
+ RRAdmin.open=false;
+}
+
+// ------------------------------------------
+// РАЗДЕЛЫ ПАНЕЛИ
+// ------------------------------------------
+
+function renderAdmin(section) {
+
+ const root=$('adminContent');
+
+ if(section==='dashboard') {
+
+  root.innerHTML=`
+   <h1>Панель управления</h1>
+   <p style="color:#ad9cbe">
+    Инструменты управления Rumble Revolution.
+   </p>
+
+   <div class="admin-grid">
+    <div class="admin-card">
+     <small>ТВОЙ УРОВЕНЬ</small>
+     <h2>${me.level}</h2>
+    </div>
+
+    <div class="admin-card">
+     <small>ТВОИ МОНЕТЫ</small>
+     <h2>${me.coins}</h2>
+    </div>
+
+    <div class="admin-card">
+     <small>ТРОФЕИ</small>
+     <h2>${me.trophies}</h2>
+    </div>
+
+    <div class="admin-card">
+     <small>БОЙЦЫ В КАТАЛОГЕ</small>
+     <h2>${RRAdmin.fighters.length}</h2>
+    </div>
+   </div>
+
+   <div class="admin-card">
+    <h3>Состояние игры</h3>
+    <p>Интерфейс: активен</p>
+    <p>3D-движок: ${window.THREE?'подключён':'недоступен'}</p>
+    <p>Firebase: ${db?'подключён':'недоступен'}</p>
+   </div>
+  `;
+
+ }
+
+ if(section==='fighters') {
+
+  root.innerHTML=`
+   <h1>Управление бойцами</h1>
+
+   <div class="admin-card">
+    <h3>Добавить бойца в каталог</h3>
+
+    <label>Имя бойца</label>
+    <input class="admin-input" id="newFighterName"
+     placeholder="Название персонажа">
+
+    <label>Редкость</label>
+    <select class="admin-input" id="newFighterRarity">
+     <option>Обычный</option>
+     <option>Редкий</option>
+     <option>Эпический</option>
+     <option>Легендарный</option>
+     <option>Мифический</option>
+    </select>
+
+    <button class="admin-action" id="addFighter">
+     ДОБАВИТЬ БОЙЦА
+    </button>
+   </div>
+
+   <h3>Каталог</h3>
+   <div id="fighterAdminList"></div>
+  `;
+
+  $('addFighter').onclick=()=>{
+
+   const name=$('newFighterName').value.trim();
+
+   if(name.length<2) {
+    toast('Введите имя бойца');
+    return;
+   }
+
+   RRAdmin.fighters.push({
+    id:'fighter_'+Date.now(),
+    name:name,
+    rarity:$('newFighterRarity').value,
+    enabled:true
+   });
+
+   renderAdmin('fighters');
+   toast('Боец добавлен в локальный каталог');
+  };
+
+  const list=$('fighterAdminList');
+
+  RRAdmin.fighters.forEach(fighter=>{
+
+   const row=document.createElement('div');
+   row.className='admin-row';
+
+   const info=document.createElement('span');
+   info.textContent=fighter.name+' — '+fighter.rarity;
+
+   const toggle=document.createElement('button');
+   toggle.className='admin-action';
+   toggle.textContent=fighter.enabled?'ВЫКЛЮЧИТЬ':'ВКЛЮЧИТЬ';
+
+   toggle.onclick=()=>{
+    fighter.enabled=!fighter.enabled;
+    renderAdmin('fighters');
+   };
+
+   row.append(info,toggle);
+   list.appendChild(row);
+  });
+ }
+
+ if(section==='shop') {
+
+  root.innerHTML=`
+   <h1>Управление магазином</h1>
+
+   <div class="admin-card">
+    <h3>Добавить предмет</h3>
+
+    <label>Название</label>
+    <input class="admin-input" id="newProductName"
+     placeholder="Название предмета">
+
+    <label>Цена в монетах</label>
+    <input class="admin-input" id="newProductPrice"
+     type="number" min="0" value="100">
+
+    <label>Тип</label>
+    <select class="admin-input" id="newProductType">
+     <option>Скин</option>
+     <option>Эффект</option>
+     <option>Аксессуар</option></select>
+
+    <button class="admin-action" id="addProduct">
+     ДОБАВИТЬ ПРЕДМЕТ
+    </button>
+   </div>
+
+   <h3>Товары</h3>
+   <div id="productAdminList"></div>
+  `;
+
+  $('addProduct').onclick=()=>{
+
+   const name=$('newProductName').value.trim();
+   const price=Number($('newProductPrice').value);
+
+   if(!name || !Number.isFinite(price) || price<0) {
+    toast('Проверьте название и цену');
+    return;
+   }
+
+   RRAdmin.products.push({
+    id:'product_'+Date.now(),
+    name,
+    price,
+    type:$('newProductType').value,
+    enabled:true
+   });
+
+   renderAdmin('shop');
+   toast('Предмет добавлен в локальный каталог');
+  };
+
+  const list=$('productAdminList');
+
+  RRAdmin.products.forEach(product=>{
+
+   const row=document.createElement('div');
+   row.className='admin-row';
+
+   const info=document.createElement('span');
+   info.textContent=
+    product.name+' — '+product.price+' монет';
+
+   const toggle=document.createElement('button');
+   toggle.className='admin-action';
+   toggle.textContent=product.enabled?'СКРЫТЬ':'ПОКАЗАТЬ';
+
+   toggle.onclick=()=>{
+    product.enabled=!product.enabled;
+    renderAdmin('shop');
+   };
+
+   row.append(info,toggle);
+   list.appendChild(row);
+  });
+ }
+
+ if(section==='balance') {
+
+  root.innerHTML=`
+   <h1>Баланс игры</h1>
+
+   <div class="admin-card">
+    <h3>Награды за победу</h3>
+
+    <label>Монеты</label>
+    <input class="admin-input" id="balanceCoins"
+     type="number" min="0"
+     value="${RRAdmin.config.battleCoins}">
+
+    <label>Трофеи</label>
+    <input class="admin-input" id="balanceTrophies"
+     type="number" min="0"
+     value="${RRAdmin.config.battleTrophies}">
+
+    <button class="admin-action" id="saveBalance">
+     СОХРАНИТЬ БАЛАНС
+    </button>
+   </div>
+  `;
+
+  $('saveBalance').onclick=()=>{
+
+   const coins=Number($('balanceCoins').value);
+   const trophies=Number($('balanceTrophies').value);
+
+   if(!Number.isFinite(coins) || coins<0 ||
+      !Number.isFinite(trophies) || trophies<0) {
+    toast('Некорректные значения');
+    return;
+   }
+
+   RRAdmin.config.battleCoins=coins;
+   RRAdmin.config.battleTrophies=trophies;
+
+   toast('Баланс сохранён в текущей сессии');
+  };
+ }
+
+ if(section==='announcement') {
+
+  root.innerHTML=`
+   <h1>Объявление игры</h1>
+
+   <div class="admin-card">
+    <label>Текст объявления</label>
+
+    <textarea class="admin-input"
+     id="announcementText"
+     rows="5">${RRAdmin.config.announcement}</textarea>
+
+    <button class="admin-action" id="saveAnnouncement">
+     СОХРАНИТЬ
+    </button>
+   </div>
+  `;
+
+  $('saveAnnouncement').onclick=()=>{
+   RRAdmin.config.announcement=
+    $('announcementText').value.trim();
+
+   toast('Объявление сохранено локально');
+  };
+ }
+
+ if(section==='settings') {
+
+  root.innerHTML=`
+   <h1>Настройки</h1>
+
+   <div class="admin-card">
+    <h3>Состояние проекта</h3>
+
+    <p>Версия: Rumble Revolution 1.0</p>
+
+    <p>Игровой движок: Three.js</p>
+
+    <p>Хранилище: Firebase Firestore</p>
+
+    <p>Режим: локальная разработка</p>
+   </div>
+
+   <div class="admin-card">
+    <h3>Сброс локальных настроек</h3>
+
+    <button class="admin-action admin-danger"
+     id="resetAdmin">
+     СБРОСИТЬ НАСТРОЙКИ
+    </button>
+   </div>
+  `;
+
+  $('resetAdmin').onclick=()=>{
+
+   if(!confirm('Сбросить настройки панели?')) return;
+
+   RRAdmin.config={
+    battleCoins:25,
+    battleTrophies:8,
+    maintenance:false,
+    announcement:'Добро пожаловать в Rumble Revolution!'
+   };
+
+   RRAdmin.products=[];
+   RRAdmin.fighters=[];
+
+   toast('Локальные настройки сброшены');
+   renderAdmin('dashboard');
+  };
+ }
+}
+
+// ==========================================
+// ПОДКЛЮЧЕНИЕ НАГРАД К БАЛАНСУ
+// ==========================================
+
+const originalFinishBattle=finishBattle;
+
+finishBattle=async function(won) {
+
+ if(Battle.over) return;
+
+ Battle.over=true;
+ Battle.active=false;
+
+ Battle.coinsReward=won?RRAdmin.config.battleCoins:5;
+ Battle.trophiesReward=won?RRAdmin.config.battleTrophies:0;
+
+ $('resultTitle').textContent=
+  won?'ПОБЕДА!':'ПОРАЖЕНИЕ';$('resultDescription').textContent=
+  won?'NEX одержал победу на арене!':
+      'В этот раз победил соперник. Попробуй ещё раз!';
+
+ $('rewardCoins').textContent='+'+Battle.coinsReward+' ◈';
+ $('rewardTrophies').textContent='+'+Battle.trophiesReward+' 🏆';
+
+ $('battleResult').style.display='flex';
+
+ me.coins+=Battle.coinsReward;
+ me.trophies+=Battle.trophiesReward;
+
+ updateHUD();
+
+ if(auth && auth.currentUser) {
+
+  try {
+   await db.collection('players').doc(me.uid).update({
+    trophies:me.trophies,
+    coins:me.coins
+   });
+  } catch(error) {
+   toast('Не удалось сохранить награды');
+  }
+ }
+};
+
+// ==========================================
+// ДОСТУП К ПАНЕЛИ
+// ==========================================
+
+// Панель создаётся, но не открывается автоматически.
+// Не добавляем публичную кнопку администратора.
+// Для открытия в консоли разработчика:
+// openAdmin();
+
+window.openAdmin=openAdmin;
+window.closeAdmin=closeAdmin;
+window.RRAdmin=RRAdmin;
+
+// ==========================================
+// ФИНАЛЬНАЯ ИНИЦИАЛИЗАЦИЯ
+// ==========================================
+
+console.log('%c RUMBLE REVOLUTION ',
+ 'background:#6735a6;color:#fff;font-size:20px;font-weight:bold');
+
+console.log('Developer Studio подключена.');
+console.log('Боевая система подключена.');
+console.log('Firebase:',db?'готов':'не подключён');
