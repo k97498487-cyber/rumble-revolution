@@ -32,6 +32,14 @@
     cursor: pointer; transition: background .2s;
   }
   .btn-ghost:active { background: rgba(255,255,255,.1); }
+  .btn-danger {
+    display: block; width: 100%; padding: 14px; margin-top: 12px;
+    border: none; border-radius: 14px;
+    background: linear-gradient(180deg, #ff6d6d, #c62828);
+    color: #fff; font-size: 16px; font-weight: 900;
+    cursor: pointer; box-shadow: 0 6px 0 #7f1616; transition: transform .1s, box-shadow .2s;
+  }
+  .btn-danger:active { transform: translateY(4px); box-shadow: 0 2px 0 #7f1616; }
 
   /* ===== ЛОГИН ===== */
   .logo {
@@ -93,13 +101,13 @@
   .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
   .toast.error { background: #c0392b; }
 
-  /* ===== ГЛАВНОЕ МЕНЮ В СТИЛЕ BRAWL STARS ===== */
+  /* ===== ГЛАВНОЕ МЕНЮ ===== */
   #screen-menu {
     position: relative;
     background:
-      radial-gradient(ellipse at 50% 42%, rgba(255,220,120,.30) 0%, rgba(255,220,120,0) 34%),
-      repeating-linear-gradient(115deg, rgba(255,255,255,.028) 0 22px, rgba(0,0,0,0) 22px 44px),
-      radial-gradient(circle at 50% 45%, #b44bd8 0%, #7d2ec4 34%, #4a1a8f 66%, #2a0d5e 100%);
+      radial-gradient(ellipse at 50% 42%, rgba(140,220,255,.28) 0%, rgba(140,220,255,0) 36%),
+      repeating-linear-gradient(115deg, rgba(255,255,255,.03) 0 22px, rgba(0,0,0,0) 22px 44px),
+      radial-gradient(circle at 50% 45%, #2e7de0 0%, #1b4bb8 38%, #101a66 68%, #070d33 100%);
   }
   .hud { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: flex-start; z-index: 5; }
   .troph-plate {
@@ -125,7 +133,7 @@
   }
   .side-col { position: absolute; top: 78px; z-index: 5; display: flex; flex-direction: column; gap: 12px; }
   .side-col.left { left: 14px; }
-  .side-col.right { right: 14px; top: 78px; align-items: flex-end; }
+  .side-col.right { right: 14px; align-items: flex-end; }
   .side-btn {
     width: 76px; cursor: pointer;
     filter: drop-shadow(0 5px 6px rgba(0,0,0,.45));
@@ -186,6 +194,32 @@
   .btn-play:active { transform: translateY(6px); box-shadow: 0 2px 0 #a35f00; }
   @keyframes pulse { 0%,100% { filter: brightness(1);} 50% { filter: brightness(1.12);} }
 
+  /* ===== НАСТРОЙКИ ===== */
+  #screen-settings {
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,.03) 0 22px, rgba(0,0,0,0) 22px 44px),
+      radial-gradient(circle at 50% 30%, #1b4bb8 0%, #101a66 55%, #070d33 100%);
+  }
+  .settings-title { font-size: 26px; font-weight: 900; margin-bottom: 22px; }
+  .set-row {
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+    border-radius: 14px; padding: 14px 16px; margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-weight: 700; font-size: 15px; width: 100%;
+  }
+  .set-row .val { color: #7ef0c0; }
+  .toggle {
+    width: 52px; height: 28px; border-radius: 14px; background: #555; position: relative;
+    cursor: pointer; transition: background .2s;
+  }
+  .toggle.on { background: #2fae56; }
+  .toggle::after {
+    content: ''; position: absolute; top: 3px; left: 3px;
+    width: 22px; height: 22px; border-radius: 50%; background: #fff;
+    transition: left .2s;
+  }
+  .toggle.on::after { left: 27px; }
+
   /* ===== БОЙ ===== */
   #screen-battle, #screen-result {
     background:
@@ -237,7 +271,7 @@
       <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">
       Войти через Google
     </button>
-    <div class="hint">Твой прогресс сохранится на всех устройствах</div>
+    <div class="hint">Вход нужен один раз — дальше игра сама тебя узнает</div>
   </div>
 </div>
 
@@ -257,18 +291,18 @@
   </div>
   <div style="width:100%;max-width:340px;">
     <button class="btn-main" id="btn-save">СОХРАНИТЬ</button>
-    <button class="btn-ghost" id="btn-logout">Выйти</button>
+    <button class="btn-ghost" id="btn-back-menu">Назад</button>
   </div>
 </div>
 
-<!-- ГЛАВНОЕ МЕНЮ (BRAWL-STYLE) -->
+<!-- ГЛАВНОЕ МЕНЮ -->
 <div id="screen-menu" class="screen">
   <div class="hud">
     <div class="troph-plate">🏆 <span id="m-trophies">0</span></div>
     <div class="res-bar">
       <div class="res-pill">💎 <span id="m-gems">0</span></div>
       <div class="res-pill">💰 <span id="m-coins">0</span></div>
-      <button class="burger" id="btn-logout2">☰</button>
+      <button class="burger" id="btn-settings">⚙️</button>
     </div>
   </div>
 
@@ -297,6 +331,19 @@
       <div class="ev-name">Одиночный РУМБЛ</div>
     </div>
     <button class="btn-play" id="btn-fight">ИГРАТЬ</button>
+  </div>
+</div>
+
+<!-- НАСТРОЙКИ -->
+<div id="screen-settings" class="screen centered">
+  <div class="settings-title">⚙️ НАСТРОЙКИ</div>
+  <div style="width:100%;max-width:340px;">
+    <div class="set-row"><span>Звук</span><div class="toggle on" id="t-sound"></div></div>
+    <div class="set-row"><span>Вибрация</span><div class="toggle on" id="t-vibro"></div></div>
+    <div class="set-row"><span>Ник</span><span class="val" id="s-nickname">—</span></div>
+    <button class="btn-ghost" id="btn-edit-profile">✏️ Сменить ник</button>
+    <button class="btn-danger" id="btn-logout">Выйти из аккаунта</button>
+    <button class="btn-main" id="btn-close-settings">НАЗАД</button>
   </div>
 </div>
 
@@ -349,7 +396,7 @@
   const db = firebase.firestore();
 
   const $ = id => document.getElementById(id);
-  const screens = ['screen-login','screen-load','screen-profile','screen-menu','screen-battle','screen-result'];
+  const screens = ['screen-login','screen-load','screen-profile','screen-menu','screen-settings','screen-battle','screen-result'];
   function show(id) { screens.forEach(s => $(s).classList.toggle('active', s === id)); }
 
   function toast(msg, isError = false) {
@@ -362,13 +409,14 @@
   let me = { uid: null, nickname: 'Игрок', coins: 0, gems: 0, level: 1, trophies: 0 };
   let botTimer = null;
 
-  // ===== ВХОД / ПРОФИЛЬ =====
+  // ===== ВХОД (один раз — дальше Firebase помнит игрока сам) =====
   $('btn-login').onclick = () => {
     auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
       .catch(err => toast('Ошибка входа: ' + err.code, true));
   };
-  $('btn-logout').onclick = () => auth.signOut();
-  $('btn-logout2').onclick = () => show('screen-profile');
+
+  // ===== ПРОФИЛЬ =====
+  $('btn-back-menu').onclick = () => { renderMenu(); show('screen-menu'); };
 
   $('btn-save').onclick = async () => {
     const user = auth.currentUser;
@@ -402,7 +450,18 @@
     $('m-gems').textContent = me.gems;
     $('m-trophies').textContent = me.trophies;
     $('m-level').textContent = me.level;
+    $('s-nickname').textContent = me.nickname;
   }
+
+  // ===== НАСТРОЙКИ =====
+  $('btn-settings').onclick = () => { renderMenu(); show('screen-settings'); };
+  $('btn-close-settings').onclick = () => show('screen-menu');
+  $('btn-edit-profile').onclick = () => { $('nickname').value = me.nickname; show('screen-profile'); };
+  $('btn-logout').onclick = () => auth.signOut();
+
+  [['t-sound'],['t-vibro']].forEach(([id]) => {
+    $(id).onclick = () => $(id).classList.toggle('on');
+  });
 
   // Заглушки боковых кнопок
   ['nav-shop','nav-fighters','nav-news','nav-friends','nav-team'].forEach(id => {
