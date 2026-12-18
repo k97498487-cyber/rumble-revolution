@@ -20,19 +20,21 @@
     font-size: 44px; font-weight: 900; letter-spacing: 2px;
     background: linear-gradient(180deg, #ffe95c, #ff9d2e);
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    text-shadow: 0 6px 24px rgba(255,157,46,.25);
     margin-bottom: 8px;
     animation: pop .6s cubic-bezier(.2,1.4,.4,1);
   }
   .tagline { color: #b9a8ff; font-size: 15px; margin-bottom: 40px; opacity: .9; }
   @keyframes pop { 0% { transform: scale(.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes shake { 0%,100% { transform: translateX(0);} 25% { transform: translateX(-6px);} 75% { transform: translateX(6px);} }
+  .shake { animation: shake .2s; }
+  @keyframes hit { 0% { transform: scale(1);} 50% { transform: scale(1.15);} 100% { transform: scale(1);} }
+  .hit { animation: hit .15s; }
 
   .btn-google {
     display: flex; align-items: center; justify-content: center; gap: 12px;
     width: 100%; padding: 16px; border: none; border-radius: 14px;
     background: #fff; color: #222; font-size: 17px; font-weight: 700;
-    cursor: pointer; transition: transform .1s, box-shadow .2s;
-    box-shadow: 0 6px 0 #c8c8c8;
+    cursor: pointer; box-shadow: 0 6px 0 #c8c8c8; transition: transform .1s, box-shadow .2s;
   }
   .btn-google:active { transform: translateY(4px); box-shadow: 0 2px 0 #c8c8c8; }
   .btn-google img { width: 24px; height: 24px; }
@@ -41,8 +43,7 @@
     display: block; width: 100%; padding: 16px; border: none; border-radius: 14px;
     background: linear-gradient(180deg, #ffd54f, #ff9800);
     color: #3d2200; font-size: 17px; font-weight: 900;
-    cursor: pointer; box-shadow: 0 6px 0 #b36a00;
-    transition: transform .1s, box-shadow .2s;
+    cursor: pointer; box-shadow: 0 6px 0 #b36a00; transition: transform .1s, box-shadow .2s;
   }
   .btn-main:active { transform: translateY(4px); box-shadow: 0 2px 0 #b36a00; }
   .btn-ghost {
@@ -91,6 +92,58 @@
   }
   @keyframes spin { to { transform: rotate(360deg); } }
   .hint { color: #8a7fb5; font-size: 13px; margin-top: 20px; }
+
+  /* ===== ГЛАВНОЕ МЕНЮ ===== */
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(0,0,0,.35); border-radius: 14px; padding: 12px 16px;
+    margin-bottom: 30px; font-weight: 700; font-size: 15px;
+  }
+  .res { display: flex; align-items: center; gap: 6px; }
+  .res .coin { color: #ffd54f; }
+  .res .troph { color: #7ef0c0; }
+  .menu-name { font-size: 20px; font-weight: 900; margin-bottom: 24px; }
+  .btn-fight {
+    display: block; width: 100%; padding: 22px; border: none; border-radius: 18px;
+    background: linear-gradient(180deg, #ff5252, #c62828);
+    color: #fff; font-size: 22px; font-weight: 900; letter-spacing: 2px;
+    cursor: pointer; box-shadow: 0 7px 0 #7f1616; transition: transform .1s, box-shadow .2s;
+  }
+  .btn-fight:active { transform: translateY(5px); box-shadow: 0 2px 0 #7f1616; }
+  .btn-shop {
+    display: block; width: 100%; padding: 14px; margin-top: 14px;
+    border: none; border-radius: 14px;
+    background: linear-gradient(180deg, #42a5f5, #1565c0);
+    color: #fff; font-size: 17px; font-weight: 900;
+    cursor: pointer; box-shadow: 0 6px 0 #0d47a1; transition: transform .1s, box-shadow .2s;
+  }
+  .btn-shop:active { transform: translateY(4px); box-shadow: 0 2px 0 #0d47a1; }
+
+  /* ===== БОЙ ===== */
+  .arena {
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 20px; padding: 20px; margin-bottom: 16px;
+  }
+  .fighter { margin-bottom: 20px; }
+  .f-row { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .hp-bar { height: 16px; background: rgba(0,0,0,.5); border-radius: 8px; overflow: hidden; }
+  .hp-fill { height: 100%; width: 100%; border-radius: 8px; transition: width .25s; }
+  .hp-fill.me { background: linear-gradient(90deg, #66bb6a, #43a047); }
+  .hp-fill.enemy { background: linear-gradient(90deg, #ef5350, #b71c1c); }
+  .emoji-big { font-size: 52px; margin: 6px 0; }
+  .btn-attack {
+    display: block; width: 100%; padding: 22px; border: none; border-radius: 18px;
+    background: linear-gradient(180deg, #ffd54f, #ff9800);
+    color: #3d2200; font-size: 22px; font-weight: 900; letter-spacing: 1px;
+    cursor: pointer; box-shadow: 0 7px 0 #b36a00; transition: transform .1s, box-shadow .2s;
+  }
+  .btn-attack:active { transform: translateY(5px); box-shadow: 0 2px 0 #b36a00; }
+  .btn-attack:disabled { filter: grayscale(.8); opacity: .6; }
+  .battle-log { color: #b9a8ff; font-size: 14px; min-height: 20px; margin-bottom: 14px; font-weight: 600; }
+  .result-title { font-size: 30px; font-weight: 900; margin-bottom: 10px; }
+  .win { color: #7ef0c0; }
+  .lose { color: #ff8a80; }
+  .result-sub { color: #b9a8ff; margin-bottom: 24px; font-size: 15px; }
 </style>
 </head>
 <body>
@@ -124,6 +177,46 @@
   <button class="btn-ghost" id="btn-logout">Выйти</button>
 </div>
 
+<!-- ГЛАВНОЕ МЕНЮ -->
+<div id="screen-menu" class="screen">
+  <div class="top-bar">
+    <div class="res"><span class="coin">🪙</span><span id="m-coins">0</span></div>
+    <div class="res"><span class="troph">🏆</span><span id="m-trophies">0</span></div>
+  </div>
+  <div class="logo" style="font-size:36px;">RUMBLE</div>
+  <div class="menu-name" id="m-nickname">Игрок</div>
+  <button class="btn-fight" id="btn-fight">⚔️ БОЙ</button>
+  <button class="btn-shop" id="btn-shop">🛒 МАГАЗИН</button>
+  <button class="btn-ghost" id="btn-logout2">Профиль</button>
+</div>
+
+<!-- БОЙ -->
+<div id="screen-battle" class="screen">
+  <div class="arena">
+    <div class="fighter">
+      <div class="f-row"><span id="b-myname">Ты</span><span id="b-myhp-text">100</span></div>
+      <div class="hp-bar"><div class="hp-fill me" id="b-myhp"></div></div>
+      <div class="emoji-big" id="b-myemoji">🥊</div>
+    </div>
+    <div class="fighter">
+      <div class="emoji-big" id="b-enemyemoji">🤖</div>
+      <div class="f-row"><span id="b-enname">Бот</span><span id="b-enhp-text">100</span></div>
+      <div class="hp-bar"><div class="hp-fill enemy" id="b-enhp"></div></div>
+    </div>
+  </div>
+  <div class="battle-log" id="b-log">Бой начался!</div>
+  <button class="btn-attack" id="btn-attack">УДАРИТЬ</button>
+  <button class="btn-ghost" id="btn-flee">Сбежать</button>
+</div>
+
+<!-- РЕЗУЛЬТАТ БОЯ -->
+<div id="screen-result" class="screen">
+  <div class="result-title" id="r-title">Победа!</div>
+  <div class="result-sub" id="r-sub"></div>
+  <button class="btn-main" id="btn-again">ЕЩЁ БОЙ</button>
+  <button class="btn-ghost" id="btn-to-menu">В МЕНЮ</button>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -143,7 +236,7 @@
   const db = firebase.firestore();
 
   const $ = id => document.getElementById(id);
-  const screens = ['screen-login','screen-load','screen-profile'];
+  const screens = ['screen-login','screen-load','screen-profile','screen-menu','screen-battle','screen-result'];
   function show(id) { screens.forEach(s => $(s).classList.toggle('active', s === id)); }
 
   function toast(msg, isError = false) {
@@ -153,16 +246,17 @@
     setTimeout(() => t.classList.remove('show'), 2500);
   }
 
-  // Вход через Google
+  let me = { uid: null, nickname: 'Игрок', coins: 0, gems: 0, level: 1, trophies: 0 };
+  let botTimer = null;
+
+  // ===== ВХОД / ПРОФИЛЬ =====
   $('btn-login').onclick = () => {
     auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
       .catch(err => toast('Ошибка входа: ' + err.code, true));
   };
-
-  // Выход
   $('btn-logout').onclick = () => auth.signOut();
+  $('btn-logout2').onclick = () => show('screen-profile');
 
-  // Сохранение ника
   $('btn-save').onclick = async () => {
     const user = auth.currentUser;
     if (!user) return;
@@ -171,19 +265,111 @@
     $('btn-save').disabled = true;
     try {
       await db.collection('players').doc(user.uid).update({ nickname: name });
+      me.nickname = name;
       toast('Сохранено! ✅');
+      renderMenu();
+      show('screen-menu');
     } catch (e) {
       await db.collection('players').doc(user.uid).set({
         uid: user.uid, nickname: name,
         coins: 0, gems: 0, level: 1, trophies: 0,
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
+      me.nickname = name;
       toast('Профиль создан! 🎉');
+      renderMenu();
+      show('screen-menu');
     }
     $('btn-save').disabled = false;
   };
 
-  // При входе — загрузить профиль
+  function renderMenu() {
+    $('m-nickname').textContent = me.nickname;
+    $('m-coins').textContent = me.coins;
+    $('m-trophies').textContent = me.trophies;
+  }
+
+  // ===== БОЙ =====
+  const BOT_NAMES = ['Танк Толя','Мега Пупс','Громобой','Кикбоксёр Кузя'];
+  let battle = null;
+
+  $('btn-fight').onclick = startBattle;
+  $('btn-again').onclick = startBattle;
+  $('btn-to-menu').onclick = () => { renderMenu(); show('screen-menu'); };
+  $('btn-shop').onclick = () => toast('Магазин появится на этапе 3 😉');
+
+  function startBattle() {
+    clearInterval(botTimer);
+    battle = {
+      myHp: 100, enHp: 100,
+      enName: BOT_NAMES[Math.floor(Math.random() * BOT_NAMES.length)],
+      over: false
+    };
+    $('b-myname').textContent = me.nickname;
+    $('b-enname').textContent = battle.enName;
+    updateBars();
+    $('b-log').textContent = 'Бой начался!';
+    $('btn-attack').disabled = false;
+    show('screen-battle');
+
+    botTimer = setInterval(() => {
+      if (battle.over) return;
+      const dmg = 8 + Math.floor(Math.random() * 8);
+      battle.myHp = Math.max(0, battle.myHp - dmg);
+      $('b-log').textContent = battle.enName + ' бьёт тебя на ' + dmg + '!';
+      $('b-myemoji').classList.remove('hit'); void $('b-myemoji').offsetWidth;
+      $('b-myemoji').classList.add('hit');
+      document.body.classList.add('shake');
+      setTimeout(() => document.body.classList.remove('shake'), 200);
+      updateBars();
+      if (battle.myHp <= 0) endBattle(false);
+    }, 1400);
+  }
+
+  $('btn-attack').onclick = () => {
+    if (!battle || battle.over) return;
+    const dmg = 10 + Math.floor(Math.random() * 9);
+    battle.enHp = Math.max(0, battle.enHp - dmg);
+    $('b-log').textContent = 'Ты бьёшь ' + battle.enName + ' на ' + dmg + '!';
+    $('b-enemyemoji').classList.remove('hit'); void $('b-enemyemoji').offsetWidth;
+    $('b-enemyemoji').classList.add('hit');
+    updateBars();
+    if (battle.enHp <= 0) endBattle(true);
+  };
+
+  $('btn-flee').onclick = () => {
+    if (battle && !battle.over) { battle.over = true; clearInterval(botTimer); }
+    renderMenu(); show('screen-menu');
+  };
+
+  function updateBars() {
+    $('b-myhp').style.width = battle.myHp + '%';
+    $('b-enhp').style.width = battle.enHp + '%';
+    $('b-myhp-text').textContent = battle.myHp;
+    $('b-enhp-text').textContent = battle.enHp;
+  }
+
+  async function endBattle(win) {
+    battle.over = true;
+    clearInterval(botTimer);
+    $('btn-attack').disabled = true;
+
+    let dTroph = win ? 5 : -3;
+    let dCoins = win ? 10 : 2;
+    me.trophies = Math.max(0, me.trophies + dTroph);
+    me.coins += dCoins;
+
+    $('r-title').textContent = win ? 'ПОБЕДА! 🏆' : 'ПОРАЖЕНИЕ 💀';
+    $('r-title').className = 'result-title ' + (win ? 'win' : 'lose');
+    $('r-sub').textContent = (win ? '+' : '') + dTroph + ' 🏆  ' + (win ? '+' : '') + dCoins + ' 🪙';
+    show('screen-result');
+
+    try {
+      await db.collection('players').doc(me.uid).update({ trophies: me.trophies, coins: me.coins });
+    } catch (e) { /* не критично */ }
+  }
+
+  // ===== ЗАПУСК =====
   auth.onAuthStateChanged(async user => {
     if (!user) { show('screen-login'); return; }
     show('screen-load');
@@ -199,10 +385,12 @@
         };
         await db.collection('players').doc(user.uid).set(data);
       }
-      $('nickname').value = data.nickname || '';
+      me = { uid: user.uid, nickname: data.nickname || 'Игрок', coins: data.coins || 0, gems: data.gems || 0, level: data.level || 1, trophies: data.trophies || 0 };
+      $('nickname').value = me.nickname;
       $('player-id').textContent = user.uid;
-      $('avatar').textContent = (data.nickname || 'И').charAt(0).toUpperCase();
-      show('screen-profile');
+      $('avatar').textContent = me.nickname.charAt(0).toUpperCase();
+      renderMenu();
+      show('screen-menu');
     } catch (e) {
       toast('Ошибка базы: ' + e.code, true);
       show('screen-login');
