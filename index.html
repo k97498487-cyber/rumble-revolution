@@ -258,18 +258,10 @@
   .res-pill .r-ico { width: 20px; height: 20px; }
   .menu-hero {
     position: absolute; inset: 0; top: 70px; bottom: 150px;
-    display: flex; align-items: center; justify-content: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
     pointer-events: none;
   }
-  .hero-emoji {
-    font-size: clamp(110px, 30vw, 150px); line-height: 1;
-    filter: drop-shadow(0 16px 12px rgba(0,0,0,.5));
-    animation: heroBob 3s ease-in-out infinite;
-  }
-  @keyframes heroBob { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-10px);} }
-  .rank-badge {
-    display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 14px;
-  }
+  .rank-badge { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 10px; }
   .rank-plate {
     background: rgba(10,4,24,.8); border: 2px solid #ffd23e; border-radius: 12px;
     padding: 6px 18px; font-weight: 900;
@@ -284,6 +276,19 @@
     box-shadow: 0 6px 16px rgba(0,0,0,.45);
   }
   .menu-trophies .r-ico { width: 22px; height: 22px; }
+  .menu-name {
+    font-size: 20px; font-weight: 900; text-shadow: 0 3px 8px rgba(0,0,0,.6);
+    margin-top: 6px;
+  }
+  /* Слот 3D-бойца */
+  .nex-slot { position: relative; width: 100%; display: flex; justify-content: center; }
+  .nex-slot.big { height: clamp(230px, 38vh, 320px); pointer-events: auto; }
+  .nex-slot.mid { height: 210px; }
+  .nex-slot.small { height: 110px; }
+  .nex-slot canvas { width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .nex-slot canvas:active { cursor: grabbing; }
+  .nex-fb { display: none; align-items: center; justify-content: center; height: 100%; font-size: 90px; filter: drop-shadow(0 14px 10px rgba(0,0,0,.5)); }
+  .nex-fb.show { display: flex; }
   .menu-bottom {
     position: absolute; left: 0; right: 0; bottom: 0;
     padding: 18px 20px 22px;
@@ -313,24 +318,25 @@
   #screen-battle { justify-content: flex-start; padding-top: 16px; }
   .battle-top {
     width: 100%; max-width: 420px;
-    display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
   }
   .bt-name { font-size: 15px; font-weight: 900; color: #ffd23e; text-shadow: 0 2px 6px rgba(0,0,0,.5); }
   .bt-timer { font-size: 15px; font-weight: 900; background: rgba(10,4,24,.7); border: 2px solid rgba(255,255,255,.2); border-radius: 10px; padding: 5px 14px; }
   .arena {
     width: 100%; max-width: 420px;
     background: rgba(0,0,0,.3); border: 2px solid rgba(255,255,255,.16);
-    border-radius: 22px; padding: 18px; margin-bottom: 16px;
+    border-radius: 22px; padding: 14px; margin-bottom: 14px;
     box-shadow: 0 14px 34px rgba(0,0,0,.5);
   }
-  .fighter { margin-bottom: 16px; }
+  .fighter { margin-bottom: 12px; }
   .fighter:last-child { margin-bottom: 0; }
   .f-row { display: flex; justify-content: space-between; font-size: 14px; font-weight: 900; margin-bottom: 5px; }
   .hp-bar { height: 20px; background: rgba(0,0,0,.55); border-radius: 10px; overflow: hidden; border: 2px solid rgba(0,0,0,.5); }
   .hp-fill { height: 100%; width: 100%; border-radius: 8px; transition: width .25s; }
   .hp-fill.me { background: linear-gradient(90deg, #7ef29a, #2fae56); }
   .hp-fill.enemy { background: linear-gradient(90deg, #ff7a7a, #b71c1c); }
-  .emoji-big { font-size: 54px; margin: 8px 0; filter: drop-shadow(0 8px 8px rgba(0,0,0,.4)); }
+  .emoji-big { font-size: 54px; margin: 6px 0; filter: drop-shadow(0 8px 8px rgba(0,0,0,.4)); }
+  .emoji-big .nex-fb { font-size: 54px; }
   @keyframes hit { 0% { transform: scale(1);} 50% { transform: scale(1.18) rotate(-4deg);} 100% { transform: scale(1);} }
   .hit { animation: hit .18s; }
   @keyframes shake { 0%,100% { transform: translateX(0);} 25% { transform: translateX(-6px);} 75% { transform: translateX(6px);} }
@@ -347,10 +353,10 @@
   .btn-attack:disabled { filter: grayscale(.8); opacity: .6; }
 
   /* ===== РЕЗУЛЬТАТ ===== */
-  .result-title { font-size: 40px; font-weight: 900; font-style: italic; margin: 18px 0 10px; text-shadow: 0 4px 0 rgba(0,0,0,.35); }
+  .result-title { font-size: 40px; font-weight: 900; font-style: italic; margin: 6px 0 10px; text-shadow: 0 4px 0 rgba(0,0,0,.35); }
   .win { color: #ffd23e; }
   .lose { color: #ff8a80; }
-  .result-sub { display: flex; gap: 14px; margin-bottom: 26px; }
+  .result-sub { display: flex; gap: 14px; margin-bottom: 22px; }
   .reward-pill {
     display: flex; align-items: center; gap: 8px;
     background: rgba(10,4,24,.85); border: 2px solid rgba(255,255,255,.22);
@@ -359,7 +365,6 @@
   .reward-pill.up { color: #7ef0c0; }
   .reward-pill.down { color: #ff8a80; }
   .result-sub .r-ico { width: 22px; height: 22px; }
-  .confetti { font-size: 64px; margin-bottom: 4px; filter: drop-shadow(0 8px 10px rgba(0,0,0,.45)); }
   .result-actions { width: 100%; max-width: 320px; }
   .result-actions .btn { margin-top: 12px; }
   .result-actions .btn:first-child { margin-top: 0; }
@@ -477,7 +482,8 @@
         <span id="m-trophies">0</span>
       </div>
     </div>
-    <div class="hero-emoji">🥷</div>
+    <div id="nex-slot-menu" class="nex-slot big"><div class="nex-fb" id="fb-menu">🥷</div></div>
+    <div class="menu-name" id="m-nickname2">Игрок</div>
   </div>
 
   <div class="menu-bottom">
@@ -502,7 +508,7 @@
     <div class="fighter">
       <div class="f-row"><span>Ты</span><span id="b-myhp-text">100</span></div>
       <div class="hp-bar"><div class="hp-fill me" id="b-myhp"></div></div>
-      <div class="emoji-big" id="b-myemoji">🥷</div>
+      <div id="nex-slot-battle" class="nex-slot small"><div class="nex-fb" id="fb-battle">🥷</div></div>
     </div>
     <div class="fighter">
       <div class="emoji-big" id="b-enemyemoji">🤖</div>
@@ -519,7 +525,7 @@
 
 <!-- РЕЗУЛЬТАТ -->
 <div id="screen-result" class="screen">
-  <div class="confetti" id="r-emoji">🏆</div>
+  <div id="nex-slot-result" class="nex-slot mid"><div class="nex-fb" id="fb-result">🏆</div></div>
   <div class="result-title" id="r-title">ПОБЕДА!</div>
   <div class="result-sub">
     <div class="reward-pill" id="r-trophies">
@@ -537,8 +543,10 @@
   </div>
 </div>
 
+<canvas id="nex-canvas" style="display:none; position:relative; z-index:2;"></canvas>
 <div class="toast" id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -559,6 +567,7 @@
   const screens = ['screen-load','screen-login','screen-profile','screen-menu','screen-battle','screen-result'];
   function show(id) {
     screens.forEach(s => $(s).classList.toggle('active', s === id));
+    mountNexFor(id);
   }
 
   function toast(msg, isError = false) {
@@ -578,7 +587,361 @@
   let me = { uid: null, nickname: '', coins: 0, gems: 0, level: 1, trophies: 0 };
   let botTimer = null, tickTimer = null;
 
-  // ===== ЗАГРУЗКА =====
+  // ============================================================
+  //  NEX — 3D-БОЕЦ (сцена, скелет, анимации)
+  // ============================================================
+  let nex = null; // { setAnim(name), tick(dt,t), setReady() }
+
+  function initNex() {
+    if (!window.THREE) return false;
+    const canvas = $('nex-canvas');
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    } catch (e) { return false; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
+    scene.add(new THREE.HemisphereLight(0xc9b8ff, 0x2a1050, 1.05));
+    const sun = new THREE.DirectionalLight(0xffffff, 1.1);
+    sun.position.set(2, 4, 3);
+    scene.add(sun);
+
+    // --- материалы ---
+    const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .85, metalness: .05 }, o));
+    const mSkin = M(0xffd9b3);
+    const mHairA = M(0x8b2ff2, { roughness: .55 });
+    const mHairB = M(0x6d28d9, { roughness: .55 });
+    const mDark = M(0x241a38);
+    const mPurple = M(0x7b2ff7, { roughness: .6 });
+    const mGold = M(0xffc21e, { metalness: .55, roughness: .3 });
+    const mWhite = M(0xf2f0fa);
+    const mBlack = M(0x14101f);
+    const mIris = M(0x5b1bb8);
+    const allMats = [mSkin, mHairA, mHairB, mDark, mPurple, mGold, mWhite, mBlack, mIris];
+
+    function add(parent, geom, mat, x, y, z, rx, ry, rz, sx, sy, sz) {
+      const m = new THREE.Mesh(geom, mat);
+      m.position.set(x || 0, y || 0, z || 0);
+      if (rx || ry || rz) m.rotation.set(rx || 0, ry || 0, rz || 0);
+      if (sx || sy || sz) m.scale.set(sx || 1, sy || 1, sz || 1);
+      parent.add(m);
+      return m;
+    }
+
+    // --- скелет (иерархия костей) ---
+    const root = new THREE.Group(); scene.add(root);
+
+    const shadow = add(root, new THREE.CircleGeometry(0.42, 24), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.3 }), 0, 0.01, 0, -Math.PI / 2);
+
+    const hips = new THREE.Group(); hips.position.y = 0.62; root.add(hips);
+    add(hips, new THREE.BoxGeometry(0.46, 0.22, 0.28), mDark, 0, 0.05, 0);
+    add(hips, new THREE.BoxGeometry(0.47, 0.08, 0.29), mPurple, 0, -0.04, 0); // пояс
+
+    const spine = new THREE.Group(); spine.position.y = 0.18; hips.add(spine);
+    add(spine, new THREE.BoxGeometry(0.52, 0.42, 0.3), mDark, 0, 0.26, 0);           // торс
+    add(spine, new THREE.BoxGeometry(0.5, 0.16, 0.31), mPurple, 0, 0.12, 0);          // низ толстовки
+    add(spine, new THREE.BoxGeometry(0.56, 0.1, 0.32), mDark, 0, 0.46, 0);            // плечевой пояс
+
+    // эмблема-корона на груди
+    const emblem = new THREE.Group(); emblem.position.set(0, 0.3, 0.16); spine.add(emblem);
+    add(emblem, new THREE.BoxGeometry(0.14, 0.035, 0.02), mGold);
+    add(emblem, new THREE.BoxGeometry(0.035, 0.06, 0.02), mGold, -0.045, 0.045, 0);
+    add(emblem, new THREE.BoxGeometry(0.035, 0.08, 0.02), mGold, 0, 0.055, 0);
+    add(emblem, new THREE.BoxGeometry(0.035, 0.06, 0.02), mGold, 0.045, 0.045, 0);
+
+    // капюшон за головой
+    const hood = new THREE.Group(); hood.position.set(0, 0.62, -0.1); spine.add(hood);
+    add(hood, new THREE.SphereGeometry(0.3, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.75), mPurple, 0, 0, -0.02, 0, Math.PI, 0);
+
+    // голова
+    const head = new THREE.Group(); head.position.y = 0.78; spine.add(head);
+    add(head, new THREE.SphereGeometry(0.34, 24, 18), mSkin, 0, 0.1, 0, 0, 0, 0, 1, 0.95, 0.95);
+
+    // глаза
+    function makeEye(x) {
+      const g = new THREE.Group(); g.position.set(x, 0.12, 0.27); head.add(g);
+      add(g, new THREE.SphereGeometry(0.082, 12, 10), mWhite, 0, 0, 0, 0, 0, 0, 1, 1.2, 0.45);
+      add(g, new THREE.SphereGeometry(0.048, 10, 8), mIris, 0, 0, 0.045);
+      add(g, new THREE.SphereGeometry(0.022, 8, 6), mBlack, 0, 0, 0.07);
+      add(g, new THREE.SphereGeometry(0.013, 6, 5), M(0xffffff), 0.02, 0.025, 0.085);
+      return g;
+    }
+    const eyeL = makeEye(-0.13), eyeR = makeEye(0.13);
+
+    // брови
+    add(head, new THREE.BoxGeometry(0.13, 0.032, 0.03), mBlack, -0.13, 0.24, 0.28, 0, 0, 0.22);
+    add(head, new THREE.BoxGeometry(0.13, 0.032, 0.03), mBlack, 0.13, 0.24, 0.28, 0, 0, -0.22);
+
+    // рот
+    const mouth = add(head, new THREE.SphereGeometry(0.055, 10, 8), M(0x3a1030), 0, -0.03, 0.3, 0, 0, 0, 1.15, 0.75, 0.4);
+
+    // волосы — растрёпанные шипы
+    const hairSpikes = [
+      [-0.14, 0.34, 0.05, 0.5, -0.25], [0.02, 0.4, 0.0, 0.0, 0.05], [0.16, 0.34, 0.05, -0.45, 0.25],
+      [-0.24, 0.26, -0.02, 0.35, -0.5], [0.26, 0.26, -0.02, -0.35, 0.5], [0.0, 0.3, -0.18, -0.1, 0.0], [-0.1, 0.36, -0.1, 0.2, -0.2]
+    ];
+    hairSpikes.forEach((s, i) => {
+      add(head, new THREE.ConeGeometry(0.13, 0.34, 8), i % 2 ? mHairB : mHairA, s[0], s[1], s[2], s[3], s[4], 0, 1, 1.15, 1);
+    });
+    add(head, new THREE.SphereGeometry(0.33, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.42), mHairA, 0, 0.12, -0.02, Math.PI, 0, 0, 1.02, 1.1, 1.02); // основа волос
+
+    // наушники (золотые)
+    const band = add(head, new THREE.TorusGeometry(0.375, 0.035, 8, 24, Math.PI), mGold, 0, 0.14, 0, 0, 0, 0);
+    add(head, new THREE.CylinderGeometry(0.105, 0.105, 0.06, 14), mGold, -0.36, 0.1, 0, 0, 0, Math.PI / 2);
+    add(head, new THREE.CylinderGeometry(0.105, 0.105, 0.06, 14), mGold, 0.36, 0.1, 0, 0, 0, Math.PI / 2);
+    add(head, new THREE.CylinderGeometry(0.07, 0.07, 0.065, 12), mBlack, -0.36, 0.1, 0, 0, 0, Math.PI / 2);
+    add(head, new THREE.CylinderGeometry(0.07, 0.07, 0.065, 12), mBlack, 0.36, 0.1, 0, 0, 0, Math.PI / 2);
+
+    // руки
+    function makeArm(side) { // side: -1 левая, +1 правая
+      const sh = new THREE.Group(); sh.position.set(side * 0.33, 0.42, 0); spine.add(sh);
+      add(sh, new THREE.CylinderGeometry(0.075, 0.07, 0.26, 10), mDark, 0, -0.13, 0);
+      const el = new THREE.Group(); el.position.y = -0.26; sh.add(el);
+      add(el, new THREE.CylinderGeometry(0.065, 0.06, 0.24, 10), mPurple, 0, -0.12, 0);
+      add(el, new THREE.SphereGeometry(0.075, 10, 8), mSkin, 0, -0.27, 0); // ладонь
+      return { sh, el };
+    }
+    const armL = makeArm(-1), armR = makeArm(1);
+
+    // ноги
+    function makeLeg(side) {
+      const hip = new THREE.Group(); hip.position.set(side * 0.14, -0.02, 0); hips.add(hip);
+      add(hip, new THREE.CylinderGeometry(0.095, 0.085, 0.3, 10), mDark, 0, -0.15, 0);
+      const knee = new THREE.Group(); knee.position.y = -0.3; hip.add(knee);
+      add(knee, new THREE.CylinderGeometry(0.08, 0.075, 0.26, 10), mDark, 0, -0.13, 0);
+      const shoe = new THREE.Group(); shoe.position.y = -0.28; knee.add(shoe);
+      add(shoe, new THREE.BoxGeometry(0.17, 0.09, 0.26), mWhite, 0, -0.04, 0.03);
+      add(shoe, new THREE.BoxGeometry(0.18, 0.035, 0.27), mPurple, 0, -0.09, 0.03);
+      add(shoe, new THREE.BoxGeometry(0.08, 0.03, 0.02), mGold, 0, 0.005, 0.165);
+      return { hip, knee };
+    }
+    const legL = makeLeg(-1), legR = makeLeg(1);
+
+    // --- анимационная машина ---
+    const pose = {
+      hipsY: 0, spineX: 0, headYaw: 0, headPitch: 0, headRoll: 0,
+      aLz: -0.16, aRx: 0, aLelb: -0.25, aRz: 0.16, aRx: 0, aRelb: -0.25,
+      mouthX: 1.15, mouthY: 0.75, eyeOpen: 1, legBend: 0, bob: 0
+    };
+    const target = Object.assign({}, pose);
+    let mood = { name: 'idle', t: 0, dur: 0 };
+    let nextBlink = 2, blinking = 0, nextIdleEvent = 5;
+
+    function setAnim(name) { mood = { name, t: 0, dur: 0 }; }
+
+    const lerp = (a, b, k) => a + (b - a) * k;
+    const smooth = p => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+
+    function computeTargets(dt, t) {
+      // базовые значения
+      Object.assign(target, {
+        hipsY: 0, spineX: 0.02, headYaw: 0, headPitch: 0, headRoll: 0,
+        aLz: -0.16, aLx: 0.08, aLelb: -0.25,
+        aRz: 0.16, aRx: 0.08, aRelb: -0.25,
+        mouthX: 1.15, mouthY: 0.75, eyeOpen: 1, legBend: 0, bob: 0
+      });
+      const idleBob = Math.sin(t * 2.2) * 0.02;
+      const breathe = 1 + Math.sin(t * 2.2) * 0.02;
+
+      if (mood.name === 'idle') {
+        target.bob = idleBob;
+        target.headYaw = Math.sin(t * 0.55) * 0.09;
+        target.headPitch = Math.sin(t * 0.85) * 0.03;
+        target.aLz = -0.16 + Math.sin(t * 2.2 + 1.2) * 0.04;
+        target.aRz = 0.16 - Math.sin(t * 2.2 + 1.2) * 0.04;
+        chest.scale.y = breathe;
+
+        // случайные события
+        if (t > nextIdleEvent) {
+          const r = Math.random();
+          if (r < 0.45) setAnim('lookAround');
+          else if (r < 0.7) setAnim('yawn');
+          else setAnim('smile');
+          nextIdleEvent = t + 4 + Math.random() * 4;
+        }
+        if (t > nextBlink) { blinking = 0.12; nextBlink = t + 2.5 + Math.random() * 2.5; }
+      }
+      else if (mood.name === 'lookAround') {
+        mood.dur += dt;
+        const p = Math.min(1, mood.dur / 2.2);
+        const s = smooth(Math.min(1, p * 2)) * smooth(Math.max(0, (p - 0.5) * 2));
+        target.headYaw = (mood._dir || (mood._dir = Math.random() < 0.5 ? -1 : 1)) * 0.55 * s;
+        if (p >= 1) setAnim('idle');
+      }
+      else if (mood.name === 'yawn') {
+        mood.dur += dt;
+        const p = mood.dur / 2.8;
+        if (p < 0.35) { const s = smooth(p / 0.35); target.aLz = -2.3 * s; target.aRz = 2.3 * s; target.aLx = -0.2 * s; target.aRx = -0.2 * s; target.headPitch = -0.12 * s; target.mouthY = 0.75 + 1.9 * s; target.mouthX = 1.15 - 0.25 * s; target.eyeOpen = 1 - 0.5 * s; }
+        else if (p < 0.65) { target.aLz = -2.3; target.aRz = 2.3; target.mouthY = 2.65; target.mouthX = 0.9; }
+        else { const s = smooth((p - 0.65) / 0.35); target.aLz = -2.3 * (1 - s) - 0.16 * s; target.aRz = 2.3 * (1 - s) + 0.16 * s; target.mouthY = 2.65 - 1.9 * s; }
+        if (p >= 1) setAnim('idle');
+      }
+      else if (mood.name === 'smile') {
+        mood.dur += dt;
+        const p = mood.dur / 2.4;
+        const s = smooth(Math.min(1, p * 2)) * smooth(Math.max(0, (p - 0.6) * 2.5));
+        target.mouthX = 1.15 + 0.5 * s; target.mouthY = 0.75 - 0.2 * s;
+        target.headRoll = 0.1 * s; target.eyeOpen = 1 - 0.3 * s;
+        if (p >= 1) setAnim('idle');
+      }
+      else if (mood.name === 'victory') {
+        mood.dur += dt;
+        const p = mood.dur / 2.6;
+        const s = smooth(Math.min(1, p * 1.6)) * (p < 0.8 ? 1 : smooth(Math.max(0, (1 - p) / 0.2)));
+        target.aLz = -2.6 * s - 0.16 * (1 - s); target.aRz = 2.6 * s + 0.16 * (1 - s);
+        target.aLelb = -0.25 - 0.6 * s; target.aRelb = -0.25 - 0.6 * s;
+        target.mouthX = 1.15 + 0.6 * s; target.mouthY = 0.75 - 0.15 * s;
+        target.eyeOpen = 1 - 0.8 * s;
+        target.bob = Math.abs(Math.sin(mood.dur * 9)) * 0.09 * s;
+        target.headRoll = Math.sin(mood.dur * 6) * 0.12 * s;
+        if (p >= 1) setAnim('idle');
+      }
+      else if (mood.name === 'defeat') {
+        mood.dur += dt;
+        const p = mood.dur / 2.8;
+        const s = smooth(Math.min(1, p * 1.3)) * (p < 0.75 ? 1 : smooth(Math.max(0, (1 - p) / 0.25)));
+        target.headPitch = 0.5 * s; target.spineX = 0.22 * s;
+        target.aLz = 0.5 * s - 0.16 * (1 - s); target.aRz = -0.5 * s + 0.16 * (1 - s);
+        target.mouthY = 0.75 - 0.45 * s; target.mouthX = 1.15 - 0.3 * s;
+        target.eyeOpen = 1 - 0.4 * s;
+        target.hipsY = -0.06 * s;
+        if (p >= 1) setAnim('idle');
+      }
+      else if (mood.name === 'hit') {
+        mood.dur += dt;
+        const p = mood.dur / 0.38;
+        const s = Math.sin(Math.min(1, p) * Math.PI);
+        target.spineX = -0.35 * s; target.headPitch = -0.25 * s;
+        target.aLz = -0.16 - 0.9 * s; target.aRz = 0.16 + 0.9 * s;
+        target.eyeOpen = 1 - 0.7 * s;
+        if (p >= 1) { setAnim('idle'); flash(0); }
+      }
+      else if (mood.name === 'battleStart') {
+        mood.dur += dt;
+        const p = Math.min(1, mood.dur / 1.1);
+        const s = smooth(p);
+        target.hipsY = -0.13 * s; target.spineX = 0.22 * s;
+        target.aLx = -0.9 * s + 0.08 * (1 - s); target.aRx = -0.9 * s + 0.08 * (1 - s);
+        target.aLelb = -0.25 - 1.5 * s; target.aRelb = -0.25 - 1.5 * s;
+        target.aLz = -0.16 - 0.35 * s; target.aRz = 0.16 + 0.35 * s;
+        target.legBend = 0.4 * s;
+        target.headPitch = -0.06 * s;
+        if (p >= 1) { mood.name = 'battleHold'; }
+      }
+      else if (mood.name === 'battleHold') {
+        // держим боевую стойку с лёгким покачиванием
+        target.hipsY = -0.13 + Math.sin(t * 3) * 0.015;
+        target.spineX = 0.22 + Math.sin(t * 3) * 0.02;
+        target.aLx = -0.9; target.aRx = -0.9;
+        target.aLelb = -1.75; target.aRelb = -1.75;
+        target.aLz = -0.51; target.aRz = 0.51;
+        target.legBend = 0.4;
+        target.headPitch = -0.06;
+        if (t > nextBlink) { blinking = 0.12; nextBlink = t + 2 + Math.random() * 2; }
+      }
+
+      if (blinking > 0) { blinking -= dt; target.eyeOpen = Math.min(target.eyeOpen, 0.08); }
+    }
+
+    let flashT = 0;
+    function flash(v) { allMats.forEach(m => { if (m.emissive) m.emissive.setHex(v); }); }
+    function doFlash() { flashT = 0.25; allMats.forEach(m => { if (m.emissive) m.emissive.setHex(0xff3333); }); }
+
+    function applyTargets(dt) {
+      const k = 1 - Math.pow(0.0001, dt);
+      for (const key in pose) pose[key] = lerp(pose[key], target[key], k);
+
+      hips.position.y = 0.62 + pose.hipsY + pose.bob;
+      spine.rotation.x = pose.spineX;
+      head.rotation.y = pose.headYaw;
+      head.rotation.x = pose.headPitch;
+      head.rotation.z = pose.headRoll;
+      armL.sh.rotation.z = pose.aLz; armL.sh.rotation.x = pose.aLx; armL.el.rotation.x = pose.aLelb;
+      armR.sh.rotation.z = pose.aRz; armR.sh.rotation.x = pose.aRx; armR.el.rotation.x = pose.aRelb;
+      mouth.scale.set(pose.mouthX, pose.mouthY, 0.4);
+      [eyeL, eyeR].forEach(e => e.scale.y = Math.max(0.06, pose.eyeOpen));
+      legL.hip.rotation.x = pose.legBend; legR.hip.rotation.x = pose.legBend;
+      legL.knee.rotation.x = -pose.legBend * 1.4; legR.knee.rotation.x = -pose.legBend * 1.4;
+      hips.position.y -= pose.legBend * 0.1;
+      if (flashT > 0) { flashT -= dt; if (flashT <= 0) flash(0); }
+    }
+
+    // --- вращение пальцем ---
+    let yaw = 0, targetYaw = 0, dragging = false, lastX = 0;
+    canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      targetYaw += (e.clientX - lastX) * 0.012;
+      lastX = e.clientX;
+    });
+    const stopDrag = () => { dragging = false; targetYaw = 0; };
+    canvas.addEventListener('pointerup', stopDrag);
+    canvas.addEventListener('pointercancel', stopDrag);
+
+    // --- размеры ---
+    function resize() {
+      const slot = canvas.parentElement;
+      if (!slot) return;
+      const w = slot.clientWidth || 100, h = slot.clientHeight || 100;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      const hf = THREE.MathUtils.degToRad(17.5);
+      const distH = 1.25 / Math.tan(hf);
+      const distW = 0.62 / (Math.tan(hf) * camera.aspect);
+      camera.position.set(0, 1.0, Math.max(distH, distW) + 0.35);
+      camera.lookAt(0, 0.95, 0);
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+
+    const clock = new THREE.Clock();
+    function loop() {
+      requestAnimationFrame(loop);
+      if (canvas.style.display === 'none' || !canvas.parentElement) return;
+      const dt = Math.min(0.05, clock.getDelta());
+      const t = clock.elapsedTime;
+      computeTargets(dt, t);
+      applyTargets(dt);
+      if (!dragging) targetYaw = lerp(targetYaw, 0, 1 - Math.pow(0.02, dt));
+      yaw = lerp(yaw, targetYaw, 1 - Math.pow(0.001, dt));
+      root.rotation.y = yaw;
+      renderer.render(scene, camera);
+    }
+    loop();
+
+    nex = {
+      setAnim,
+      hit: () => { doFlash(); setAnim('hit'); },
+      victory: () => setAnim('victory'),
+      defeat: () => setAnim('defeat'),
+      battleStart: () => setAnim('battleStart'),
+      resize
+    };
+    return true;
+  }
+
+  const has3D = initNex();
+  if (has3D) { ['fb-menu','fb-battle','fb-result'].forEach(id => $(id).style.display = 'none'); }
+
+  const nexSlots = { 'screen-menu': 'nex-slot-menu', 'screen-battle': 'nex-slot-battle', 'screen-result': 'nex-slot-result' };
+  const nexFbBySlot = { 'nex-slot-menu': 'fb-menu', 'nex-slot-battle': 'fb-battle', 'nex-slot-result': 'fb-result' };
+  function mountNexFor(screenId) {
+    const canvas = $('nex-canvas');
+    if (!has3D) return;
+    const slotId = nexSlots[screenId];
+    if (!slotId) { canvas.style.display = 'none'; return; }
+    const slot = $(slotId);
+    slot.appendChild(canvas);
+    canvas.style.display = 'block';
+    Object.values(nexSlots).forEach(s => { if (s !== slotId) $(nexFbBySlot[s]).classList.remove('show'); });
+    requestAnimationFrame(() => nex.resize());
+    if (screenId === 'screen-menu' && (moodName() === 'battleHold')) nex.setAnim('idle');
+  }
+  function moodName() { return nex ? nex.mood || 'idle' : 'idle'; }
+
+  // ===== ЭКРАН ЗАГРУЗКИ =====
   const loadTimer = setInterval(() => {
     let p = parseFloat($('load-fill').style.width) || 0;
     p = Math.min(100, p + 4 + Math.random() * 8);
@@ -614,6 +977,7 @@
 
   function renderMenu() {
     $('m-nickname').textContent = me.nickname;
+    $('m-nickname2').textContent = me.nickname;
     $('m-avatar').textContent = (me.nickname || 'R').charAt(0).toUpperCase();
     $('m-level').textContent = me.level;
     $('m-rank').textContent = me.level;
@@ -653,8 +1017,8 @@
   $('chip-profile').onclick = () => { renderProfile(); show('screen-profile'); };
 
   // ===== БОЙ =====
-  const BOT_NAMES = ['Танк Толя','Мега Пупс','Громобой','Кикбоксёр Кузя'];
-  const BOT_EMOJI = ['🤖','🦍','🧟','🤡'];
+  const BOT_NAMES = ['Танк Толя', 'Мега Пупс', 'Громобой', 'Кикбоксёр Кузя'];
+  const BOT_EMOJI = ['🤖', '🦍', '🧟', '🤡'];
   let battle = null;
 
   $('btn-fight').onclick = startBattle;
@@ -675,6 +1039,7 @@
     updateBars();
     $('b-log').textContent = 'Бой начался!';
     $('btn-attack').disabled = false;
+    if (has3D) nex.battleStart();
     show('screen-battle');
 
     botTimer = setInterval(() => {
@@ -682,10 +1047,11 @@
       const dmg = 8 + Math.floor(Math.random() * 8);
       battle.myHp = Math.max(0, battle.myHp - dmg);
       $('b-log').textContent = battle.enName + ' бьёт тебя на ' + dmg + '!';
-      $('b-myemoji').classList.remove('hit'); void $('b-myemoji').offsetWidth;
-      $('b-myemoji').classList.add('hit');
+      $('b-enemyemoji').classList.remove('hit'); void $('b-enemyemoji').offsetWidth;
+      $('b-enemyemoji').classList.add('hit');
       document.body.classList.add('shake');
       setTimeout(() => document.body.classList.remove('shake'), 200);
+      if (has3D) nex.hit();
       updateBars();
       if (battle.myHp <= 0) endBattle(false);
     }, 1400);
@@ -733,10 +1099,10 @@
 
     $('r-title').textContent = win ? 'ПОБЕДА!' : 'ПОРАЖЕНИЕ';
     $('r-title').className = 'result-title ' + (win ? 'win' : 'lose');
-    $('r-emoji').textContent = win ? '🏆' : '💀';
     $('r-troph').textContent = (dTroph >= 0 ? '+' : '') + dTroph;
     $('r-coins').textContent = '+' + dCoins;
     $('r-trophies').className = 'reward-pill ' + (dTroph >= 0 ? 'up' : 'down');
+    if (has3D) (win ? nex.victory() : nex.defeat());
     show('screen-result');
 
     try {
