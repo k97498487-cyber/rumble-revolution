@@ -110,6 +110,24 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
 .stat-bs{background:linear-gradient(180deg,#33205c,#1c1233);border:3px solid #0f0a1e;border-radius:14px;padding:12px;text-align:center;box-shadow:0 4px 0 #0f0a1e}
 .stat-bs strong{display:block;font:26px 'Lilita One';color:var(--gold)}
 .stat-bs span{font-size:10px;font-weight:900;color:#c9bce0;letter-spacing:.08em}
+/* ===== МАГАЗИН КАК В BS ===== */
+.shop-wrap{display:grid;grid-template-columns:minmax(180px,250px) 1fr;gap:12px;align-items:start}
+@media(max-width:640px){.shop-wrap{grid-template-columns:1fr}}
+.deal-card{background:linear-gradient(180deg,#3f8fe0,#1f5cab);border:3px solid #0f0a1e;border-radius:14px;padding:10px;text-align:center;box-shadow:0 4px 0 #0f0a1e;position:relative}
+.deal-card .art{height:60px;display:grid;place-items:center;font-size:38px;background:radial-gradient(circle,#ffffff22,transparent 70%);border-radius:10px;margin-bottom:4px}
+.deal-card h4{margin:2px 0;font:13px 'Lilita One'}
+.deal-card small{display:block;font:800 10px Nunito;color:#d7e8ff;min-height:26px;line-height:1.25}
+.deal-card .price{margin-top:6px;width:100%;background:linear-gradient(180deg,#5ecb63,#2e9c46);border:2px solid #1d6b2e;border-radius:9px;padding:7px 8px;font-weight:900;color:#fff;box-shadow:0 3px 0 #1d6b2e;font-size:13px}
+.deal-card .price.gem{background:linear-gradient(180deg,#64a7ff,#2b6cb8);border-color:#1b4a85;box-shadow:0 3px 0 #1b4a85}
+.deal-card .price.money{background:linear-gradient(180deg,#ffe98a,#ffc23e);color:#4a2c05;border-color:#8a5a10;box-shadow:0 3px 0 #8a5a10}
+.deal-card.feat{background:linear-gradient(160deg,#8d2fe0,#4a12a0);border-color:#2a0a5e}
+.deal-card.feat .price.money{width:auto;padding:8px 22px;font-size:15px}
+.deals-head{display:flex;justify-content:space-between;align-items:center;background:#1c1233;border:3px solid #0f0a1e;border-radius:12px;padding:7px 12px;font:900 12px Nunito;color:#ffd23e;letter-spacing:.04em}
+.deals-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:10px}
+.sec-title{font:18px 'Lilita One';margin:16px 0 2px;color:var(--gold)}
+.doubler-card{display:flex;align-items:center;gap:14px;background:linear-gradient(160deg,#1f8a4c,#0e5c2e);border:3px solid #083b1c;border-radius:16px;padding:12px;box-shadow:0 4px 0 #083b1c}
+.doubler-card .art{width:64px;height:64px;border-radius:12px;background:radial-gradient(circle,#ffffff30,transparent 70%);display:grid;place-items:center;font-size:36px}
+.doubler-card .on{background:#ffd23e;color:#4a2c05;border-radius:8px;padding:2px 8px;font:900 10px Nunito}
 #screen-battle{background:#0c1428}
 .battle-top{flex:none;height:50px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:#0e1c3f;border-bottom:3px solid #0a142e;z-index:5}
 .b-timer{font:24px 'Lilita One';color:var(--gold)}
@@ -277,7 +295,7 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
 const $=id=>document.getElementById(id);
 const firebaseConfig={apiKey:"AIzaSyDcSFZG6WCU28ajq6HLf7jyC4VmhVd_Q3c",authDomain:"rumble-revolution.firebaseapp.com",projectId:"rumble-revolution",storageBucket:"rumble-revolution.firebasestorage.app",messagingSenderId:"741505705436",appId:"1:741505705436:web:5884bf2bc8ab28f65edb19"};
 let auth=null,db=null,cloudOn=false,cloudSaveTimer=null;
-let S={name:'Боец',coins:150,gems:10,pp:20,trophies:0,xp:0,power:1,wins:0,battles:0,road:[],drops:1,quest:{day:'',fights:0,wins:0,shop:0},qClaim:[]};
+let S={name:'Боец',coins:150,gems:10,pp:20,trophies:0,xp:0,power:1,wins:0,battles:0,road:[],drops:1,db2:0,quest:{day:'',fights:0,wins:0,shop:0},qClaim:[]};
 function save(){try{localStorage.setItem('rr_save',JSON.stringify(S))}catch(e){}cloudQueue()}
 function load(){try{const d=JSON.parse(localStorage.getItem('rr_save')||'{}');Object.assign(S,d)}catch(e){}}
 load();
@@ -289,7 +307,21 @@ function cloudQueue(){
 try{if(window.firebase){firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore()}}catch(e){}
 const PP=[0,20,30,50,80,130,200,300,430,640],CO=[0,20,35,75,140,290,480,800,1250,1875];
 const FIGHTERS=[{name:'NEX',icon:'🦸',rarity:'ЭПИЧЕСКИЙ',desc:'Первый страж арены',img:'nex.png'},{name:'ВОЛНА',icon:'🌊',rarity:'РЕДКИЙ'},{name:'ГРОМ',icon:'⚡',rarity:'СВЕРХРЕДКИЙ'},{name:'ФАНТОМ',icon:'👻',rarity:'ЛЕГЕНДАРНЫЙ'}];
-const SHOP=[{icon:'🎁',tag:'БЕСПЛАТНО',name:'СУНДУК ДНЯ',desc:'Монеты и капля',act:'daily'},{icon:'🪙',name:'МЕШОК МОНЕТ',desc:'500 монет',coins:500,price:20,act:'buy'},{icon:'⚡',name:'ОЧКИ СИЛЫ',desc:'50 очков силы',pp:50,price:30,act:'buy'},{icon:'⭐',name:'ЗВЁЗДНАЯ КАПЛЯ',desc:'Случайная награда',price:15,act:'dropbuy'}];
+/* ===== МАГАЗИН КАК В BS ===== */
+const SHOP=[
+ {cat:'featured',tag:'СПЕЦПРЕДЛОЖЕНИЕ',icon:'🎁',name:'НАБОР УРОВНЯ',desc:'Особое предложение для быстрого прокачивания!',money:'₽399',act:'money'},
+ {cat:'daily',icon:'📦',name:'МЕГА ЯЩИК',desc:'2 капли и 150 монет',price:60,act:'megabox'},
+ {cat:'daily',icon:'⭐',name:'ЗВЁЗДНАЯ КАПЛЯ',desc:'Случайная награда',price:30,act:'dropbuy'},
+ {cat:'daily',icon:'🪙',name:'МОНЕТЫ',desc:'100 монет',coins:100,price:15,act:'buy'},
+ {cat:'daily',icon:'⚡',name:'ОЧКИ СИЛЫ',desc:'50 очков силы',pp:50,price:36,act:'buy'},
+ {cat:'daily',icon:'⚡',name:'ОЧКИ СИЛЫ',desc:'10 очков силы',pp:10,price:10,act:'buy'},
+ {cat:'daily',icon:'🎟️',name:'ЖЕТОНЫ СОБЫТИЯ',desc:'Обмен на 100 монет',coins:100,price:20,act:'buy'},
+ {cat:'res',icon:'💎',name:'КРИСТАЛЛЫ',desc:'80 кристаллов',money:'₽399',act:'money'},
+ {cat:'res',icon:'💎',name:'КРИСТАЛЛЫ',desc:'170 кристаллов',money:'₽799',act:'money'},
+ {cat:'res',icon:'💎',name:'КРИСТАЛЛЫ',desc:'360 кристаллов',money:'₽1490',act:'money'},
+ {cat:'res',icon:'🪙',name:'МЕШОК МОНЕТ',desc:'1000 монет',money:'₽199',act:'money'},
+ {cat:'doubler',icon:'🎯',name:'ТОКЕН-УДВОИТЕЛЬ',desc:'×2 награды в боях на 48 часов',price:50,act:'doubler'}
+];
 const ROAD=[{t:10,c:100,g:0,p:0},{t:25,c:200,g:3,p:0},{t:50,c:300,g:0,p:50},{t:100,c:0,g:10,p:0},{t:150,c:1000,g:0,p:100},{t:250,c:2000,g:20,p:0}];
 const screens=['screen-load','screen-auth','screen-menu','screen-page','screen-battle'];
 function show(id){screens.forEach(s=>$(s).classList.toggle('hidden',s!==id))}
@@ -297,6 +329,16 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');cle
 function vib(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 function beep(f,d,type){try{window.AC=window.AC||new (window.AudioContext||window.webkitAudioContext)();const c=window.AC,o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type=type||'sine';g.gain.value=.06;o.connect(g);g.connect(c.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.stop(c.currentTime+d)}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dailyLeft(){
+ const now=new Date(),end=new Date(now);end.setHours(24,0,0,0);
+ const ms=end-now,h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000);
+ return h+' ч '+m+' мин';
+}
+function doublerLeft(){
+ if(S.db2<=Date.now())return '';
+ const ms=S.db2-Date.now(),h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000);
+ return h+' ч '+m+' мин';
+}
 function questCheck(){const d=new Date().toISOString().slice(0,10);if(S.quest.day!==d)S.quest={day:d,fights:0,wins:0,shop:0};if(!Array.isArray(S.qClaim))S.qClaim=[]}
 function qAdd(k){questCheck();const max=k==='fights'?3:k==='shop'?1:2;if(S.quest[k]<max)S.quest[k]++}
 function qDone(){questCheck();let n=0;if(S.quest.wins>=2)n++;if(S.quest.fights>=3)n++;if(S.quest.shop>=1)n++;return n}
@@ -355,10 +397,33 @@ $('hero-nick').addEventListener('blur',()=>{
  S.name=n;save();updateHUD();toast('Имя обновлено: '+n)
 });
 const PAGES={
- shop:()=>{let h='<div class="grid">';SHOP.forEach((it,i)=>{
-  h+='<div class="bs-card">'+(it.tag?'<span class="tag">'+it.tag+'</span>':'')+'<div class="art">'+it.icon+'</div><h3>'+esc(it.name)+'</h3><p>'+esc(it.desc)+'</p>'
-  +(it.act==='daily'?'<button class="btn-y" onclick="actShop('+i+')">ЗАБРАТЬ БЕСПЛАТНО</button>':'<button class="btn-g" onclick="actShop('+i+')">'+it.price+' 💎</button>')+'</div>'});
-  return h+'</div>'},
+ shop:()=>{
+  const left=dailyLeft(),dbOn=S.db2>Date.now();
+  const all=SHOP.map((it,i)=>({it,i}));
+  const feat=all.find(x=>x.it.cat==='featured');
+  const daily=all.filter(x=>x.it.cat==='daily');
+  const res=all.filter(x=>x.it.cat==='res');
+  const dbl=all.find(x=>x.it.cat==='doubler');
+  const card=x=>'<div class="deal-card"><div class="art">'+x.it.icon+'</div><h4>'+esc(x.it.name)+'</h4><small>'+esc(x.it.desc)+'</small>'
+   +'<button class="price'+(x.it.money?' money':' gem')+'" onclick="actShop('+x.i+')">'+(x.it.money?esc(x.it.money)+' 💵':x.it.price+' 💎')+'</button></div>';
+  let h='<div class="shop-wrap"><div>'
+   +'<div class="deal-card feat">'+(feat.it.tag?'<span class="tag">'+esc(feat.it.tag)+'</span>':'')
+   +'<div class="deals-head" style="margin:-4px -4px 8px"><span>СПЕЦПРЕДЛОЖЕНИЕ</span><span>⏱ '+left+'</span></div>'
+   +'<div class="art" style="height:100px;font-size:60px">'+feat.it.icon+'</div>'
+   +'<h4 style="font:18px \'Lilita One\'">'+esc(feat.it.name)+'</h4><small style="min-height:40px">'+esc(feat.it.desc)+'</small>'
+   +'<button class="price money" onclick="actShop('+feat.i+')">'+esc(feat.it.money)+' 💵</button></div>'
+   +'</div><div>'
+   +'<div class="deals-head"><span>ЕЖЕДНЕВНЫЕ ПРЕДЛОЖЕНИЯ</span><span>⏱ '+left+'</span></div>'
+   +'<div class="deals-grid">'+daily.map(card).join('')+'</div>'
+   +'<div class="sec-title">РЕСУРСЫ</div>'
+   +'<div class="deals-grid">'+res.map(card).join('')+'</div>'
+   +'<div class="sec-title">ТОКЕН-УДВОИТЕЛЬ</div>'
+   +'<div class="doubler-card"><div class="art">'+dbl.it.icon+'</div><div style="flex:1"><b style="font:16px \'Lilita One\'">'+esc(dbl.it.name)+'</b>'
+   +(dbOn?'<div style="margin-top:4px"><span class="on">АКТИВЕН • '+doublerLeft()+'</span></div>':'<small style="display:block;color:#cfe9d8;font:700 11px Nunito;margin-top:4px">'+esc(dbl.it.desc)+'</small>')
+   +'</div><button class="price gem" style="width:auto;padding:9px 18px" onclick="actShop('+dbl.i+')">'+dbl.it.price+' 💎</button></div>'
+   +'</div></div>';
+  return h
+ },
  brawlers:()=>{
   const f=FIGHTERS[0],maxed=S.power>=11;
   const needPP=maxed?0:PP[S.power],needC=maxed?0:CO[S.power];
@@ -410,21 +475,24 @@ $('btn-play').onclick=()=>{startBattle();beep(700,.15,'square')};
 let evMin=148;
 setInterval(()=>{if(document.hidden)return;evMin=Math.max(0,evMin-1);
  $('ev-timer').textContent=Math.floor(evMin/60)+' ч '+(evMin%60)+' мин'},60000);
+/* ===== ЛОГИКА МАГАЗИНА ===== */
 function actShop(i){
  const it=SHOP[i];
- if(it.act==='daily'){
-  questCheck();
-  if(S.quest.shop>=1){toast('Уже забрано сегодня!');return}
-  S.coins+=100;S.drops++;S.xp+=10;qAdd('shop');toast('+100 🪙 и звёздная капля!');beep(800,.15);vib(25)
+ if(it.act==='money'){toast('Покупки за реальные деньги — скоро!');beep(300,.1);return}
+ if(S.gems<it.price){toast('Не хватает кристаллов');beep(250,.12,'sawtooth');return}
+ S.gems-=it.price;
+ if(it.act==='doubler'){
+  S.db2=Date.now()+48*3600000;
+  toast('🎯 Токен-удвоитель на 48 часов! Награды ×2');beep(950,.25,'triangle');vib(40)
+ }else if(it.act==='megabox'){
+  S.drops+=2;S.coins+=150;qAdd('shop');
+  toast('📦 МЕГА ЯЩИК: 2 капли и 150 🪙!');beep(900,.2,'triangle');vib(35)
  }else if(it.act==='dropbuy'){
-  if(S.gems<it.price){toast('Не хватает кристаллов');return}
-  S.gems-=it.price;S.drops++;toast('Капля в кармане!');beep(850,.15)
+  S.drops++;qAdd('shop');toast('Капля в кармане!');beep(850,.15)
  }else{
-  if(S.gems<it.price){toast('Не хватает кристаллов');return}
-  S.gems-=it.price;
   if(it.coins){S.coins+=it.coins;toast('+'+it.coins+' 🪙')}
   if(it.pp){S.pp+=it.pp;toast('+'+it.pp+' ⚡')}
-  beep(750,.15)
+  qAdd('shop');beep(750,.15)
  }
  updateHUD();save();openPage('shop')
 }
@@ -682,7 +750,6 @@ function step(){
  else if(alive.length===1)endBattle(true,'Ты последний выживший!');
 }
 function drawEnt(e){
- // тень
  ctx.fillStyle='#00000055';
  ctx.beginPath();ctx.ellipse(e.x,e.y+e.r*.75,e.r*.9,e.r*.38,0,0,7);ctx.fill();
  const spr=e.isP?nexImg:botImg;
@@ -748,7 +815,7 @@ function draw(){
  }
  for(const e of B.ents){
   if(!e.alive)continue;
-  if(!e.isP&&!canSee(p,e))continue; // в кустах и далеко — не видно
+  if(!e.isP&&!canSee(p,e))continue;
   drawEnt(e);
   if(e.isP){
    ctx.strokeStyle='#ffd23e88';ctx.lineWidth=3;ctx.setLineDash([8,8]);
@@ -763,7 +830,6 @@ function draw(){
   ctx.fillText(e.name,e.x,e.y-e.r-20);
   if(e.cubes){ctx.fillStyle='#ffd23e';ctx.fillText('⚡'+e.cubes,e.x+32,e.y-e.r-20)}
  }
- // кусты поверх — скрывают
  for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++)if(MAP.tiles[ty][tx]===3){
   ctx.fillStyle='#3f8f3acc';
   ctx.beginPath();ctx.arc(tx*TS+TS*.3,ty*TS+TS*.4,26,0,7);ctx.fill();
@@ -793,12 +859,13 @@ function endBattle(win,msg){
  clearInterval(clock);cancelAnimationFrame(raf);
  B=null;
  questCheck();qAdd('fights');S.battles++;
- if(win){S.trophies+=8;S.coins+=30;S.pp+=3;S.xp+=40;S.wins++;S.drops++;qAdd('wins');
+ const dbl=S.db2>Date.now()?2:1;
+ if(win){S.trophies+=8;S.coins+=30*dbl;S.pp+=3*dbl;S.xp+=40*dbl;S.wins++;S.drops++;qAdd('wins');
   $('r-emoji').textContent='🏆';$('r-title').textContent='ПОБЕДА!';$('r-desc').textContent=msg||'Одиночное сражение покорилось тебе!';
-  $('r-reward').textContent='+8 🏆  +30 🪙  +3 ⚡  +1 ⭐'}
- else{S.trophies=Math.max(0,S.trophies-3);S.coins+=10;S.xp+=15;
+  $('r-reward').textContent='+8 🏆  +'+(30*dbl)+' 🪙'+(dbl>1?' ×2!':'')+'  +'+(3*dbl)+' ⚡  +1 ⭐'}
+ else{S.trophies=Math.max(0,S.trophies-3);S.coins+=10*dbl;S.xp+=15*dbl;
   $('r-emoji').textContent='💀';$('r-title').textContent='ПОРАЖЕНИЕ';$('r-desc').textContent=msg||'Не сдавайся, чемпион!';
-  $('r-reward').textContent='−3 🏆  +10 🪙'}
+  $('r-reward').textContent='−3 🏆  +'+(10*dbl)+' 🪙'+(dbl>1?' ×2!':'')}
  updateHUD();save();
  $('modal-result').classList.remove('hidden');
  beep(win?900:300,.3,win?'triangle':'sawtooth');vib(win?[50,50,50]:60)
