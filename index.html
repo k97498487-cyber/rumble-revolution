@@ -1,2759 +1,588 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#100b20">
-<title>RUMBLE REVOLUTION</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#100b22"><title>RUMBLE REVOLUTION</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root {
- --bg:#100b20;
- --panel:#211632;
- --panel2:#302047;
- --purple:#965cff;
- --purple2:#c19aff;
- --gold:#ffd16b;
- --white:#fff;
- --muted:#a99bbd;
- --green:#65e6a2;
- --red:#ff647c;
+:root{--bg:#0d091b;--panel:#19112d;--panel2:#24183d;--purple:#8d55ff;--purple2:#b38aff;--gold:#ffc95c;--text:#fff;--muted:#a99dbf;--line:#ffffff18;--green:#67e6a4;--red:#ff667d}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;overflow:hidden}button,input{font:inherit}button{border:0;cursor:pointer;color:white;font-weight:900;letter-spacing:.04em;transition:transform .16s,filter .16s}button:active{transform:scale(.97)}.hidden{display:none!important}
+#app{height:100%;width:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#392064 0,#1b1230 38%,#0d091b 78%)}
+#screen-load{position:absolute;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#4c2b7c,#140d27 62%,#090711)}.load-inner{text-align:center;width:min(440px,84vw)}.crest{width:120px;height:120px;margin:0 auto 24px;border-radius:34px;display:grid;place-items:center;background:linear-gradient(145deg,#b98aff,#5d2ac4 58%,#241044);border:3px solid #f7d58a;box-shadow:0 0 70px #995cff88,inset 0 0 25px #fff4;transform:rotate(-7deg);font-size:58px}.logo{font:clamp(28px,6vw,48px) 'Russo One';line-height:1.04;letter-spacing:.03em;text-shadow:0 4px 0 #442477,0 8px 28px #0009}.logo span{color:var(--gold)}.load-sub{color:#c8b9e2;font-size:11px;letter-spacing:.35em;margin:12px 0 28px}.load-track{height:9px;border-radius:20px;background:#ffffff20;overflow:hidden;border:1px solid #ffffff20}.load-fill{height:100%;width:0;background:linear-gradient(90deg,#8450f5,#ffd36b);border-radius:20px;box-shadow:0 0 18px #b58aff}
+.screen{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}.topbar{height:72px;padding:12px clamp(14px,3vw,34px);display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:5}.mini-logo{font:20px 'Russo One';letter-spacing:.02em}.mini-logo span{color:var(--gold)}.resources{display:flex;gap:8px;align-items:center}.resource{background:#211638;border:1px solid #ffffff18;border-radius:13px;padding:8px 12px;font-weight:900;font-size:13px;box-shadow:0 5px 15px #0003}.resource b{color:var(--gold);margin-right:5px}.avatar{width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,#b98aff,#5424aa);display:grid;place-items:center;border:2px solid #f6cf71;font-size:19px}
+#screen-login,#screen-profile{display:grid;place-items:center;padding:20px}.auth-card{width:min(440px,100%);background:linear-gradient(150deg,#291b43,#151024);border:1px solid #ffffff20;border-radius:26px;padding:30px;box-shadow:0 25px 80px #0008;text-align:center}.auth-card h1{font:30px 'Russo One';margin:0 0 10px}.auth-card p{color:var(--muted);font-size:13px;line-height:1.6}.field{width:100%;background:#100b1e;border:1px solid #ffffff22;border-radius:13px;padding:14px;color:white;outline:none;margin:10px 0}.field:focus{border-color:var(--purple2)}.primary{background:linear-gradient(180deg,#b78aff,#7439dc);border:1px solid #d5baff88;border-radius:15px;padding:15px 22px;box-shadow:0 7px 0 #48218b,0 12px 25px #7d43dd55;text-transform:uppercase}.gold-btn{background:linear-gradient(180deg,#ffe29a,#d99a32);color:#39220a;border-radius:14px;padding:13px 20px;box-shadow:0 5px 0 #8e5b1d}.ghost{background:#ffffff10;border:1px solid #ffffff20;border-radius:13px;padding:12px 16px}.wide{width:100%;margin-top:12px}#screen-menu{background:radial-gradient(ellipse at 52% 42%,#39245d 0,#1b1230 48%,#0c0818 100%)}.menu-layout{min-height:calc(100% - 72px);display:grid;grid-template-columns:minmax(210px,260px) minmax(280px,1fr) minmax(190px,250px);gap:18px;padding:8px clamp(14px,3vw,34px) 24px;max-width:1500px;margin:auto}.side-panel{display:flex;flex-direction:column;gap:12px}.panel{background:linear-gradient(150deg,#25193bdb,#130e23ed);border:1px solid #ffffff19;border-radius:20px;padding:16px;box-shadow:0 12px 35px #0003}.player-card{display:flex;gap:12px;align-items:center}.player-avatar{width:54px;height:54px;border-radius:18px;background:linear-gradient(145deg,#a878ff,#46218d);border:2px solid var(--gold);display:grid;place-items:center;font-size:27px}.player-name{font-weight:900}.player-id{font-size:10px;color:var(--muted);margin-top:3px}.level-line{height:7px;background:#ffffff16;border-radius:9px;margin-top:12px;overflow:hidden}.level-line i{display:block;width:12%;height:100%;background:linear-gradient(90deg,#9b64ff,#f7cf71)}.section-label{font:12px 'Russo One';letter-spacing:.12em;color:#c5b3e4;margin:2px 0 9px}.nav-btn{width:100%;text-align:left;background:#ffffff08;border:1px solid #ffffff12;border-radius:13px;padding:13px 12px;margin:4px 0;display:flex;align-items:center;gap:11px}.nav-btn:hover,.nav-btn.active{background:#7944d52b;border-color:#a77aff88}.nav-icon{font-size:20px;width:25px;text-align:center}.nav-btn small{display:block;color:#9e90b5;font-size:10px;font-weight:600;letter-spacing:0;margin-top:2px}.hero-stage{position:relative;min-height:500px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;border-radius:26px;background:radial-gradient(ellipse at 50% 65%,#8d5be65c 0,#3d2465a8 28%,transparent 66%)}.arena-ring{position:absolute;width:min(80%,520px);aspect-ratio:1;border:2px solid #d4adff35;border-radius:50%;bottom:52px;box-shadow:0 0 0 18px #c79aff09,0 0 0 42px #c79aff06,0 0 65px #9b64ff55;transform:perspective(500px) rotateX(68deg)}.arena-floor{position:absolute;width:85%;height:100px;bottom:40px;border-radius:50%;background:radial-gradient(ellipse,#c6a0ff55,#7e4cbd22 45%,transparent 70%);filter:blur(8px)}#hero3d{position:absolute;inset:12px 0 48px;width:100%;height:calc(100% - 60px);z-index:2;touch-action:pan-y}.hero-fallback{position:absolute;z-index:1;bottom:90px;font-size:clamp(110px,20vw,190px);filter:drop-shadow(0 20px 30px #0009)}.hero-title{z-index:3;text-align:center;margin:0 0 22px}.hero-title h2{font:clamp(25px,4vw,38px) 'Russo One';margin:0;text-shadow:0 5px 20px #000}.hero-title p{margin:5px 0 0;color:#d4c2ef;font-size:11px;letter-spacing:.25em}.hero-badge{position:absolute;top:24px;left:50%;transform:translateX(-50%);z-index:4;background:#180f2bbd;border:1px solid #c69cff55;border-radius:20px;padding:8px 14px;font-size:10px;letter-spacing:.2em;color:#e0cfff;white-space:nowrap}.hero-actions{display:flex;gap:10px;z-index:4;margin-bottom:12px}.hero-actions button{min-width:120px}.right-card{height:100%}.quest{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff12}.quest:last-child{border:0}.quest-icon{font-size:22px}.quest b{font-size:11px}.quest small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.progress{height:5px;background:#ffffff18;border-radius:9px;margin-top:7px}.progress i{display:block;height:100%;width:35%;background:var(--gold);border-radius:9px}.bottom-hint{text-align:center;color:#8f81a6;font-size:10px;margin-top:12px}
+.subscreen{padding:0 clamp(14px,3vw,34px) 35px;max-width:1250px;margin:auto}.subhead{display:flex;align-items:center;justify-content:space-between;margin:10px 0 20px}.subhead h1{font:clamp(25px,4vw,36px) 'Russo One';margin:0}.subhead p{color:var(--muted);font-size:12px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.item-card{background:linear-gradient(150deg,#281b40,#151023);border:1px solid #ffffff1b;border-radius:19px;padding:16px;min-height:190px;position:relative;overflow:hidden}.item-art{height:90px;display:grid;place-items:center;font-size:58px;background:radial-gradient(circle,#9a6bff55,transparent 68%);margin-bottom:8px}.item-card h3{margin:6px 0;font:17px 'Russo One'}.item-card p{font-size:11px;color:var(--muted);line-height:1.5}.item-card .gold-btn,.item-card .primary{padding:10px 14px;font-size:11px;margin-top:8px}.tag{position:absolute;top:12px;right:12px;background:#f4c968;color:#432a0b;border-radius:8px;padding:5px 8px;font-size:9px;font-weight:900}.mode-card{min-height:210px}.mode-card .item-art{height:105px;font-size:65px}.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.stat{padding:18px;border-radius:17px;background:#ffffff0b;border:1px solid #ffffff15}.stat strong{display:block;font:27px 'Russo One';color:var(--gold)}.stat span{font-size:10px;color:var(--muted);letter-spacing:.1em}#screen-menu .quest b{font-size:8px}
+#screen-menu .quest small{font-size:7px}
+#screen-menu .progress{height:5px;margin-top:4px}
+#screen-menu .gold-btn{font-size:8px;padding:7px 3px}
+#screen-menu .right-panel>.panel:last-child p{font-size:8px!important}
 }
-
-* {
- box-sizing:border-box;
- margin:0;
- padding:0;
+@media(max-width:520px){
+#screen-menu .menu-layout{grid-template-columns:64px minmax(110px,1fr) 112px;gap:4px;padding:5px 4px}
+#screen-menu .nav-btn{min-height:51px;font-size:8px}
+#screen-menu .nav-icon{font-size:20px}
+#screen-menu .right-panel .quest:nth-child(3){display:none}
+#screen-menu .right-panel>.panel:last-child{display:none}
+#screen-menu .hero-actions button{font-size:8px;padding:6px}
+#screen-menu .resources .resource:nth-child(3){display:none}
 }
-
-body {
- background:var(--bg);
- color:white;
- font-family:Manrope,sans-serif;
- overflow:hidden;
-}
-
-button {
- font-family:inherit;
- cursor:pointer;
- border:0;
- color:white;
- font-weight:900;
-}
-
-.hidden {display:none!important;}
-
-#game {
- width:100%;
- height:100dvh;
- position:relative;
- overflow:hidden;
- background:
- radial-gradient(ellipse at 50% 40%,#493078 0%,#211533 42%,#100b20 100%);
-}
-
-.screen {
- position:absolute;
- inset:0;
- overflow:auto;
-}
-
-.logo {
- font-family:'Russo One';
- font-size:clamp(25px,5vw,45px);
- letter-spacing:1px;
- line-height:1.05;
-}
-
-.logo span {color:var(--gold);}
-
-.primary {
- background:linear-gradient(180deg,#bd94ff,#783de0);
- border:2px solid #d5b9ff;
- border-radius:15px;
- padding:15px 26px;
- box-shadow:0 6px 0 #48218b,0 12px 30px #8244dc66;
- font-size:14px;
-}
-
-.gold {
- background:linear-gradient(180deg,#ffe5a0,#d69b39);
- color:#40250a;
- border-radius:13px;
- padding:13px 20px;
- box-shadow:0 5px 0 #87541b;
-}
-
-.secondary {
- background:#ffffff10;
- border:1px solid #ffffff25;
- border-radius:13px;
- padding:12px 17px;
-}
-
-.topbar {
- height:72px;
- padding:12px 25px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- position:relative;
- z-index:5;
-}
-
-.resources {
- display:flex;
- gap:9px;
-}
-
-.resource {
- background:#241936;
- border:1px solid #ffffff20;
- padding:9px 13px;
- border-radius:12px;
- font-size:13px;
- font-weight:900;
-}
-
-.resource b {color:var(--gold);}
-
-.avatar {
- width:42px;
- height:42px;
- border-radius:14px;
- display:grid;
- place-items:center;
- background:linear-gradient(145deg,#b98aff,#5424aa);
- border:2px solid var(--gold);
- font-size:21px;
-}
-
-/* ЗАСТАВКА — твоя фотография + затемнение */
-#loading {
- z-index:100;
- display:grid;
- place-items:center;
- background:
-  linear-gradient(180deg,#100b20b0 0%,#100b2060 40%,#100b20f2 100%),
-  url('4fe6e6b2-3517-47b1-94a1-740bdaeca46d.jpg') center / cover no-repeat;
-}
-
-.load-content {
- width:min(440px,85%);
- text-align:center;
-}
-
-.emblem {
- width:125px;
- height:125px;
- margin:0 auto 25px;
- border-radius:35px;
- background:linear-gradient(145deg,#c59aff,#6127c4);
- border:3px solid var(--gold);
- display:grid;
- place-items:center;
- font-size:60px;
- box-shadow:0 0 70px #a76aff88;
- transform:rotate(-6deg);
-}
-
-.loading-track {
- height:9px;
- background:#ffffff20;
- border-radius:20px;
- margin-top:30px;
- overflow:hidden;
-}
-
-.loading-progress {
- height:100%;
- width:0;
- background:linear-gradient(90deg,#9256ff,#ffd16b);
- transition:width .2s;
-}
-
-#login,#profile {
- display:grid;
- place-items:center;
- padding:20px;
-}
-
-.auth-card {
- width:min(430px,100%);
- background:linear-gradient(145deg,#302047,#171023);
- border:1px solid #ffffff25;
- border-radius:25px;
- padding:30px;
- text-align:center;
- box-shadow:0 25px 80px #0008;
-}
-
-.auth-card h1 {
- font:30px 'Russo One';
- margin:15px 0;
-}
-
-.auth-card p {
- color:var(--muted);
- font-size:13px;
- line-height:1.7;
- margin-bottom:15px;
-}
-
-.input {
- width:100%;
- padding:15px;
- border-radius:13px;
- background:#100b1b;
- border:1px solid #ffffff25;
- color:white;
- margin:10px 0;
- outline:none;
-}
-
-.wide {width:100%;margin-top:12px;}
-
-#menu {
- background:radial-gradient(ellipse at 50% 40%,#493071,#171024 75%);
-}
-
-.menu-layout {
- max-width:1500px;
- margin:auto;
- padding:10px 25px;
- display:grid;
- grid-template-columns:235px minmax(300px,1fr) 230px;
- gap:18px;
-}
-
-.panel {
- background:linear-gradient(145deg,#2c1e43e8,#171023ed);
- border:1px solid #ffffff20;
- border-radius:20px;
- padding:16px;
-}
-
-.player-info {
- display:flex;
- align-items:center;gap:12px;
-}
-
-.player-avatar {
- width:55px;
- height:55px;
- border-radius:17px;
- background:linear-gradient(145deg,#ad7aff,#52249c);
- border:2px solid var(--gold);
- display:grid;
- place-items:center;
- font-size:28px;
-}
-
-.player-name {font-weight:900;}
-
-.muted {
- color:var(--muted);
- font-size:11px;
-}
-
-.nav-title {
- color:#c8b7e5;
- font:12px 'Russo One';
- letter-spacing:2px;
- margin:3px 0 12px;
-}
-
-.nav-button {
- width:100%;
- background:#ffffff08;
- border:1px solid #ffffff12;
- border-radius:13px;
- padding:13px;
- margin:4px 0;
- display:flex;
- align-items:center;
- gap:12px;
- text-align:left;
-}
-
-.nav-button:hover,
-.nav-button.active {
- background:#9255ff32;
- border-color:#b78aff88;
-}
-
-.nav-button span:first-child {
- font-size:22px;
-}
-
-.arena {
- position:relative;
- min-height:520px;
- border-radius:25px;
- overflow:hidden;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:flex-end;
- background:
- radial-gradient(ellipse at 50% 65%,#a36bff66,transparent 55%);
-}
-
-.arena-ring {
- position:absolute;
- width:75%;
- aspect-ratio:1;
- bottom:50px;
- border:2px solid #c99cff44;
- border-radius:50%;
- transform:perspective(500px) rotateX(68deg);
- box-shadow:0 0 0 25px #b58aff08,0 0 60px #9b64ff55;
-}
-
-.arena-floor {
- position:absolute;
- bottom:30px;
- width:85%;
- height:100px;
- border-radius:50%;
- background:radial-gradient(ellipse,#c5a1ff55,transparent 70%);
-}
-
-#fighterCanvas {
- position:absolute;
- inset:0;
- width:100%;
- height:100%;
- z-index:2;
- touch-action:pan-y;
-}
-
-.hero-fallback {
- position:absolute;
- bottom:100px;
- font-size:160px;
- filter:drop-shadow(0 20px 25px #0008);
-}
-
-.hero-title {
- position:relative;
- z-index:3;
- text-align:center;
- margin-bottom:20px;
-}
-
-.hero-title h2 {
- font:38px 'Russo One';
-}
-
-.hero-title p {
- font-size:10px;
- color:#d5c3f1;
- letter-spacing:4px;
-}
-
-.hero-actions {
- display:flex;
- gap:12px;
- margin-bottom:15px;
- z-index:4;
-}
-
-.quest {
- display:flex;
- gap:12px;
- align-items:center;
- padding:13px 0;
- border-bottom:1px solid #ffffff15;
-}
-
-.quest-icon {font-size:23px;}
-
-.quest b {font-size:11px;}
-
-.progress {
- height:6px;
- background:#ffffff20;
- border-radius:10px;
- margin-top:7px;
- overflow:hidden;
-}
-
-.progress i {
- display:block;
- height:100%;
- width:0;
- background:var(--gold);
-}
-
-.page {
- padding:20px 30px;
- max-width:1300px;
- margin:auto;
-}
-
-.page h1 {
- font:35px 'Russo One';
- margin-bottom:8px;
-}
-
-.page-description {
- color:var(--muted);
- font-size:12px;
- margin-bottom:25px;
-}
-
-.cards {
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:15px;
-}
-
-.card {
- background:linear-gradient(145deg,#302047,#171023);
- border:1px solid #ffffff20;
- border-radius:20px;
- padding:18px;
- min-height:210px;
-}
-
-.card-art {
- height:100px;
- display:grid;
- place-items:center;
- font-size:65px;
- background:radial-gradient(circle,#9c69ff44,transparent 70%);
-}
-
-.card h3 {
- font:18px 'Russo One';
- margin:10px 0;
-}
-
-.card p {
- color:var(--muted);
- font-size:11px;
- line-height:1.6;
-}
-
-@media(max-width:850px) {
- .menu-layout {
-  grid-template-columns:190px 1fr;
- }
- .right-panel {display:none;}
-}
-
-@media(max-width:600px) {
- .topbar {padding:10px;}
- .menu-layout {
-  display:flex;
-  flex-direction:column;
-  padding:8px 12px;
- }
- .arena {min-height:430px;order:1;}
- .left-panel {order:2;}
- .left-panel .navigation {
-  display:grid;
-  grid-template-columns:1fr 1fr;
- }
- .resource {padding:7px 9px;}
- .page {padding:15px;}
+@media(max-height:650px) and (min-width:851px){
+#screen-menu .menu-layout{padding-top:5px;padding-bottom:5px}
+#screen-menu .nav-btn{min-height:54px;padding:7px}
+#screen-menu .panel{padding:9px}
+#screen-menu .hero-stage{min-height:0}
 }
 </style>
 </head>
-
-<body>
-<div id="game">
-
-<section id="loading" class="screen">
- <div class="load-content">
-  <div class="emblem">⚔️</div>
-  <div class="logo">RUMBLE<br><span>REVOLUTION</span></div>
-  <p style="margin-top:12px;color:#c5b4df;font-size:10px;letter-spacing:5px">
-   THE ARENA IS CALLING
-  </p>
-  <div class="loading-track">
-   <div id="loadProgress" class="loading-progress"></div>
-  </div>
- </div>
-</section>
-
-<section id="login" class="screen hidden">
- <div class="auth-card">
-  <div class="emblem">⚔️</div>
-  <h1>ВОЙДИ В АРЕНУ</h1><p>Создай своего бойца и начни путь к вершине Rumble Revolution.</p>
-  <button class="primary wide" id="googleLogin">ВОЙТИ ЧЕРЕЗ GOOGLE</button>
-  <button class="secondary wide" id="guestLogin">ИГРАТЬ БЕЗ ВХОДА</button>
- </div>
-</section>
-
-<section id="profile" class="screen hidden">
- <div class="auth-card">
-  <div class="emblem">👑</div>
-  <h1>СОЗДАЙ ПРОФИЛЬ</h1>
-  <p>Придумай имя, которое увидят остальные бойцы.</p>
-  <input id="nickname" class="input" maxlength="18" placeholder="Твой никнейм">
-  <button class="primary wide" id="saveProfile">СОХРАНИТЬ</button>
- </div>
-</section>
-
-<section id="menu" class="screen hidden">
-
+<body><div id="app">
+<section id="screen-load"><div class="load-inner"><div class="crest">⚔️</div><div class="logo">RUMBLE<br><span>REVOLUTION</span></div><div class="load-sub">THE ARENA IS CALLING</div><div class="load-track"><div class="load-fill" id="load-fill"></div></div></div></section>
+<section id="screen-login" class="screen hidden"><div class="auth-card"><div class="crest">⚔️</div><h1>ВОЙДИ В АРЕНУ</h1><p>Создай свой профиль бойца и начни путь к вершине RUMBLE REVOLUTION.</p><button class="primary wide" id="btn-login">Продолжить с Google</button><button class="ghost wide" id="btn-guest">Играть без входа</button><p>Вход нужен для сохранения прогресса между устройствами.</p></div></section>
+<section id="screen-profile" class="screen hidden"><div class="auth-card"><div class="crest">👑</div><h1>ТВОЙ ПСЕВДОНИМ</h1><p>Как тебя будут звать на арене?</p><input id="nickname" class="field" maxlength="18" placeholder="Введи никнейм"><button id="btn-save" class="primary wide">СОХРАНИТЬ И ВОЙТИ</button></div></section>
+<section id="screen-menu" class="screen hidden">
 <header class="topbar">
- <div class="logo" style="font-size:20px">
-  RUMBLE <span>REVOLUTION</span>
- </div>
-
- <div class="resources">
-  <div class="resource">◈ <span id="coins">0</span></div>
-  <div class="resource">✦ <span id="gems">0</span></div>
-  <div class="resource">🏆 <span id="trophies">0</span></div>
-  <div class="avatar">👑</div>
- </div>
+  <div class="player-card" style="background:linear-gradient(110deg,#1b0435,#3b0b70);border:2px solid #a94cff;border-radius:17px;padding:6px 13px 6px 6px;min-width:0;box-shadow:0 5px 0 #10001e">
+    <div class="player-avatar">👑</div>
+    <div><div class="player-name" id="hud-name">Игрок</div><div class="player-id" id="hud-id">БОЕЦ • УРОВЕНЬ 1</div></div>
+    <div style="margin-left:10px;display:flex;align-items:center;gap:7px"><b style="font:22px 'Russo One';color:#ffe06a">12</b><div style="width:clamp(55px,9vw,125px)"><div class="level-line"><i></i></div><small style="font-size:9px;color:#e5d2ff">840 / 1200 XP</small></div></div>
+  </div>
+  <div class="resources">
+    <div class="resource"><b>🪙</b><span id="hud-coins">0</span><span style="color:#6eff42;font-size:18px">＋</span></div>
+    <div class="resource"><b>💎</b><span id="hud-gems">0</span><span style="color:#6eff42;font-size:18px">＋</span></div>
+    <div class="resource" style="display:none"><b>🏆</b><span id="hud-trophies">0</span></div>
+    <button class="ghost" id="btn-settings" aria-label="Настройки" style="font-size:22px;padding:5px 12px">⚙</button>
+    <div class="avatar" id="hud-avatar">👑</div>
+  </div>
 </header>
-
 <div class="menu-layout">
-
-<aside class="left-panel">
-
- <div class="panel">
-  <div class="player-info">
-   <div class="player-avatar">👑</div>
-   <div>
-    <div class="player-name" id="playerName">Игрок</div>
-    <div class="muted" id="playerLevel">УРОВЕНЬ 1</div>
-   </div>
-  </div>
-  <div class="progress"><i style="width:10%"></i></div>
- </div>
-
- <div class="panel navigation" style="margin-top:12px">
-  <div class="nav-title">КОМАНДНЫЙ ШТАБ</div>
-
-  <button class="nav-button active" data-page="home">
-   <span>🏟️</span> Главная
-  </button>
-
-  <button class="nav-button" data-page="fighters">
-   <span>🦸</span> Бойцы
-  </button>
-
-  <button class="nav-button" data-page="shop">
-   <span>🛍️</span> Магазин
-  </button>
-
-  <button class="nav-button" data-page="modes">
-   <span>⚡</span> Режимы
-  </button>
-
-  <button class="nav-button" data-page="profilePage">
-   <span>👤</span> Профиль
-  </button>
- </div>
-
- <div class="panel" style="margin-top:12px">
-  <div class="nav-title">СЕЗОН 01</div>
-  <b>ПУТЬ ЛЕГЕНДЫ</b>
-  <p class="muted" style="margin-top:8px">
-   Твой путь только начинается.
-  </p>
- </div>
-
-</aside>
-
-<main id="content">
-
- <div class="arena">
-
-  <div class="arena-ring"></div>
-  <div class="arena-floor"></div>
-
-  <canvas id="fighterCanvas"></canvas>
-  <div class="hero-fallback" id="fallback">🦸🏻‍♂️</div>
-
-  <div class="hero-title">
-   <h2>NEX</h2>
-   <p>ПЕРВЫЙ СТРАЖ • ЭПИЧЕСКИЙ</p>
-  </div>
-
-  <div class="hero-actions">
-   <button class="primary" id="playButton">ИГРАТЬ</button>
-   <button class="secondary" data-page="fighters">БОЙЦЫ</button>
-  </div>
-
- </div>
-
-</main>
-
-<aside class="right-panel">
- <div class="panel">
-  <div class="nav-title">ЗАДАНИЯ</div>
-
-  <div class="quest">
-   <div class="quest-icon">⚔️</div>
-   <div><b>Первая схватка</b><p class="muted">Сыграй один бой</p></div>
-  </div>
-
-  <div class="quest">
-   <div class="quest-icon">🏆</div>
-   <div><b>Путь чемпиона</b><p class="muted">Заработай трофеи</p></div>
-  </div>
-
-  <div class="quest">
-   <div class="quest-icon">💰</div>
-   <div><b>Золотой запас</b><p class="muted">Собери монеты</p></div>
-  </div>
- </div>
-</aside>
-
-</div>
-</section>
-
-<section id="pages" class="screen hidden">
- <header class="topbar">
-  <div class="logo" style="font-size:20px">RUMBLE <span>REVOLUTION</span></div>
-  <button class="secondary" id="backHome">← НАЗАД</button>
- </header>
- <main id="pageContent" class="page"></main>
-</section>
-
-<div id="toast" style="
- position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
- background:#302047;padding:13px 20px;border-radius:12px;
- border:1px solid #b78aff;z-index:200;display:none">
-</div>
-
-</div>
-
-<!-- Firebase -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
-<!-- Three.js -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"></script>
-
-<script>
-'use strict';
-
-const $ = id => document.getElementById(id);
-
-const firebaseConfig = {
- apiKey: "AIzaSyDcSFZG6WCU28ajq6HLf7jyC4VmhVd_Q3c",
- authDomain: "rumble-revolution.firebaseapp.com",
- projectId: "rumble-revolution",
- storageBucket: "rumble-revolution.firebasestorage.app",
- messagingSenderId: "741505705436",
- appId: "1:741505705436:web:5884bf2bc8ab28f65edb19"
-};
-
-let auth = null;
-let db = null;
-
-let me = {
- uid:null,
- nickname:'Игрок',
- coins:0,
- gems:0,
- level:1,
- trophies:0
-};
-
-let guest = false;
-
-try {
- firebase.initializeApp(firebaseConfig);
- auth = firebase.auth();
- db = firebase.firestore();
-} catch(error) {
- console.error('Firebase:',error);
+  <aside class="side-panel left-panel">
+    <div class="panel player-box">
+      <div class="section-label">ПРОФИЛЬ БОЙЦА</div>
+      <div class="player-card"><div class="player-avatar">👑</div><div><div class="player-name" id="menu-player-name">Игрок</div><div class="player-id" id="menu-player-id">ID: —</div></div></div>
+      <div class="level-line"><i></i></div>
+    </div>
+    <div class="panel nav-group">
+      <button class="nav-btn" data-page="shop"><span class="nav-icon">🏪</span><span>МАГАЗИН</span></button>
+      <button class="nav-btn" data-page="fighters"><span class="nav-icon">🃏</span><span>БОЙЦЫ</span></button><button class="nav-btn" data-page="quests"><span class="nav-icon">📋</span><span>КВЕСТЫ</span></button>
+      <button class="nav-btn" data-page="rating"><span class="nav-icon">🏆</span><span>РЕЙТИНГ</span></button>
+      <button class="nav-btn" data-page="profile"><span class="nav-icon">👤</span><span>ПРОФИЛЬ</span></button>
+    </div>
+    <div class="panel"><div class="section-label">СЕЗОН 1</div><b style="font:17px 'Russo One'">Путь чемпиона</b><p style="color:var(--muted);font-size:10px">Твои трофеи и сезонный прогресс.</p><div class="progress"><i id="season-progress"></i></div><small style="color:#ffdc62;font-size:10px"><span id="season-trophy-count">0</span> / 500 🏅</small></div>
+  </aside>
+  <main id="main-content">
+    <div class="hero-stage">
+      <div class="hero-badge">✦ RUMBLE REVOLUTION ✦</div>
+      <svg class="castle-backdrop" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.92">
+        <defs><linearGradient id="rrtower" x2="0" y2="1"><stop stop-color="#b35aff"/><stop offset="1" stop-color="#371064"/></linearGradient></defs>
+        <g fill="url(#rrtower)" stroke="#d28aff" stroke-width="5">
+          <path d="M25 350h160v310H25zM5 350l100-145 100 145z"/><path d="M245 260h120v380H245zM225 260l80-115 80 115z"/>
+          <path d="M650 250h125v390H650zM630 250l82-125 82 125z"/><path d="M820 340h155v320H820zM800 340l98-145 98 145z"/>
+          <path d="M420 190h160v380H420zM400 190l100-140 100 140z"/>
+        </g>
+        <g fill="#27064c"><path d="M75 460h55v200H75zM275 390h55v250h-55zM690 390h55v250h-55zM865 455h55v205h-55zM470 330h60v240h-60z"/></g>
+        <g fill="#ffd34c"><path d="M75 305l30-40 30 40zM270 220l35-45 35 45zM675 210l38-48 38 48zM865 295l32-42 32 42zM460 145l40-55 40 55z"/></g>
+        <g fill="#ffe16b"><path d="M93 390h22v48H93zM292 300h18v42h-18zM705 300h18v42h-18zM882 385h22v48h-22zM488 250h24v55h-24z"/></g>
+        <path d="M0 640Q220 570 420 660T790 640T1000 620V800H0Z" fill="#26054b" opacity=".8"/>
+      </svg>
+      <div class="arena-ring"></div><div class="arena-floor"></div>
+      <canvas id="hero3d"></canvas><div class="hero-fallback" id="hero-fallback">🦸🏻‍♂️</div>
+      <div class="hero-title"><h2>NEX</h2><p>ПЕРВЫЙ СТРАЖ • ЭПИЧЕСКИЙ</p></div>
+      <div class="hero-actions"><button class="primary" id="btn-play">ИГРАТЬ</button><button class="ghost" id="btn-quick-fighters">БОЙЦЫ</button></div>
+    </div>
+    <div class="bottom-hint">ПЕРЕТАСКИВАЙ БОЙЦА, ЧТОБЫ ОСМОТРЕТЬ ЕГО СО ВСЕХ СТОРОН</div>
+  </main>
+  <aside class="side-panel right-panel">
+    <div class="panel right-card">
+      <div class="quest"><div class="quest-icon">🛡️</div><div><b>БОЕВОЙ ПРОПУСК</b><small>75 / 100　✦ 13</small><div class="progress"><i style="width:75%"></i></div></div></div>
+      <div class="quest"><div class="quest-icon">🎁</div><div><b>БЕСПЛАТНЫЙ СУНДУК</b><small>Доступна награда</small></div></div>
+      <button class="gold-btn wide" id="btn-daily">ЗАБРАТЬ СУНДУК</button>
+      <div class="quest"><div class="quest-icon">📋</div><div><b>ЕЖЕДНЕВНЫЕ ЗАДАНИЯ</b><small>Выполнено: 0 / 3</small><div class="progress"><i style="width:0%" id="quest-progress"></i></div></div></div>
+      <div class="quest"><div class="quest-icon">🔥</div><div><b>ОСОБОЕ СОБЫТИЕ</b><small>Арена зовёт тебя!</small></div></div>
+    </div>
+    <div class="panel"><div class="section-label">НОВОСТИ АРЕНЫ</div><b style="font-size:12px">НОВАЯ ЭРА НАЧИНАЕТСЯ!</b><p style="font-size:10px;color:var(--muted);line-height:1.6">Собирай команду, побеждай и стань легендой RUMBLE REVOLUTION.</p></div>
+  </aside>
+</div></section>
+<section id="screen-battle" class="screen hidden"><div class="battle-top"><button class="ghost" id="btn-leave">← В МЕНЮ</button><div class="battle-timer" id="battle-timer">01:00</div><div class="resource">🏆 <span id="battle-trophies">0</span></div></div><div class="battle-hp"><label>ТВОЁ ЗДОРОВЬЕ</label><divclass="hp-bar"><i id="player-hp-bar"></i></div></div><div class="battle-arena"><div class="arena-center">ЯДРО АРЕНЫ</div><div class="fighter you" id="player-fighter">🦸🏻‍♂️<div class="hp-wrap"><div class="fighter-name" id="player-fighter-name">NEX</div><div class="hp-bar"><i id="player-fighter-hp"></i></div></div></div><div class="fighter enemy" id="enemy-fighter">🤖<div class="hp-wrap"><div class="fighter-name" id="enemy-name">БОТ</div><div class="hp-bar"><i id="enemy-fighter-hp"></i></div></div></div></div><div class="battle-hud"><button class="skill-btn" id="btn-skill" title="Способность">✦</button><button class="attack-btn" id="btn-attack">АТАКА</button><button class="skill-btn" id="btn-dash" title="Рывок">➤</button></div></section>
+<section id="screen-page" class="screen hidden"><header class="topbar"><div class="mini-logo">RUMBLE <span>REVOLUTION</span></div><div class="resources"><div class="resource">◈ <span id="page-coins">0</span></div><div class="resource">✦ <span id="page-gems">0</span></div><button class="ghost" id="btn-back">← НАЗАД</button></div></header><main class="subscreen" id="page-content"></main></section>
+<div class="modal hidden" id="result-modal"><div class="modal-card"><div style="font-size:52px" id="result-emoji">🏆</div><h2 id="result-title">ПОБЕДА!</h2><p id="result-desc">Отличный бой, чемпион!</p><div class="modal-reward" id="result-reward">+5 🏆 &nbsp; +10 ◈</div><button class="primary wide" id="btn-result-ok">ПРОДОЛЖИТЬ</button></div></div>
+<div class="modal hidden" id="dev-modal"><div class="modal-card"><h2>ПАНЕЛЬ РАЗРАБОТЧИКА</h2><p>Локальные инструменты тестирования. Не является защищённой серверной админ-панелью.</p><input class="field" id="dev-coins" type="number" placeholder="Добавить монеты"><input class="field" id="dev-gems" type="number" placeholder="Добавить кристаллы"><button class="primary wide" id="dev-apply">ПРИМЕНИТЬ К ПРОФИЛЮ</button><button class="ghost wide" id="dev-close">ЗАКРЫТЬ</button></div></div>
+<div id="toast"></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"></script>#screen-menu .quest b{font-size:8px}
+#screen-menu .quest small{font-size:7px}
+#screen-menu .progress{height:5px;margin-top:4px}
+#screen-menu .gold-btn{font-size:8px;padding:7px 3px}
+#screen-menu .right-panel>.panel:last-child p{font-size:8px!important}
 }
-
-function show(id) {
- document.querySelectorAll('.screen').forEach(el => {
-  el.classList.add('hidden');
- });
- $(id).classList.remove('hidden');
+@media(max-width:520px){
+#screen-menu .menu-layout{grid-template-columns:64px minmax(110px,1fr) 112px;gap:4px;padding:5px 4px}
+#screen-menu .nav-btn{min-height:51px;font-size:8px}
+#screen-menu .nav-icon{font-size:20px}
+#screen-menu .right-panel .quest:nth-child(3){display:none}
+#screen-menu .right-panel>.panel:last-child{display:none}
+#screen-menu .hero-actions button{font-size:8px;padding:6px}
+#screen-menu .resources .resource:nth-child(3){display:none}
 }
-
-function toast(message) {
- const el = $('toast');
- el.textContent = message;
- el.style.display = 'block';
-
- clearTimeout(window.toastTimer);
-
- window.toastTimer = setTimeout(() => {
-  el.style.display = 'none';
- },2500);
+@media(max-height:650px) and (min-width:851px){
+#screen-menu .menu-layout{padding-top:5px;padding-bottom:5px}
+#screen-menu .nav-btn{min-height:54px;padding:7px}
+#screen-menu .panel{padding:9px}
+#screen-menu .hero-stage{min-height:0}
 }
-
-function shortId(uid) {
- if(!uid) return '#GUEST';
- return '#' + uid.slice(0,2).toUpperCase() + '-' +
- uid.slice(-6).toUpperCase();
+</style>
+</head>
+<body><div id="app">
+<section id="screen-load"><div class="load-inner"><div class="crest">⚔️</div><div class="logo">RUMBLE<br><span>REVOLUTION</span></div><div class="load-sub">THE ARENA IS CALLING</div><div class="load-track"><div class="load-fill" id="load-fill"></div></div></div></section>
+<section id="screen-login" class="screen hidden"><div class="auth-card"><div class="crest">⚔️</div><h1>ВОЙДИ В АРЕНУ</h1><p>Создай свой профиль бойца и начни путь к вершине RUMBLE REVOLUTION.</p><button class="primary wide" id="btn-login">Продолжить с Google</button><button class="ghost wide" id="btn-guest">Играть без входа</button><p>Вход нужен для сохранения прогресса между устройствами.</p></div></section>
+<section id="screen-profile" class="screen hidden"><div class="auth-card"><div class="crest">👑</div><h1>ТВОЙ ПСЕВДОНИМ</h1><p>Как тебя будут звать на арене?</p><input id="nickname" class="field" maxlength="18" placeholder="Введи никнейм"><button id="btn-save" class="primary wide">СОХРАНИТЬ И ВОЙТИ</button></div></section>
+<section id="screen-menu" class="screen hidden">
+<header class="topbar">
+  <div class="player-card" style="background:linear-gradient(110deg,#1b0435,#3b0b70);border:2px solid #a94cff;border-radius:17px;padding:6px 13px 6px 6px;min-width:0;box-shadow:0 5px 0 #10001e">
+    <div class="player-avatar">👑</div>
+    <div><div class="player-name" id="hud-name">Игрок</div><div class="player-id" id="hud-id">БОЕЦ • УРОВЕНЬ 1</div></div>
+    <div style="margin-left:10px;display:flex;align-items:center;gap:7px"><b style="font:22px 'Russo One';color:#ffe06a">12</b><div style="width:clamp(55px,9vw,125px)"><div class="level-line"><i></i></div><small style="font-size:9px;color:#e5d2ff">840 / 1200 XP</small></div></div>
+  </div>
+  <div class="resources">
+    <div class="resource"><b>🪙</b><span id="hud-coins">0</span><span style="color:#6eff42;font-size:18px">＋</span></div>
+    <div class="resource"><b>💎</b><span id="hud-gems">0</span><span style="color:#6eff42;font-size:18px">＋</span></div>
+    <div class="resource" style="display:none"><b>🏆</b><span id="hud-trophies">0</span></div>
+    <button class="ghost" id="btn-settings" aria-label="Настройки" style="font-size:22px;padding:5px 12px">⚙</button>
+    <div class="avatar" id="hud-avatar">👑</div>
+  </div>
+</header>
+<div class="menu-layout">
+  <aside class="side-panel left-panel">
+    <div class="panel player-box">
+      <div class="section-label">ПРОФИЛЬ БОЙЦА</div>
+      <div class="player-card"><div class="player-avatar">👑</div><div><div class="player-name" id="menu-player-name">Игрок</div><div class="player-id" id="menu-player-id">ID: —</div></div></div>
+      <div class="level-line"><i></i></div>
+    </div>
+    <div class="panel nav-group">
+      <button class="nav-btn" data-page="shop"><span class="nav-icon">🏪</span><span>МАГАЗИН</span></button>
+      <button class="nav-btn" data-page="fighters"><span class="nav-icon">🃏</span><span>БОЙЦЫ</span></button><button class="nav-btn" data-page="quests"><span class="nav-icon">📋</span><span>КВЕСТЫ</span></button>
+      <button class="nav-btn" data-page="rating"><span class="nav-icon">🏆</span><span>РЕЙТИНГ</span></button>
+      <button class="nav-btn" data-page="profile"><span class="nav-icon">👤</span><span>ПРОФИЛЬ</span></button>
+    </div>
+    <div class="panel"><div class="section-label">СЕЗОН 1</div><b style="font:17px 'Russo One'">Путь чемпиона</b><p style="color:var(--muted);font-size:10px">Твои трофеи и сезонный прогресс.</p><div class="progress"><i id="season-progress"></i></div><small style="color:#ffdc62;font-size:10px"><span id="season-trophy-count">0</span> / 500 🏅</small></div>
+  </aside>
+  <main id="main-content">
+    <div class="hero-stage">
+      <div class="hero-badge">✦ RUMBLE REVOLUTION ✦</div>
+      <svg class="castle-backdrop" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.92">
+        <defs><linearGradient id="rrtower" x2="0" y2="1"><stop stop-color="#b35aff"/><stop offset="1" stop-color="#371064"/></linearGradient></defs>
+        <g fill="url(#rrtower)" stroke="#d28aff" stroke-width="5">
+          <path d="M25 350h160v310H25zM5 350l100-145 100 145z"/><path d="M245 260h120v380H245zM225 260l80-115 80 115z"/>
+          <path d="M650 250h125v390H650zM630 250l82-125 82 125z"/><path d="M820 340h155v320H820zM800 340l98-145 98 145z"/>
+          <path d="M420 190h160v380H420zM400 190l100-140 100 140z"/>
+        </g>
+        <g fill="#27064c"><path d="M75 460h55v200H75zM275 390h55v250h-55zM690 390h55v250h-55zM865 455h55v205h-55zM470 330h60v240h-60z"/></g>
+        <g fill="#ffd34c"><path d="M75 305l30-40 30 40zM270 220l35-45 35 45zM675 210l38-48 38 48zM865 295l32-42 32 42zM460 145l40-55 40 55z"/></g>
+        <g fill="#ffe16b"><path d="M93 390h22v48H93zM292 300h18v42h-18zM705 300h18v42h-18zM882 385h22v48h-22zM488 250h24v55h-24z"/></g>
+        <path d="M0 640Q220 570 420 660T790 640T1000 620V800H0Z" fill="#26054b" opacity=".8"/>
+      </svg>
+      <div class="arena-ring"></div><div class="arena-floor"></div>
+      <canvas id="hero3d"></canvas><div class="hero-fallback" id="hero-fallback">🦸🏻‍♂️</div>
+      <div class="hero-title"><h2>NEX</h2><p>ПЕРВЫЙ СТРАЖ • ЭПИЧЕСКИЙ</p></div>
+      <div class="hero-actions"><button class="primary" id="btn-play">ИГРАТЬ</button><button class="ghost" id="btn-quick-fighters">БОЙЦЫ</button></div>
+    </div>
+    <div class="bottom-hint">ПЕРЕТАСКИВАЙ БОЙЦА, ЧТОБЫ ОСМОТРЕТЬ ЕГО СО ВСЕХ СТОРОН</div>
+  </main>
+  <aside class="side-panel right-panel">
+    <div class="panel right-card">
+      <div class="quest"><div class="quest-icon">🛡️</div><div><b>БОЕВОЙ ПРОПУСК</b><small>75 / 100　✦ 13</small><div class="progress"><i style="width:75%"></i></div></div></div>
+      <div class="quest"><div class="quest-icon">🎁</div><div><b>БЕСПЛАТНЫЙ СУНДУК</b><small>Доступна награда</small></div></div>
+      <button class="gold-btn wide" id="btn-daily">ЗАБРАТЬ СУНДУК</button>
+      <div class="quest"><div class="quest-icon">📋</div><div><b>ЕЖЕДНЕВНЫЕ ЗАДАНИЯ</b><small>Выполнено: 0 / 3</small><div class="progress"><i style="width:0%" id="quest-progress"></i></div></div></div>
+      <div class="quest"><div class="quest-icon">🔥</div><div><b>ОСОБОЕ СОБЫТИЕ</b><small>Арена зовёт тебя!</small></div></div>
+    </div>
+    <div class="panel"><div class="section-label">НОВОСТИ АРЕНЫ</div><b style="font-size:12px">НОВАЯ ЭРА НАЧИНАЕТСЯ!</b><p style="font-size:10px;color:var(--muted);line-height:1.6">Собирай команду, побеждай и стань легендой RUMBLE REVOLUTION.</p></div>
+  </aside>
+</div></section>
+<section id="screen-battle" class="screen hidden"><div class="battle-top"><button class="ghost" id="btn-leave">← В МЕНЮ</button><div class="battle-timer" id="battle-timer">01:00</div><div class="resource">🏆 <span id="battle-trophies">0</span></div></div><div class="battle-hp"><label>ТВОЁ ЗДОРОВЬЕ</label><divclass="hp-bar"><i id="player-hp-bar"></i></div></div><div class="battle-arena"><div class="arena-center">ЯДРО АРЕНЫ</div><div class="fighter you" id="player-fighter">🦸🏻‍♂️<div class="hp-wrap"><div class="fighter-name" id="player-fighter-name">NEX</div><div class="hp-bar"><i id="player-fighter-hp"></i></div></div></div><div class="fighter enemy" id="enemy-fighter">🤖<div class="hp-wrap"><div class="fighter-name" id="enemy-name">БОТ</div><div class="hp-bar"><i id="enemy-fighter-hp"></i></div></div></div></div><div class="battle-hud"><button class="skill-btn" id="btn-skill" title="Способность">✦</button><button class="attack-btn" id="btn-attack">АТАКА</button><button class="skill-btn" id="btn-dash" title="Рывок">➤</button></div></section>
+<section id="screen-page" class="screen hidden"><header class="topbar"><div class="mini-logo">RUMBLE <span>REVOLUTION</span></div><div class="resources"><div class="resource">◈ <span id="page-coins">0</span></div><div class="resource">✦ <span id="page-gems">0</span></div><button class="ghost" id="btn-back">← НАЗАД</button></div></header><main class="subscreen" id="page-content"></main></section>
+<div class="modal hidden" id="result-modal"><div class="modal-card"><div style="font-size:52px" id="result-emoji">🏆</div><h2 id="result-title">ПОБЕДА!</h2><p id="result-desc">Отличный бой, чемпион!</p><div class="modal-reward" id="result-reward">+5 🏆 &nbsp; +10 ◈</div><button class="primary wide" id="btn-result-ok">ПРОДОЛЖИТЬ</button></div></div>
+<div class="modal hidden" id="dev-modal"><div class="modal-card"><h2>ПАНЕЛЬ РАЗРАБОТЧИКА</h2><p>Локальные инструменты тестирования. Не является защищённой серверной админ-панелью.</p><input class="field" id="dev-coins" type="number" placeholder="Добавить монеты"><input class="field" id="dev-gems" type="number" placeholder="Добавить кристаллы"><button class="primary wide" id="dev-apply">ПРИМЕНИТЬ К ПРОФИЛЮ</button><button class="ghost wide" id="dev-close">ЗАКРЫТЬ</button></div></div>
+<div id="toast"></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"></script>'use strict';
+const $=id=>document.getElementById(id);
+const firebaseConfig={apiKey:"AIzaSyDcSFZG6WCU28ajq6HLf7jyC4VmhVd_Q3c",authDomain:"rumble-revolution.firebaseapp.com",projectId:"rumble-revolution",storageBucket:"rumble-revolution.firebasestorage.app",messagingSenderId:"741505705436",appId:"1:741505705436:web:5884bf2bc8ab28f65edb19"};
+let auth=null,db=null,me={uid:null,nickname:'Игрок',coins:0,gems:0,level:1,trophies:0},guest=false;
+try{if(window.firebase){firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore()}}catch(e){console.warn('Firebase init:',e)}
+const screens=['screen-load','screen-login','screen-profile','screen-menu','screen-battle','screen-page'];
+function show(id){screens.forEach(s=>$(s).classList.toggle('hidden',s!==id))}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2500)}
+function shortId(uid){return uid?'#'+uid.slice(0,2).toUpperCase()+'-'+uid.slice(-6).toUpperCase():'#GUEST'}
+function updateHUD(){
+ ['hud-coins','page-coins'].forEach(id=>$(id)&&($(id).textContent=me.coins));
+ ['hud-gems','page-gems'].forEach(id=>$(id)&&($(id).textContent=me.gems));
+ if($('hud-trophies'))$('hud-trophies').textContent=me.trophies;
+ if($('season-trophy-count'))$('season-trophy-count').textContent=me.trophies;
+ $('hud-name').textContent=me.nickname;
+ $('hud-id').textContent='БОЕЦ '+shortId(me.uid)+' • УРОВЕНЬ '+me.level;
+ if($('menu-player-name'))$('menu-player-name').textContent=me.nickname;
+ if($('menu-player-id'))$('menu-player-id').textContent='ID: '+shortId(me.uid);
+ $('season-progress').style.width=Math.min(100,me.trophies/10*100)+'%';
+ $('trophy-progress').style.width=Math.min(100,me.trophies*10)+'%';
+ $('coin-progress').style.width=Math.min(100,me.coins)+'%';
 }
-
-function updateHUD() {
- $('coins').textContent = me.coins;
- $('gems').textContent = me.gems;
- $('trophies').textContent = me.trophies;
-
- $('playerName').textContent = me.nickname;
- $('playerLevel').textContent = 'УРОВЕНЬ ' + me.level;
-}
-
-async function loadPlayer(user) {
-
- if(!user) {
-  me = {
-   uid:null,
-   nickname:'Гость',
-   coins:0,
-   gems:0,
-   level:1,
-   trophies:0
-  };
-
-  guest = true;
-  enterGame();
-  return;
+function enterGame(){updateHUD();show('screen-menu');initHero3D()}
+function enterProfile(){show('screen-profile');$('nickname').value=me.nickname||''}
+async function loadPlayer(user){
+ if(!user){me={uid:null,nickname:'Гость',coins:0,gems:0,level:1,trophies:0};guest=true;enterGame();return}
+ guest=false;
+ try{
+  const ref=db.collection('players').doc(user.uid),snap=await ref.get();let data=snap.data();
+  if(!data){data={uid:user.uid,nickname:user.displayName||'Игрок',coins:0,gems:0,level:1,trophies:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()};await ref.set(data)}
+  me={uid:user.uid,nickname:data.nickname||user.displayName||'Игрок',coins:Number(data.coins)||0,gems:Number(data.gems)||0,level:Number(data.level)||1,trophies:Number(data.trophies)||0};
+  if(!data.nickname)enterProfile();else enterGame()
+ }catch(e){
+  toast('Ошибка базы: '+(e.code||e.message));
+  me={uid:user.uid,nickname:user.displayName||'Игрок',coins:0,gems:0,level:1,trophies:0};enterGame()
  }
-
- guest = false;
-
- try {
-  const ref = db.collection('players').doc(user.uid);
-  const snap = await ref.get();
-
-  let data = snap.data();
-
-  if(!data) {
-   data = {
-    uid:user.uid,
-    nickname:user.displayName || 'Игрок',
-    coins:0,
-    gems:0,
-    level:1,
-    trophies:0,
-    createdAt:firebase.firestore.FieldValue.serverTimestamp()
-   };
-
-   await ref.set(data);
+}
+if(auth){auth.onAuthStateChanged(loadPlayer)}
+else{setTimeout(()=>{me={uid:null,nickname:'Гость',coins:0,gems:0,level:1,trophies:0};enterGame()},700)}
+$('btn-login').onclick=()=>{
+ if(!auth){toast('Firebase недоступен. Проверь подключение');return}
+ $('btn-login').disabled=true;
+ auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>toast('Ошибка входа: '+e.code)).finally(()=>$('btn-login').disabled=false)
+};
+$('btn-guest').onclick=()=>{guest=true;me={uid:null,nickname:'Гость',coins:0,gems:0,level:1,trophies:0};enterProfile()};
+$('btn-save').onclick=async()=>{
+ const name=$('nickname').value.trim();
+ if(name.length<2){toast('Ник должен быть не короче 2 символов');return}
+ if(auth&&auth.currentUser){
+  $('btn-save').disabled=true;
+  try{await db.collection('players').doc(auth.currentUser.uid).update({nickname:name})}
+  catch(e){
+   try{await db.collection('players').doc(auth.currentUser.uid).set({uid:auth.currentUser.uid,nickname:name,coins:me.coins,gems:me.gems,level:me.level,trophies:me.trophies,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(err){toast('Не удалось сохранить ник');$('btn-save').disabled=false;return}
   }
+  $('btn-save').disabled=false
+ }
+ me.nickname=name;enterGame()
+};
 
-  me = {
-   uid:user.uid,
-   nickname:data.nickname || user.displayName || 'Игрок',
-   coins:Number(data.coins) || 0,
-   gems:Number(data.gems) || 0,
-   level:Number(data.level) || 1,
-   trophies:Number(data.trophies) || 0
-  };
-
-  if(!data.nickname) {
-   show('profile');
-  } else {
-   enterGame();
+let heroRenderer=null,heroScene=null,heroCamera=null,heroModel=null,heroFrame=0,heroDrag=false,lastX=0;
+function initHero3D(){
+ if(!window.THREE)return;
+ const canvas=$('hero3d');if(!canvas||canvas.dataset.ready)return;canvas.dataset.ready='1';
+ try{
+  const T=THREE;heroScene=new T.Scene();heroCamera=new T.PerspectiveCamera(32,1,.1,100);heroCamera.position.set(0,2.0,8.5);
+  heroRenderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});heroRenderer.setPixelRatio(Math.min(devicePixelRatio,2));heroRenderer.outputColorSpace=T.SRGBColorSpace;heroRenderer.toneMapping=T.ACESFilmicToneMapping;heroRenderer.toneMappingExposure=1.12;
+  heroScene.add(new T.HemisphereLight(0xe8d8ff,0x281044,2.1));
+  const key=new T.DirectionalLight(0xffe6c1,3.3);key.position.set(-4,7,6);key.castShadow=true;heroScene.add(key);
+  const rim=new T.PointLight(0xb65aff,30,13);rim.position.set(3,3,-2);heroScene.add(rim);
+  const warm=new T.PointLight(0xffbb39,18,10);warm.position.set(-3,1,3);heroScene.add(warm);
+  heroModel=new T.Group();heroScene.add(heroModel);
+  const mat=(c,metal=0,rough=.4)=>new T.MeshStandardMaterial({color:c,metalness:metal,roughness:rough});
+  const skin=mat(0xf4c0a2,0,.5),hair=mat(0xf6e5ff,.05,.35),hairShade=mat(0xd7a9ef,.08,.42),dark=mat(0x21112f,.1,.48),purple=mat(0x6412b6,.28,.3),purpleHi=mat(0x9a3df0,.2,.3),gold=mat(0xffc331,.75,.22),goldLite=mat(0xffe77a,.65,.2),white=mat(0xffffff,.05,.25),eye=mat(0x21132b,.1,.25);
+  function ball(parent,x,y,z,sx,sy,sz,m){const o=new T.Mesh(new T.SphereGeometry(1,28,20),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+  function box(parent,x,y,z,sx,sy,sz,m,r=.08){const o=new T.Mesh(new T.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+  function limb(parent,a,b,r,m){const A=new T.Vector3(...a),B=new T.Vector3(...b),d=new T.Vector3().subVectors(B,A);const o=new T.Mesh(new T.CapsuleGeometry(r,Math.max(.05,d.length()-r*2),5,14),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());o.castShadow=true;parent.add(o);ball(parent,...a,r,r,r,m);ball(parent,...b,r*.94,r*.94,r*.94,m);return o}
+  limb(heroModel,[-.38,1.45,0],[-.58,.72,.03],.24,dark);limb(heroModel,[.38,1.45,0],[.57,.72,.03],.24,dark);
+  ball(heroModel,-.58,.25,.16,.43,.22,.58,purple);ball(heroModel,.62,.25,.16,.43,.22,.58,purple);
+  box(heroModel,-.58,.43,.47,.52,.09,.08,gold,.04);box(heroModel,.62,.43,.47,.52,.09,.08,gold,.04);
+  ball(heroModel,-.58,.2,.61,.17,.08,.07,goldLite);ball(heroModel,.62,.2,.61,.17,.08,.07,goldLite);
+  ball(heroModel,0,2.12,0,.78,.96,.48,purple);
+  box(heroModel,0,2.15,.22,1.25,1.18,.48,purple,.2);
+  box(heroModel,0,1.56,.18,.91,.2,.48,dark,.06);
+  const collarL=box(heroModel,-.29,2.54,.48,.25,.72,.09,gold,.05);collarL.rotation.z=-.34;
+  const collarR=box(heroModel,.29,2.54,.48,.25,.72,.09,gold,.05);collarR.rotation.z=.34;
+  box(heroModel,0,2.46,.53,.2,.58,.08,dark,.03);
+  const chest=new T.Group();chest.position.set(-.42,2.3,.51);heroModel.add(chest);
+  const crest= new T.Mesh(new T.CylinderGeometry(.16,.18,.07,6),gold);crest.rotation.z=Math.PI/2;chest.add(crest);
+  const star=new T.Mesh(new T.OctahedronGeometry(.11),goldLite);star.position.z=.06;chest.add(star);
+  box(heroModel,0,1.62,.49,.65,.13,.09,gold,.03);
+  const armL=new T.Group();armL.position.set(-.63,2.48,0);heroModel.add(armL);
+  limb(armL,[0,0,0],[-.35,-.35,.04],.23,purple);limb(armL,[-.35,-.35,.04],[-.42,-.75,.34],.19,purpleHi);
+  ball(armL,-.42,-.78,.42,.24,.21,.23,skin);
+  const armR=new T.Group();armR.position.set(.62,2.5,0);heroModel.add(armR);
+  limb(armR,[0,0,0],[.34,-.22,.14],.24,purple);limb(armR,[.34,-.22,.14],[.57,-.44,.48],.2,purpleHi);
+  ball(armR,.61,-.43,.57,.31,.3,.28,dark);// Голова и фирменный образ NEX
+  ball(heroModel,0,3.18,.08,.68,.78,.52,skin);
+  ball(heroModel,0,3.48,-.02,.73,.53,.52,hair);
+  ball(heroModel,-.42,3.3,.25,.3,.43,.28,hairShade);
+  ball(heroModel,.42,3.3,.25,.3,.43,.28,hairShade);
+  ball(heroModel,0,3.78,.02,.67,.23,.5,hair);
+  const fringe=ball(heroModel,-.15,3.58,.42,.45,.25,.19,hair);fringe.rotation.z=-.2;
+  ball(heroModel,.3,3.62,.39,.3,.2,.16,hairShade);
+  // Уши и золотые наушники
+  ball(heroModel,-.68,3.16,.06,.17,.25,.18,skin);ball(heroModel,.68,3.16,.06,.17,.25,.18,skin);
+  ball(heroModel,-.72,3.15,.12,.19,.28,.19,gold);ball(heroModel,.72,3.15,.12,.19,.28,.19,gold);
+  ball(heroModel,-.73,3.15,.23,.1,.15,.07,purple);ball(heroModel,.73,3.15,.23,.1,.15,.07,purple);
+  // Глаза
+  ball(heroModel,-.25,3.2,.53,.095,.075,.035,white);
+  ball(heroModel,.25,3.2,.53,.095,.075,.035,white);
+  ball(heroModel,-.23,3.2,.565,.043,.058,.02,eye);
+  ball(heroModel,.27,3.2,.565,.043,.058,.02,eye);
+  ball(heroModel,-.25,3.23,.584,.018,.02,.009,white);
+  ball(heroModel,.25,3.23,.584,.018,.02,.009,white);
+  // Брови, нос и улыбка
+  const brow1=box(heroModel,-.25,3.34,.53,.22,.055,.05,hairShade);brow1.rotation.z=.13;
+  const brow2=box(heroModel,.25,3.34,.53,.22,.055,.05,hairShade);brow2.rotation.z=-.13;
+  ball(heroModel,0,3.04,.59,.07,.09,.07,skin);
+  const mouth=ball(heroModel,0,2.91,.56,.19,.055,.035,mat(0x7d293d));
+  box(heroModel,0,2.94,.595,.17,.025,.02,white,.01);
+  // Корона
+  const crownBase=box(heroModel,0,3.85,.04,.68,.11,.47,gold,.04);
+  for(let i=0;i<5;i++){
+   const spike=new T.Mesh(new T.ConeGeometry(.105,.32,4),goldLite);
+   spike.position.set(-.27+i*.135,4.05,.04);spike.rotation.z=(i-2)*-.13;heroModel.add(spike)
   }
-
- } catch(error) {
-  console.error(error);
-  toast('Ошибка загрузки профиля');
-  show('login');
- }
-}
-
-function enterGame() {
- updateHUD();
- show('menu');
- initNex();
-}
-
-$('googleLogin').onclick = async () => {
- if(!auth) {
-  toast('Firebase недоступен');
-  return;
- }
-
- try {
-  $('googleLogin').disabled = true;
-
-  await auth.signInWithPopup(
-   new firebase.auth.GoogleAuthProvider()
-  );
-
- } catch(error) {
-  toast('Ошибка входа: ' + error.code);
- } finally {
-  $('googleLogin').disabled = false;
- }
-};
-
-$('guestLogin').onclick = () => {
- guest = true;
-
- me = {
-  uid:null,
-  nickname:'Гость',
-  coins:0,
-  gems:0,
-  level:1,
-  trophies:0
- };
-
- $('nickname').value = '';
- show('profile');
-};
-
-$('saveProfile').onclick = async () => {
-
- const name = $('nickname').value.trim();
-
- if(name.length < 2) {
-  toast('Минимум 2 символа');
-  return;
- }
-
- $('saveProfile').disabled = true;
-
- try {
-
-  if(auth && auth.currentUser) {
-   await db.collection('players')
-    .doc(auth.currentUser.uid)
-    .update({nickname:name});
+  ball(heroModel,0,3.89,.3,.1,.1,.06,white);
+  // Плащ
+  const cape=new T.Mesh(new T.ConeGeometry(.85,1.7,4,1,true),purple);cape.position.set(0,1.9,-.42);cape.rotation.x=Math.PI;cape.rotation.z=Math.PI;heroModel.add(cape);
+  // Светящийся знак на поясе
+  ball(heroModel,0,1.55,.55,.13,.13,.07,goldLite);
+  heroModel.position.y=-.1;
+  let blink=0,blinkAt=performance.now()+3500;
+  function resizeHero(){
+   const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+   heroRenderer.setSize(w,h,false);heroCamera.aspect=w/h;heroCamera.updateProjectionMatrix()
   }
+  resizeHero();new ResizeObserver(resizeHero).observe(canvas);
+  canvas.addEventListener('pointerdown',e=>{heroDrag=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId)});
+  canvas.addEventListener('pointermove',e=>{if(!heroDrag)return;heroModel.rotation.y+=(e.clientX-lastX)*.012;lastX=e.clientX});
+  canvas.addEventListener('pointerup',()=>heroDrag=false);canvas.addEventListener('pointercancel',()=>heroDrag=false);
+  function animateHero(now){
+   if(!heroRenderer)return;requestAnimationFrame(animateHero);
+   const t=now*.001;
+   if(!heroDrag){heroModel.rotation.y=Math.sin(t*.3)*.14;heroModel.position.y=-.1+Math.sin(t*1.6)*.045}
+   armL.rotation.z=Math.sin(t*1.1)*.035;
+   armR.rotation.z=Math.sin(t*1.1+.8)*.04;
+   if(now>blinkAt){blink=1;blinkAt=now+3500+Math.random()*3500}
+   if(blink>0){blink=Math.max(0,blink-.12)}
+   heroRenderer.render(heroScene,heroCamera)
+  }
+  requestAnimationFrame(animateHero);
+  $('hero-fallback').style.display='none'
+ }catch(e){console.warn('3D NEX error',e);$('hero-fallback').style.display='block'}
+}
 
-  me.nickname = name;
-
-  toast('Профиль сохранён');
-
-  enterGame();
-
- } catch(error) {
-  toast('Ошибка сохранения');
- } finally {
-  $('saveProfile').disabled = false;
- }
+const pages={
+ fighters:()=>`<div class="subhead"><div><h1>БОЙЦЫ</h1><p>Выбери своего чемпиона.</p></div><span class="resource">1 / 12</span></div><div class="cards"><article class="item-card"><span class="tag">ЭПИЧЕСКИЙ</span><div class="item-art">🦸🏻‍♂️</div><h3>NEX</h3><p>Первый страж арены. Сила, скорость и точность.</p><button class="gold-btn" onclick="selectFighter('NEX')">ВЫБРАН</button></article><article class="item-card"><div class="item-art">🔒</div><h3>СКОРО</h3><p>Новые бойцы появятся в следующих обновлениях.</p><button class="ghost" disabled>ЗАКРЫТО</button></article><article class="item-card"><div class="item-art">🔒</div><h3>СКОРО</h3><p>Новые герои ужеготовятся к выходу.</p><button class="ghost" disabled>ЗАКРЫТО</button></article></div>`,
+ shop:()=>`<div class="subhead"><div><h1>МАГАЗИН</h1><p>Предметы и награды арены.</p></div></div><div class="cards"><article class="item-card"><span class="tag">БЕСПЛАТНО</span><div class="item-art">🎁</div><h3>МАЛЫЙ СУНДУК</h3><p>Небольшая награда для начинающего бойца.</p><button class="gold-btn" onclick="claimShopChest()">ЗАБРАТЬ</button></article><article class="item-card"><div class="item-art">🪙</div><h3>МОНЕТЫ</h3><p>Монеты пригодятся для будущих покупок.</p><button class="ghost" disabled>СКОРО</button></article><article class="item-card"><div class="item-art">💎</div><h3>КРИСТАЛЛЫ</h3><p>Премиальная валюта арены.</p><button class="ghost" disabled>СКОРО</button></article></div>`,
+ modes:()=>`<div class="subhead"><div><h1>РЕЖИМЫ</h1><p>Выбери испытание.</p></div></div><div class="cards"><article class="item-card mode-card"><div class="item-art">⚔️</div><h3>ТРЕНИРОВКА</h3><p>Проверь свои навыки в бою против тренировочного соперника.</p><button class="primary" onclick="startBattle()">НАЧАТЬ БОЙ</button></article><article class="item-card mode-card"><div class="item-art">🔒</div><h3>КОМАНДНЫЙ БОЙ</h3><p>Командные сражения появятся в будущем.</p><button class="ghost" disabled>СКОРО</button></article><article class="item-card mode-card"><div class="item-art">🔒</div><h3>ЗАХВАТ ЯДРА</h3><p>Новый режим находится в разработке.</p><button class="ghost" disabled>СКОРО</button></article></div>`,
+ quests:()=>`<div class="subhead"><div><h1>ЗАДАНИЯ</h1><p>Выполняй задания и получай награды.</p></div></div><div class="cards"><article class="item-card"><div class="item-art">⚔️</div><h3>ПЕРВЫЙ БОЙ</h3><p>Сыграй тренировочный матч.</p><div class="progress"><i id="quest-first-progress" style="width:${battles>0?100:0}%"></i></div><button class="gold-btn" onclick="startBattle()">В БОЙ</button></article><article class="item-card"><div class="item-art">🏆</div><h3>ПУТЬ ЧЕМПИОНА</h3><p>Набери 10 трофеев.</p><div class="progress"><i style="width:${Math.min(100,me.trophies*10)}%"></i></div><p>${me.trophies} / 10 трофеев</p></article><article class="item-card"><div class="item-art">🎁</div><h3>ЕЖЕДНЕВНАЯ НАГРАДА</h3><p>Забери бесплатный сундук.</p><button class="gold-btn" onclick="claimDaily()">ЗАБРАТЬ</button></article></div>`,
+ rating:()=>`<div class="subhead"><div><h1>РЕЙТИНГ</h1><p>Твой путь к вершине.</p></div></div><div class="cards"><article class="item-card"><div class="item-art">🏆</div><h3>ТВОИ ТРОФЕИ</h3><p>Текущий результат.</p><div style="font:35px 'Russo One';color:var(--gold)">${me.trophies}</div></article><article class="item-card"><div class="item-art">👑</div><h3>ТВОЁ МЕСТО</h3><p>Таблица лидеров будет подключена отдельно.</p><button class="ghost" disabled>СКОРО</button></article></div>`,
+ profile:()=>`<div class="subhead"><div><h1>ПРОФИЛЬ</h1><p>Статистика твоего бойца.</p></div></div><div class="panel" style="margin-bottom:14px"><div class="player-card"><div class="player-avatar">👑</div><div><h2 style="margin:0">${escapeHTML(me.nickname)}</h2><small style="color:var(--muted)">${shortId(me.uid)}</small></div></div></div><div class="profile-grid"><div class="stat"><strong>${me.level}</strong><span>УРОВЕНЬ</span></div><div class="stat"><strong>${me.trophies}</strong><span>ТРОФЕИ</span></div><div class="stat"><strong>${me.coins}</strong><span>МОНЕТЫ</span></div><div class="stat"><strong>${me.gems}</strong><span>КРИСТАЛЛЫ</span></div></div>`
+};
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openPage(page){
+ if(!pages[page])return;
+ $('page-content').innerHTML=pages[page]();
+ show('screen-page');
+ $('page-content').scrollTop=0
+}
+function selectFighter(name){toast(name+' выбран!')}
+function openModes(){openPage('modes')}
+document.querySelectorAll('[data-page]').forEach(btn=>btn.addEventListener('click',()=>openPage(btn.dataset.page)));$('btn-quick-fighters').onclick=()=>openPage('fighters');
+$('btn-back').onclick=()=>show('screen-menu');
+$('btn-play').onclick=()=>startBattle();
+$('btn-settings').onclick=()=>toast('Настройки появятся в следующем обновлении');
+$('btn-daily').onclick=()=>claimDaily();
+let dailyClaimed=false,shopClaimed=false;
+async function saveProfile(){
+ if(!db||!me.uid||guest)return;
+ try{await db.collection('players').doc(me.uid).set({nickname:me.nickname,coins:me.coins,gems:me.gems,level:me.level,trophies:me.trophies},{merge:true})}
+ catch(e){console.warn('Profile save failed',e);toast('Не удалось сохранить прогресс')}
+}
+async function claimDaily(){
+ if(dailyClaimed){toast('Сундук уже забран сегодня');return}
+ dailyClaimed=true;me.coins+=100;me.gems+=2;updateHUD();await saveProfile();toast('Получено: 100 монет и 2 кристалла!')
+}
+async function claimShopChest(){
+ if(shopClaimed){toast('Награда уже получена');return}
+ shopClaimed=true;me.coins+=50;updateHUD();await saveProfile();toast('Получено 50 монет!')
+}// Исправление обновления интерфейса
+updateHUD=function(){
+ const set=(id,value)=>{const el=$(id);if(el)el.textContent=value};
+ set('hud-coins',me.coins);set('page-coins',me.coins);
+ set('hud-gems',me.gems);set('page-gems',me.gems);
+ set('hud-trophies',me.trophies);
+ set('season-trophy-count',me.trophies);
+ set('hud-name',me.nickname);
+ set('hud-id','БОЕЦ '+shortId(me.uid)+' • УРОВЕНЬ '+me.level);
+ set('menu-player-name',me.nickname);
+ set('menu-player-id','ID: '+shortId(me.uid));
+ const progress=$('season-progress');
+ if(progress)progress.style.width=Math.min(100,me.trophies/10*100)+'%';
+ const trophyProgress=$('trophy-progress');
+ if(trophyProgress)trophyProgress.style.width=Math.min(100,me.trophies*10)+'%';
+ const coinProgress=$('coin-progress');
+ if(coinProgress)coinProgress.style.width=Math.min(100,me.coins)+'%';
 };
 
-if(auth) {
- auth.onAuthStateChanged(loadPlayer);
-} else {
- setTimeout(() => {
-  show('login');
- },500);
+let battles=0;
+let battleActive=false;
+let playerHP=100,enemyHP=100;
+let battleSeconds=60;
+let battleClock=null;
+let attackCooldown=false;
+let enemyCooldown=false;
+
+const battleStyle=document.createElement('style');
+battleStyle.textContent=`
+#screen-battle{background:radial-gradient(ellipse at center,#56337e,#160d2c 65%,#090713);display:flex;flex-direction:column;align-items:center}
+.battle-top{width:100%;display:flex;justify-content:space-between;align-items:center;padding:15px 20px;z-index:3}
+.battle-timer{font:30px 'Russo One';color:#ffe18a;text-shadow:0 3px 15px #ffb52d77}
+.battle-hp{width:min(650px,90%);padding:10px 0;z-index:3}
+.battle-hp label{font-size:10px;font-weight:900;letter-spacing:.15em}
+.hp-bar{height:12px;background:#4b182e;border:1px solid #ffffff44;border-radius:20px;overflow:hidden}
+.hp-bar i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#52e58a,#b8ff8a);border-radius:20px;transition:width .2s}
+.battle-arena{position:relative;width:min(850px,94vw);height:min(55vh,460px);min-height:260px;margin:auto;border:3px solid #d5a74c;border-radius:35px;background:radial-gradient(ellipse,#553b78 0,#28173f 60%,#130b22);box-shadow:0 0 0 9px #c38b3522,0 20px 70px #0008;overflow:hidden;display:flex;align-items:center;justify-content:space-around}
+.battle-arena:before{content:"";position:absolute;inset:12px;border:1px solid #d6b36a44;border-radius:25px;pointer-events:none}
+.arena-center{position:absolute;top:15px;left:50%;transform:translateX(-50%);font:11px 'Russo One';letter-spacing:.2em;color:#d9c0ff;white-space:nowrap}
+.fighter{position:relative;font-size:clamp(65px,12vw,115px);z-index:2;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 15px 15px #0008);transition:transform .15s}
+.fighter.you{animation:fighterFloat 2.5s ease-in-out infinite}
+.fighter.enemy{animation:fighterFloat 2.8s ease-in-out infinite reverse}
+@keyframes fighterFloat{50%{translate:0 -9px}}
+.hp-wrap{width:110px;text-align:center;margin-top:8px}
+.fighter-name{font:12px 'Russo One';margin-bottom:5px}
+.hp-wrap .hp-bar{height:8px}
+.enemy .hp-bar i{background:linear-gradient(90deg,#ff4e6d,#ffb15e)}
+.battle-hud{display:flex;align-items:center;justify-content:center;gap:22px;padding:20px 12px 30px}
+.attack-btn,.skill-btn{border-radius:50%;width:92px;height:92px;background:linear-gradient(145deg,#ffcf70,#d98c2b);color:#3a2109;border:4px solid #ffe4a1;box-shadow:0 8px 0 #794319,0 12px 30px #0006;font:16px 'Russo One'}
+.skill-btn{width:65px;height:65px;background:linear-gradient(145deg,#c59aff,#7033d5);border-color:#e0caff;color:white;font-size:25px;box-shadow:0 7px 0 #3b1b70}
+.modal{position:absolute;inset:0;z-index:20;background:#080510c9;display:grid;place-items:center;padding:20px}
+.modal-card{width:min(390px,100%);background:linear-gradient(145deg,#30204d,#150e25);border:1px solid #d3a9ff66;border-radius:25px;padding:28px;text-align:center;box-shadow:0 25px 80px #000a}
+.modal-card h2{font:27px 'Russo One';margin:12px 0}
+.modal-card p{color:#c3b4d8;font-size:13px}
+.modal-reward{font:20px 'Russo One';color:#ffdc76;margin:20px}#toast{position:absolute;z-index:60;bottom:22px;left:50%;transform:translate(-50%,20px);background:#28183f;border:1px solid #c69aff66;border-radius:13px;padding:12px 20px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){.battle-hud{gap:15px}.attack-btn{width:82px;height:82px}.skill-btn{width:58px;height:58px}.battle-arena{height:48vh;min-height:230px}}
+`;
+document.head.appendChild(battleStyle);
+
+function startBattle(){
+ if(battleActive)return;
+ battleActive=true;
+ playerHP=100;enemyHP=100;battleSeconds=60;
+ updateBattleHUD();
+ show('screen-battle');
+ $('battle-timer').textContent='01:00';
+ $('player-fighter').style.transform='translateX(0)';
+ $('enemy-fighter').style.transform='translateX(0)';
+ clearInterval(battleClock);
+ battleClock=setInterval(()=>{
+  if(!battleActive)return;
+  battleSeconds--;
+  $('battle-timer').textContent='00:'+String(Math.max(0,battleSeconds)).padStart(2,'0');
+  if(battleSeconds<=0)finishBattle(playerHP>=enemyHP);
+  else enemyTurn();
+ },1000);
+ toast('Бой начался! Удачи на арене!');
 }
-
-// ------------------------------
-// НАВИГАЦИЯ
-// ------------------------------
-
-const pageContent = $('pageContent');
-
-const pageTemplates = {
-
- fighters: `
- <h1>БОЙЦЫ</h1>
- <p class="page-description">
- Коллекция героев Rumble Revolution.
- </p>
-
- <div class="cards">
-  <article class="card">
-   <div class="card-art">🦸🏻‍♂️</div>
-   <h3>NEX</h3>
-   <p>Первый страж. Универсальный боец.</p><p style="color:#ffd16b;margin-top:12px">
-   ВЫБРАН
-   </p>
-  </article>
-
-  <article class="card">
-   <div class="card-art">🛡️</div>
-   <h3>НОВЫЙ БОЕЦ</h3>
-   <p>Новые герои будут добавляться в коллекцию.</p>
-   <p style="color:#a99bbd;margin-top:12px">СКОРО</p>
-  </article>
- </div>
- `,
-
- shop: `
- <h1>МАГАЗИН</h1>
- <p class="page-description">
- Коллекция предметов и косметики.
- </p>
-
- <div class="cards">
-  <article class="card">
-   <div class="card-art">👑</div>
-   <h3>КОРОНА ЧЕМПИОНА</h3>
-   <p>Особый облик для настоящего победителя.</p>
-   <button class="secondary" disabled>СКОРО</button>
-  </article>
-
-  <article class="card">
-   <div class="card-art">✨</div>
-   <h3>ЗОЛОТОЙ ЭФФЕКТ</h3>
-   <p>Особый визуальный эффект.</p>
-   <button class="secondary" disabled>СКОРО</button>
-  </article>
- </div>
- `,
-
- modes: `
- <h1>РЕЖИМЫ</h1>
- <p class="page-description">
- Выбери испытание.
- </p>
-
- <div class="cards">
-  <article class="card">
-   <div class="card-art">⚔️</div>
-   <h3>ДУЭЛЬ</h3>
-   <p>Тренировочная битва против ИИ.</p>
-   <button class="primary" onclick="startBattle()">ИГРАТЬ</button>
-  </article>
-
-  <article class="card">
-   <div class="card-art">💠</div>
-   <h3>ЗАХВАТ ЯДРА</h3>
-   <p>Командный режим находится в разработке.</p>
-   <button class="secondary" disabled>СКОРО</button>
-  </article>
-
-  <article class="card">
-   <div class="card-art">👥</div>
-   <h3>КОМАНДНЫЙ БОЙ</h3>
-   <p>Матчи 3 на 3 будут добавлены позже.</p>
-   <button class="secondary" disabled>СКОРО</button>
-  </article>
- </div>
- `
+function updateBattleHUD(){
+ $('player-hp-bar').style.width=playerHP+'%';
+ $('player-fighter-hp').style.width=playerHP+'%';
+ $('enemy-fighter-hp').style.width=enemyHP+'%';
+ $('battle-trophies').textContent=me.trophies;
+}
+function playerAttack(power=15){
+ if(!battleActive||attackCooldown)return;
+ attackCooldown=true;
+ enemyHP=Math.max(0,enemyHP-power);
+ $('enemy-fighter').style.transform='translateX(18px) rotate(8deg)';
+ setTimeout(()=>{$('enemy-fighter').style.transform='translateX(0)'},180);
+ updateBattleHUD();
+ setTimeout(()=>attackCooldown=false,500);
+ if(enemyHP<=0)finishBattle(true);
+}
+function enemyTurn(){
+ if(!battleActive||enemyCooldown)return;
+ enemyCooldown=true;
+ setTimeout(()=>{
+  if(!battleActive)return;
+  playerHP=Math.max(0,playerHP-7);
+  $('player-fighter').style.transform='translateX(-14px) rotate(-5deg)';
+  setTimeout(()=>{$('player-fighter').style.transform='translateX(0)'},180);
+  updateBattleHUD();
+  enemyCooldown=false;
+  if(playerHP<=0)finishBattle(false);
+ },400);
+}
+$('btn-attack').onclick=()=>playerAttack(17);
+$('btn-skill').onclick=()=>{
+ if(!battleActive)return;
+ playerAttack(30);
+ toast('СИЛА NEX!');
+};
+$('btn-dash').onclick=()=>{
+ if(!battleActive)return;
+ playerHP=Math.min(100,playerHP+8);
+ updateBattleHUD();
+ toast('Рывок! +8 здоровья');
+};
+function finishBattle(win){
+ if(!battleActive)return;
+ battleActive=false;clearInterval(battleClock);
+ battles++;
+ if(win){
+  me.trophies+=5;me.coins+=25;
+  $('result-emoji').textContent='🏆';
+  $('result-title').textContent='ПОБЕДА!';
+  $('result-desc').textContent='Ты одолел соперника на арене!';
+  $('result-reward').textContent='+5 🏆   +25 🪙';
+ }else{
+  $('result-emoji').textContent='💜';
+  $('result-title').textContent='ПОРАЖЕНИЕ';
+  $('result-desc').textContent='Не сдавайся. Следующий бой будет лучше!';
+  $('result-reward').textContent='Опыт получен за участие';
+ }
+ updateHUD();saveProfile();
+ $('result-modal').classList.remove('hidden');
+}
+$('btn-leave').onclick=()=>{
+ if(battleActive){
+  battleActive=false;clearInterval(battleClock);
+ }
+ show('screen-menu');
+};
+$('btn-result-ok').onclick=()=>{
+ $('result-modal').classList.add('hidden');
+ show('screen-menu');
 };
 
-function buildPageHTML(page) {
-
- if(page === 'profilePage') {
-  return `
- <h1>ПРОФИЛЬ</h1>
- <p class="page-description">
- Информация о твоём бойце.
- </p>
-
- <div class="cards">
-  <article class="card">
-   <div class="card-art">👑</div>
-   <h3>${me.nickname}</h3>
-   <p>${shortId(me.uid)}</p>
-  </article>
-
-  <article class="card">
-   <h3>🏆 ТРОФЕИ</h3>
-   <div class="card-art">${me.trophies}</div>
-  </article>
-
-  <article class="card">
-   <h3>◈ МОНЕТЫ</h3>
-   <div class="card-art">${me.coins}</div>
-  </article>
-
-  <article class="card">
-   <h3>✦ КРИСТАЛЛЫ</h3>
-   <div class="card-art">${me.gems}</div>
-  </article>
- </div>
-
- <br>
- <button class="secondary" onclick="changeNickname()">
- ИЗМЕНИТЬ НИК
- </button>
- `;
+// Клавиатурное управление для компьютера
+document.addEventListener('keydown',e=>{
+ if(!battleActive)return;
+ if(e.code==='Space'||e.code==='KeyJ')playerAttack(17);
+ if(e.code==='KeyK')playerAttack(30);
+ if(e.code==='ShiftLeft'||e.code==='KeyL'){
+  playerHP=Math.min(100,playerHP+8);updateBattleHUD()
  }
-
- return pageTemplates[page] || '';
-}
-
-function openPage(page) {
-
- if(page === 'home') {
-  show('menu');
-  return;
- }
-
- pageContent.innerHTML = buildPageHTML(page);
-
- show('pages');
-
- document.querySelectorAll('.nav-button').forEach(button => {
-  button.classList.toggle(
-   'active',
-   button.dataset.page === page
-  );
- });
-}
-
-document.querySelectorAll('[data-page]').forEach(button => {
- button.addEventListener('click',() => {
-  openPage(button.dataset.page);
- });
 });
 
-$('backHome').onclick = () => {
- show('menu');
-};
-
-function changeNickname() {
-
- const name = prompt('Новый никнейм:',me.nickname);
-
- if(!name || name.trim().length < 2) return;
-
- const newName = name.trim().slice(0,18);
-
- if(auth && auth.currentUser) {
-  db.collection('players')
-   .doc(me.uid)
-   .update({nickname:newName})
-   .then(() => {
-    me.nickname = newName;
-    updateHUD();
-    openPage('profilePage');
-    toast('Ник сохранён');
-   })
-   .catch(() => toast('Ошибка сохранения'));
- } else {
-  me.nickname = newName;
-  updateHUD();
-  openPage('profilePage');
- }
-}
-
-$('playButton').onclick = () => startBattle();
-
-// ------------------------------
-// 3D NEX
-// ------------------------------
-
-let nex = null;
-let nexRenderer = null;
-let nexScene = null;
-let nexCamera = null;
-let nexClock = window.THREE ? new THREE.Clock() : null;
-
-function initNex() {
-
- if(nexRenderer || !window.THREE) return;
-
- const canvas = $('fighterCanvas');
-
- nexScene = new THREE.Scene();
-
- nexCamera = new THREE.PerspectiveCamera(
-  35,
-  1,
-  0.1,
-  100
- );
-
- nexCamera.position.set(0,1.3,6);
-
- nexRenderer = new THREE.WebGLRenderer({
-  canvas:canvas,
-  alpha:true,
-  antialias:true
- });
-
- nexRenderer.setPixelRatio(
-  Math.min(window.devicePixelRatio,2)
- );
-
- nexScene.add(
-  new THREE.HemisphereLight(0xffffff,0x382050,2)
- );
-
- const light = new THREE.DirectionalLight(
-  0xffe1b4,
-  3
- );
-
- light.position.set(4,5,5);
- nexScene.add(light);
-
- const rim = new THREE.PointLight(
-  0x9955ff,
-  3,
-  10
- );
-
- rim.position.set(-3,2,-2);
- nexScene.add(rim);
-
- nex = new THREE.Group();
- nexScene.add(nex);
-
- const material = (color,metalness=0,roughness=.5) =>
-  new THREE.MeshStandardMaterial({
-   color,
-   metalness,
-   roughness
-  });
-
- const skin = material(0xffc49c);
- const hair = material(0x7738cf,.15);
- const dark = material(0x21162f,.35);
- const purple = material(0x6733b2,.2);
- const gold = material(0xf4c65e,.7,.25);
- const white = material(0xffffff);
-
- function sphere(x,y,z,sx,sy,sz,mat) {
-
-  const mesh = new THREE.Mesh(
-   new THREE.SphereGeometry(1,24,18),
-   mat
-  );
-
-  mesh.position.set(x,y,z);
-  mesh.scale.set(sx,sy,sz);
-
-  nex.add(mesh);
-
-  return mesh;
- }
-
- function cube(x,y,z,sx,sy,sz,mat) {
-
-  const mesh = new THREE.Mesh(
-   new THREE.BoxGeometry(sx,sy,sz),
-   mat
-  );
-
-  mesh.position.set(x,y,z);
-
-  nex.add(mesh);
-
-  return mesh;
- }
-
- // ТЕЛО
-
- sphere(0,1.15,0,.62,.75,.38,dark);
-
- cube(0,1.35,0,1.05,.72,.68,purple);
-
- cube(0,1.48,.36,.38,.2,.05,gold);
-
- // НОГИ
-
- cube(-.28,.53,0,.38,.55,.42,dark);
- cube(.28,.53,0,.38,.55,.42,dark);
-
- cube(-.29,.22,.12,.48,.18,.65,purple);
- cube(.29,.22,.12,.48,.18,.65,purple);
-
- // РУКИ
-
- sphere(-.66,1.35,0,.23,.5,.25,dark);
- sphere(.66,1.35,0,.23,.5,.25,dark);
-
- sphere(-.68,.95,.02,.2,.24,.2,skin);
- sphere(.68,.95,.02,.2,.24,.2,skin);
-
- // ГОЛОВА
-
- sphere(0,2.1,0,.55,.62,.48,skin);
-
- // ВОЛОСЫ
-
- sphere(0,2.55,-.03,.61,.36,.48,hair);
- sphere(-.48,2.2,0,.18,.42,.3,hair);
- sphere(.48,2.2,0,.18,.42,.3,hair);
- sphere(0,2.75,.06,.24,.18,.3,hair);
-
- // ГЛАЗА
-
- sphere(-.22,2.14,.42,.065,.09,.04,dark);
- sphere(.22,2.14,.42,.065,.09,.04,dark);
-
- sphere(-.22,2.17,.455,.025,.035,.015,white);
- sphere(.22,2.17,.455,.025,.035,.015,white);
-
- // УЛЫБКА
-
- sphere(0,1.94,.45,.16,.045,.03,material(0x8c2947));
-
- // НАУШНИКИ
-
- sphere(-.59,2.18,0,.16,.3,.16,gold);
- sphere(.59,2.18,0,.16,.3,.16,gold);
-
- sphere(-.59,2.18,.06,.1,.22,.1,dark);
- sphere(.59,2.18,.06,.1,.22,.1,dark);
-
- nex.position.y=-.12;
-
- // ВРАЩЕНИЕ ПАЛЬЦЕМ
-
- let dragging = false;
- let previousX = 0;
-
- canvas.addEventListener('pointerdown',event => {
-  dragging = true;
-  previousX = event.clientX;
-  canvas.setPointerCapture(event.pointerId);
- });
-
- canvas.addEventListener('pointermove',event => {
-
-  if(!dragging) return;
-
-  const delta = event.clientX - previousX;
-
-  nex.rotation.y += delta * .012;
-
-  previousX = event.clientX;
- });
-
- canvas.addEventListener('pointerup',() => {
-  dragging = false;
- });
-
- canvas.addEventListener('pointercancel',() => {
-  dragging = false;
- });
-
- function resize() {
-
-  const rect = canvas.getBoundingClientRect();
-
-  if(!rect.width || !rect.height) return;
-
-  nexRenderer.setSize(
-   rect.width,
-   rect.height,
-   false
-  );
-
-  nexCamera.aspect = rect.width / rect.height;
-
-  nexCamera.updateProjectionMatrix();
- }
-
- window.addEventListener('resize',resize);
-
- new ResizeObserver(resize).observe(canvas);
-
- resize();
-
- function animate() {
-
-  requestAnimationFrame(animate);
-
-  const t = nexClock ? nexClock.getElapsedTime() : 0;
-
-  nex.position.y = -.12 + Math.sin(t*1.6)*.035;
-
-  nexRenderer.render(nexScene,nexCamera);
- }
-
- animate();
-
- $('fallback').classList.add('hidden');
-}
-
-// ------------------------------
-// ЗАГРУЗКА
-// ------------------------------
-
-let progress = 0;
-
-const loadingTimer = setInterval(() => {
-
- progress += Math.random()*9 + 3;
-
- progress = Math.min(progress,100);
-
- $('loadProgress').style.width = progress+'%';
-
- if(progress >= 100) {
-
-  clearInterval(loadingTimer);
-
-  setTimeout(() => {
-
-   if(auth) {
-    if(auth.currentUser) {
-     loadPlayer(auth.currentUser);
-    } else {
-     show('login');
-    }
-   } else {
-    show('login');
-   }
-
-  },400);
- }
-
-},100);
-
-window.openPage = openPage;
-window.initNex = initNex;
-</script>
-
-<script>
-// ==========================================
-// RUMBLE REVOLUTION — BATTLE ENGINE
-// ==========================================
-
-const Battle = {
- active:false,
- over:false,
- hp:100,
- enemyHp:100,
- superCharge:0,
- coinsReward:0,
- trophiesReward:0,
- lastAttack:0,
- lastEnemyAttack:0,
- keys:{},
- arena:null,
- renderer:null,
- scene:null,
- camera:null,
- player:null,
- enemy:null,
- clock:new THREE.Clock()
-};
-
-function battleStyles() {
- if($('battleStyles')) return;
-
- const style = document.createElement('style');
- style.id = 'battleStyles';
-
- style.textContent = `
- #battleScreen {
-  position:fixed;
-  inset:0;
-  z-index:1000;
-  background:#100b20;
-  color:white;
-  display:none;
-  overflow:hidden;
-  font-family:Arial,sans-serif;
- }
-
- #battleCanvas {
-  width:100%;
-  height:100%;
-  display:block;
-  touch-action:none;
- }
-
- .battle-hud {
-  position:absolute;
-  top:15px;
-  left:15px;
-  right:15px;
-  display:flex;
-  justify-content:space-between;
-  pointer-events:none;
-  gap:12px;
- }
-
- .battle-health {
-  width:170px;
-  max-width:42vw;
-  background:#21182e;
-  padding:10px;
-  border-radius:14px;
-  border:1px solid #ffffff25;
- }
-
- .health-track {
-  height:12px;
-  background:#49374e;
-  border-radius:20px;
-  overflow:hidden;
-  margin-top:7px;
- }
-
- .health-fill {
-  height:100%;
-  width:100%;
-  background:linear-gradient(90deg,#ff4b62,#ff9b55);
-  transition:width .2s;
- }
-
- .enemy-fill {
-  background:linear-gradient(90deg,#ffb33e,#ffe17b);
- }
-
- .battle-controls {
-  position:absolute;
-  bottom:25px;
-  left:0;
-  right:0;
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  padding:0 25px;
-  pointer-events:none;
- }
-
- .battle-controls button {
-  pointer-events:auto;
-  border:3px solid #ffffff35;
-  border-radius:50%;
-  color:white;
-  font-weight:900;
-  background:linear-gradient(145deg,#8549dc,#46217c);
-  box-shadow:0 7px 0 #291443;
-  cursor:pointer;
-  touch-action:none;
- }
-
- #attackButton {
-  width:88px;
-  height:88px;
-  font-size:15px;
- }
-
- #superButton {
-  width:76px;
-  height:76px;
-  font-size:12px;
-  background:linear-gradient(145deg,#e9b64d,#a76519);
-  color:#291700;
- }
-
- #superButton.ready {
-  box-shadow:0 0 25px #ffd45b;
- }
-
- #movePad {
-  width:125px;
-  height:125px;
-  border-radius:50%;
-  background:#ffffff19;
-  border:2px solid #ffffff35;
-  position:relative;
-  pointer-events:auto;
-  touch-action:none;
- }
-
- #moveStick {
-  width:47px;
-  height:47px;
-  border-radius:50%;
-  background:linear-gradient(145deg,#d9c7ff,#7953ba);
-  position:absolute;
-  left:37px;
-  top:37px;
-  pointer-events:none;
- }
-
- #battleResult {
-  position:absolute;
-  inset:0;
-  background:#100b20dd;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:20px;
- }
-
- .result-panel {
-  width:min(390px,95vw);
-  padding:30px;
-  background:linear-gradient(150deg,#38205c,#171026);
-  border:1px solid #d5ad5c88;
-  border-radius:25px;
-  box-shadow:0 20px 70px #0009;
- }
-
- .result-title {
-  font-size:38px;
-  font-weight:1000;
-  color:#ffd16b;
-  margin-bottom:15px;
- }
-
- .result-rewards {
-  display:flex;
-  justify-content:center;
-  gap:20px;
-  margin:22px 0;
-  font-size:20px;
- }
-
- .result-panel button {
-  width:100%;
-  padding:15px;
-  border:0;
-  border-radius:12px;
-  background:linear-gradient(90deg,#f3c35f,#e59a36);
-  color:#26142d;
-  font-weight:900;
-  font-size:16px;
-  margin-top:10px;
- }
-
- @media(max-width:600px) {
-  .battle-controls {
-   padding:0 14px;
-   bottom:20px;
-  }
-  #movePad {
-   width:110px;
-   height:110px;
-  }
-  #moveStick {
-   left:31px;
-   top:31px;
-  }
- }
- `;
-
- document.head.appendChild(style);
-}
-
-function createBattleScreen() {
-
- if($('battleScreen')) return;
-
- battleStyles();
-
- const screen = document.createElement('div');
- screen.id = 'battleScreen';
-
- screen.innerHTML = `
-  <canvas id="battleCanvas"></canvas>
-
-  <div class="battle-hud">
-   <div class="battle-health">
-    <strong id="myBattleName">NEX</strong>
-    <div id="myHpText">100 / 100</div>
-    <div class="health-track"><div id="myHpBar" class="health-fill"></div>
-    </div>
-   </div>
-
-   <div class="battle-health">
-    <strong>СОПЕРНИК</strong>
-    <div id="enemyHpText">100 / 100</div>
-    <div class="health-track">
-     <div id="enemyHpBar" class="health-fill enemy-fill"></div>
-    </div>
-   </div>
-  </div>
-
-  <div class="battle-controls">
-   <div id="movePad">
-    <div id="moveStick"></div>
-   </div>
-
-   <button id="superButton">СУПЕР</button>
-   <button id="attackButton">АТАКА</button>
-  </div>
-
-  <div id="battleResult">
-   <div class="result-panel">
-    <div class="result-title" id="resultTitle">ПОБЕДА!</div>
-    <p id="resultDescription">Ты одержал победу!</p>
-
-    <div class="result-rewards">
-     <span id="rewardCoins">+0 ◈</span>
-     <span id="rewardTrophies">+0 🏆</span>
-    </div>
-
-    <button id="againButton">ЕЩЁ РАЗ</button>
-    <button id="exitBattleButton">В МЕНЮ</button>
-   </div>
-  </div>
- `;
-
- document.body.appendChild(screen);
-
- $('attackButton').addEventListener('pointerdown',e => {
+// Управление на сенсорном экране
+$('btn-attack').addEventListener('touchstart',e=>{e.preventDefault();playerAttack(17)},{passive:false});
+
+// Панель тестирования по клавише F2
+document.addEventListener('keydown',e=>{
+ if(e.key==='F2'){
   e.preventDefault();
-  battleAttack();
- });
-
- $('superButton').addEventListener('pointerdown',e => {
-  e.preventDefault();
-  battleSuper();
- });
-
- $('againButton').onclick = () => startBattle();
-
- $('exitBattleButton').onclick = () => {
-  Battle.active = false;
-  screen.style.display = 'none';
-  show('menu');
- };
-
- // Джойстик подключается сразу после создания экрана
- setupBattleControls();
-}
-
-// ==========================================
-// СОЗДАНИЕ АРЕНЫ
-// ==========================================
-
-function createArena() {
-
- const canvas = $('battleCanvas');
-
- Battle.scene = new THREE.Scene();
- Battle.scene.background = new THREE.Color(0x17102b);
- Battle.scene.fog = new THREE.Fog(0x17102b,12,35);
-
- Battle.camera = new THREE.PerspectiveCamera(
-  48,
-  window.innerWidth/window.innerHeight,
-  .1,
-  100
- );
-
- Battle.camera.position.set(0,8,11);
- Battle.camera.lookAt(0,0,0);
-
- Battle.renderer = new THREE.WebGLRenderer({
-  canvas,
-  antialias:true
- });
-
- Battle.renderer.setPixelRatio(
-  Math.min(window.devicePixelRatio,2)
- );
-
- Battle.renderer.setSize(
-  window.innerWidth,
-  window.innerHeight
- );
-
- Battle.scene.add(
-  new THREE.HemisphereLight(0xffffff,0x44305d,2)
- );
-
- const sun = new THREE.DirectionalLight(0xffe4bd,2.5);
- sun.position.set(4,8,5);
- Battle.scene.add(sun);
-
- const purpleLight = new THREE.PointLight(0x914cff,25,20);
- purpleLight.position.set(-5,4,-3);
- Battle.scene.add(purpleLight);
-
- const floor = new THREE.Mesh(
-  new THREE.CylinderGeometry(8,8,.6,64),
-  new THREE.MeshStandardMaterial({
-   color:0x49316b,
-   roughness:.8
-  })
- );
-
- floor.position.y=-.4;
- Battle.scene.add(floor);
-
- const innerFloor = new THREE.Mesh(
-  new THREE.CircleGeometry(7.5,64),
-  new THREE.MeshStandardMaterial({
-   color:0x28203c,
-   roughness:.9
-  })
- );
-
- innerFloor.rotation.x=-Math.PI/2;
- innerFloor.position.y=-.08;
- Battle.scene.add(innerFloor);
-
- const ring = new THREE.Mesh(
-  new THREE.TorusGeometry(6.7,.12,12,80),
-  new THREE.MeshStandardMaterial({
-   color:0xe9bd58,
-   metalness:.7,
-   roughness:.3
-  })
- );
-
- ring.rotation.x=Math.PI/2;
- ring.position.y=.05;
- Battle.scene.add(ring);
-
- // ДЕКОР АРЕНЫ
-
- for(let i=0;i<12;i++) {
-
-  const angle=i/12*Math.PI*2;
-
-  const pillar = new THREE.Mesh(
-   new THREE.CylinderGeometry(.28,.4,2.3,8),
-   new THREE.MeshStandardMaterial({
-    color:0x60418c,
-    metalness:.4
-   })
-  );
-
-  pillar.position.set(
-   Math.cos(angle)*8,
-   .75,
-   Math.sin(angle)*8
-  );
-
-  Battle.scene.add(pillar);
+  $('dev-modal').classList.remove('hidden')
  }
-
- Battle.player = makeBattleFighter(0x7738cf,0xffc49c);
- Battle.player.position.set(-2,0,1);
-
- Battle.enemy = makeBattleFighter(0xb83c54,0xffc49c);
- Battle.enemy.position.set(2,0,-1);
-
- Battle.scene.add(Battle.player);
- Battle.scene.add(Battle.enemy);
-
- window.addEventListener('resize',resizeBattle);
-}
-
-// ==========================================
-// ПРОЦЕДУРНЫЙ БОЕЦ
-// ==========================================
-
-function makeBattleFighter(mainColor,skinColor) {
-
- const group = new THREE.Group();
-
- const main = new THREE.MeshStandardMaterial({
-  color:mainColor,
-  roughness:.4
- });
-
- const skin = new THREE.MeshStandardMaterial({
-  color:skinColor
- });
-
- const dark = new THREE.MeshStandardMaterial({
-  color:0x21162f
- });
-
- const gold = new THREE.MeshStandardMaterial({
-  color:0xf0bf54,
-  metalness:.6,
-  roughness:.25
- });
-
- function part(x,y,z,sx,sy,sz,mat) {
-
-  const mesh = new THREE.Mesh(
-   new THREE.SphereGeometry(1,18,14),
-   mat
-  );
-
-  mesh.position.set(x,y,z);
-  mesh.scale.set(sx,sy,sz);
-  group.add(mesh);
-
-  return mesh;
- }
-
- part(0,.9,0,.52,.62,.35,main);
- part(0,1.8,0,.43,.48,.39,skin);
- part(0,2.12,-.02,.46,.25,.4,main);
-
- part(-.2,1.85,.35,.045,.06,.035,dark);
- part(.2,1.85,.35,.045,.06,.035,dark);
-
- part(-.62,1.05,0,.2,.4,.2,main);
- part(.62,1.05,0,.2,.4,.2,main);
-
- part(-.25,.25,0,.25,.35,.25,dark);
- part(.25,.25,0,.25,.35,.25,dark);
-
- part(-.45,1.8,0,.1,.25,.1,gold);
- part(.45,1.8,0,.1,.25,.1,gold);
-
- return group;
-}
-
-// ==========================================
-// ЗАПУСК БИТВЫ
-// ==========================================
-
-function startBattle() {
-
- createBattleScreen();
-
- $('battleScreen').style.display='block';
- $('battleResult').style.display='none';
-
- Battle.hp=100;
- Battle.enemyHp=100;
- Battle.superCharge=0;
- Battle.active=true;
- Battle.over=false;
- Battle.lastAttack=0;
- Battle.lastEnemyAttack=0;
-
- if(Battle.renderer) {
-  Battle.renderer.dispose();
-  Battle.renderer=null;
- }
-
- createArena();
- updateBattleHUD();
-
- toast('БИТВА НАЧАЛАСЬ!');
-
- battleLoop();
-}
-
-function resizeBattle() {
-
- if(!Battle.renderer || !Battle.camera) return;
-
- Battle.camera.aspect=window.innerWidth/window.innerHeight;
- Battle.camera.updateProjectionMatrix();
-
- Battle.renderer.setSize(
-  window.innerWidth,
-  window.innerHeight
- );
-}
-
-// ==========================================
-// УПРАВЛЕНИЕ
-// ==========================================
-
-const movement = {
- x:0,
- y:0
+});$('dev-close').onclick=()=>$('dev-modal').classList.add('hidden');
+$('dev-apply').onclick=async()=>{
+ const coins=Math.max(0,Number($('dev-coins').value)||0);
+ const gems=Math.max(0,Number($('dev-gems').value)||0);
+ me.coins+=coins;me.gems+=gems;
+ updateHUD();await saveProfile();
+ $('dev-modal').classList.add('hidden');
+ toast('Локальные тестовые ресурсы добавлены');
 };
 
-function setupBattleControls() {
-
- const movePad=$('movePad');
- const stick=$('moveStick');
-
- if(!movePad || movePad.dataset.ready) return;
-
- movePad.dataset.ready='1';
-
- function movePointer(event) {
-
-  const rect=movePad.getBoundingClientRect();
-
-  const dx=event.clientX-(rect.left+rect.width/2);
-  const dy=event.clientY-(rect.top+rect.height/2);
-
-  const distance=Math.sqrt(dx*dx+dy*dy);
-  const max=rect.width*.34;
-  const scale=Math.min(1,max/Math.max(distance,1));
-
-  const x=dx*scale;
-  const y=dy*scale;
-
-  stick.style.transform=`translate(${x}px,${y}px)`;
-
-  movement.x=x/max;
-  movement.y=y/max;
+// Начальная загрузка
+const loadFill=$('load-fill');
+let loadProgress=0;
+const loadTimer=setInterval(()=>{
+ loadProgress=Math.min(100,loadProgress+5);
+ loadFill.style.width=loadProgress+'%';
+ if(loadProgress>=100){
+  clearInterval(loadTimer);
+  if(!$('screen-menu').classList.contains('hidden'))return;
+  if(!auth)show('screen-login');
  }
-
- movePad.addEventListener('pointerdown',event => {
-  movePad.setPointerCapture(event.pointerId);
-  movePointer(event);
- });
-
- movePad.addEventListener('pointermove',event => {
-  if(event.buttons) movePointer(event);
- });
-
- function reset() {
-  movement.x=0;
-  movement.y=0;
-  stick.style.transform='translate(0,0)';
- }
-
- movePad.addEventListener('pointerup',reset);
- movePad.addEventListener('pointercancel',reset);
-
-}
-
-// ==========================================
-// АТАКИ
-// ==========================================
-
-function battleAttack() {
-
- if(!Battle.active || Battle.over) return;
-
- const now=Date.now();
-
- if(now-Battle.lastAttack<450) return;
-
- Battle.lastAttack=now;
-
- const player=Battle.player;
- const enemy=Battle.enemy;
-
- const distance=player.position.distanceTo(enemy.position);
-
- if(distance>3.5) {
-  toast('Подойди ближе!');
-  return;
- }
-
- enemy.position.x+=.55;
-
- Battle.enemyHp=Math.max(0,Battle.enemyHp-18);
-
- Battle.superCharge=Math.min(100,Battle.superCharge+22);
-
- updateBattleHUD();
-
- if(Battle.enemyHp<=0) {
-  finishBattle(true);
- }
-}
-
-// ==========================================
-// СУПЕРСПОСОБНОСТЬ
-// ==========================================
-
-function battleSuper() {
-
- if(!Battle.active || Battle.over) return;
-
- if(Battle.superCharge<100) {
-  toast('Супер ещё заряжается!');
-  return;
- }
-
- Battle.superCharge=0;
-
- const distance=Battle.player.position.distanceTo(
-  Battle.enemy.position
- );
-
- if(distance>5) {
-  toast('Слишком далеко!');
-  updateBattleHUD();
-  return;
- }
-
- Battle.enemyHp=Math.max(0,Battle.enemyHp-45);
-
- Battle.enemy.position.x+=1;
-
- updateBattleHUD();
-
- if(Battle.enemyHp<=0) {
-  finishBattle(true);
- }
-}
-
-// ==========================================
-// ИИ ПРОТИВНИКА
-// ==========================================
-
-function enemyAI() {
-
- if(!Battle.active || Battle.over) return;
-
- const player=Battle.player;
- const enemy=Battle.enemy;
-
- const distance=player.position.distanceTo(enemy.position);
-
- const direction=new THREE.Vector3()
-  .subVectors(player.position,enemy.position)
-  .normalize();
-
- if(distance>1.8) {
-  enemy.position.addScaledVector(direction,.018);
- } else {
-
-  const now=Date.now();
-
-  if(now-Battle.lastEnemyAttack>1100) {
-
-   Battle.lastEnemyAttack=now;
-
-   Battle.hp=Math.max(0,Battle.hp-9);
-
-   updateBattleHUD();
-
-   if(Battle.hp<=0) {
-    finishBattle(false);
-   }
-  }
- }
-}
-
-// ==========================================
-// ЦИКЛ ИГРЫ
-// ==========================================
-
-function battleLoop() {
-
- if(!Battle.active || Battle.over) return;
-
- requestAnimationFrame(battleLoop);
-
- const player=Battle.player;
-
- player.position.x+=movement.x*.055;
- player.position.z+=movement.y*.055;
-
- player.position.x=Math.max(-6,Math.min(6,player.position.x));
- player.position.z=Math.max(-6,Math.min(6,player.position.z));
-
- if(Math.abs(movement.x)+Math.abs(movement.y)>.1) {
-  player.rotation.y=Math.atan2(movement.x,movement.y);
- }
-
- player.position.y=Math.sin(Date.now()*.006)*.025;
-
- enemyAI();
-
- if(Battle.renderer && Battle.scene) {
-  Battle.renderer.render(
-   Battle.scene,
-   Battle.camera
-  );
- }
-}
-
-// ==========================================
-// ИНТЕРФЕЙС БОЯ
-// ==========================================
-
-function updateBattleHUD() {
-
- $('myHpText').textContent=Battle.hp+' / 100';
- $('enemyHpText').textContent=Battle.enemyHp+' / 100';
-
- $('myHpBar').style.width=Battle.hp+'%';
- $('enemyHpBar').style.width=Battle.enemyHp+'%';
-
- $('superButton').classList.toggle(
-  'ready',
-  Battle.superCharge>=100
- );
-
- $('superButton').textContent=
-  Battle.superCharge>=100
-  ? 'СУПЕР!'
-  : 'СУПЕР '+Battle.superCharge+'%';
-}
-
-// ==========================================
-// ЗАВЕРШЕНИЕ БОЯ
-// ==========================================
-
-async function finishBattle(won) {
-
- if(Battle.over) return;
-
- Battle.over=true;
- Battle.active=false;
-
- Battle.coinsReward=won?25:5;
- Battle.trophiesReward=won?8:0;
-
- $('resultTitle').textContent=
-  won?'ПОБЕДА!':'ПОРАЖЕНИЕ';
-
- $('resultDescription').textContent=
-  won
-  ?'NEX одержал победу на арене!'
-  :'В этот раз победил соперник. Попробуй ещё раз!';
-
- $('rewardCoins').textContent='+'+Battle.coinsReward+' ◈';
- $('rewardTrophies').textContent='+'+Battle.trophiesReward+' 🏆';
-
- $('battleResult').style.display='flex';
-
- me.coins+=Battle.coinsReward;
- me.trophies+=Battle.trophiesReward;
-
- updateHUD();
-
- if(auth && auth.currentUser) {
-
-  try {
-
-   await db.collection('players')
-    .doc(me.uid)
-    .update({
-     trophies:me.trophies,
-     coins:me.coins
-    });
-
-  } catch(error) {
-   console.error('Ошибка сохранения наград:',error);
-   toast('Награды пока не сохранены в облаке');
-  }
- }
-}
-
-window.startBattle=startBattle;
-window.battleAttack=battleAttack;
-window.battleSuper=battleSuper;
-window.finishBattle=finishBattle;
-</script>
-
-<script>
-// ==========================================
-// RUMBLE REVOLUTION — DEVELOPER PANEL
-// ==========================================
-
-const RRAdmin = {
- open:false,
- products:[
-  {
-   id:'skin_nex_gold',
-   name:'Золотой NEX',
-   price:500,
-   type:'Скин',
-   enabled:true
-  },
-  {
-   id:'effect_violet',
-   name:'Фиолетовая аура',
-   price:250,
-   type:'Эффект',
-   enabled:true
-  }
- ],
- fighters:[
-  {
-   id:'nex',
-   name:'NEX',
-   rarity:'Эпический',
-   enabled:true
-  }
- ],
- config:{
-  battleCoins:25,
-  battleTrophies:8,
-  maintenance:false,
-  announcement:'Добро пожаловать в Rumble Revolution!'
- }
-};
-
-// ------------------------------------------
-// СТИЛИ
-// ------------------------------------------
-
-function adminStyles() {
-
- if($('adminStyles')) return;
-
- const style=document.createElement('style');
- style.id='adminStyles';
-
- style.textContent=`
- #adminPanel {
-  position:fixed;
-  inset:0;
-  z-index:2000;
-  display:none;
-  background:#0c0914;
-  color:#fff;
-  overflow:auto;
-  font-family:Arial,sans-serif;
- }
-
- .admin-header {
-  padding:22px;
-  background:linear-gradient(120deg,#38205c,#171024);
-  border-bottom:1px solid #ffffff20;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
- }
-
- .admin-layout {
-  display:grid;
-  grid-template-columns:230px 1fr;
-  min-height:calc(100vh - 85px);
- }
-
- .admin-sidebar {
-  background:#130e20;
-  padding:18px;
-  border-right:1px solid #ffffff15;
- }
-
- .admin-tab {
-  display:block;
-  width:100%;
-  padding:14px;
-  margin-bottom:8px;
-  text-align:left;
-  color:#d8cde9;
-  background:#ffffff08;
-  border:1px solid #ffffff12;
-  border-radius:10px;
-  cursor:pointer;
- }
-
- .admin-tab.active {
-  background:#6535a3;
-  color:white;
- }
-
- .admin-content {
-  padding:25px;
-  min-width:0;
- }
-
- .admin-card {
-  background:#1b1429;
-  border:1px solid #ffffff16;
-  border-radius:15px;
-  padding:18px;
-  margin-bottom:15px;
- }
-
- .admin-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:13px;
- }
-
- .admin-input {
-  width:100%;
-  padding:12px;
-  margin:8px 0 15px;
-  border:1px solid #594476;
-  background:#100b1b;
-  color:white;
-  border-radius:9px;
-  box-sizing:border-box;
- }
-
- .admin-action {
-  border:0;
-  border-radius:9px;
-  padding:12px 16px;
-  background:linear-gradient(100deg,#8a54cf,#59329a);
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
- }
-
- .admin-danger {
-  background:#a9364e;
- }
-
- .admin-close {
-  border:1px solid #ffffff30;
-  background:#ffffff10;
-  color:white;
-  border-radius:10px;
-  padding:12px 16px;
- }
-
- .admin-row {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  padding:13px;
-  background:#ffffff08;
-  border-radius:10px;
-  margin:8px 0;
- }
-
- @media(max-width:650px) {
-  .admin-layout {
-   grid-template-columns:1fr;
-  }
-  .admin-sidebar {
-   display:flex;
-   overflow-x:auto;
-   gap:7px;
-   padding:10px;
-  }
-  .admin-tab {
-   min-width:120px;
-   margin:0;
-   text-align:center;
-  }
-  .admin-content {
-   padding:14px;
-  }
- }
- `;
-
- document.head.appendChild(style);
-}
-
-// ------------------------------------------
-// СОЗДАНИЕ ПАНЕЛИ
-// ------------------------------------------
-
-function createAdminPanel() {
-
- if($('adminPanel')) return;
-
- adminStyles();
-
- const panel=document.createElement('div');
- panel.id='adminPanel';
-
- panel.innerHTML=`
-  <div class="admin-header">
-   <div>
-    <div style="font-size:11px;color:#d9b66b;letter-spacing:3px">
-     RUMBLE REVOLUTION
-    </div>
-    <h2 style="margin:5px 0">DEVELOPER STUDIO</h2>
-   </div>
-   <button class="admin-close" id="adminClose">ЗАКРЫТЬ</button>
-  </div>
-
-  <div class="admin-layout">
-   <aside class="admin-sidebar">
-    <button class="admin-tab active" data-admin="dashboard">
-     Обзор
-    </button>
-    <button class="admin-tab" data-admin="fighters">
-     Бойцы
-    </button>
-    <button class="admin-tab" data-admin="shop">
-     Магазин
-    </button>
-    <button class="admin-tab" data-admin="balance">
-     Баланс
-    </button>
-    <button class="admin-tab" data-admin="announcement">
-     Объявление
-    </button>
-    <button class="admin-tab" data-admin="settings">
-     Настройки
-    </button>
-   </aside>
-
-   <main class="admin-content" id="adminContent"></main>
-  </div>
- `;
-
- document.body.appendChild(panel);
-
- $('adminClose').onclick=closeAdmin;
-
- panel.querySelectorAll('[data-admin]').forEach(button=>{
-  button.onclick=()=>{
-   panel.querySelectorAll('[data-admin]').forEach(b=>{
-    b.classList.remove('active');
-   });
-
-   button.classList.add('active');
-   renderAdmin(button.dataset.admin);
-  };
- });
-
- renderAdmin('dashboard');
-}
-
-function openAdmin() {
- createAdminPanel();
- $('adminPanel').style.display='block';
- RRAdmin.open=true;
-}
-
-function closeAdmin() {
- $('adminPanel').style.display='none';
- RRAdmin.open=false;
-}
-
-// ------------------------------------------
-// РАЗДЕЛЫ ПАНЕЛИ
-// ------------------------------------------
-
-function renderAdmin(section) {
-
- const root=$('adminContent');
-
- if(section==='dashboard') {
-
-  root.innerHTML=`
-   <h1>Панель управления</h1>
-   <p style="color:#ad9cbe">
-    Инструменты управления Rumble Revolution.
-   </p>
-
-   <div class="admin-grid">
-    <div class="admin-card">
-     <small>ТВОЙ УРОВЕНЬ</small>
-     <h2>${me.level}</h2>
-    </div>
-
-    <div class="admin-card">
-     <small>ТВОИ МОНЕТЫ</small>
-     <h2>${me.coins}</h2>
-    </div>
-
-    <div class="admin-card">
-     <small>ТРОФЕИ</small>
-     <h2>${me.trophies}</h2>
-    </div>
-
-    <div class="admin-card">
-     <small>БОЙЦЫ В КАТАЛОГЕ</small>
-     <h2>${RRAdmin.fighters.length}</h2>
-    </div>
-   </div>
-
-   <div class="admin-card">
-    <h3>Состояние игры</h3>
-    <p>Интерфейс: активен</p>
-    <p>3D-движок: ${window.THREE?'подключён':'недоступен'}</p>
-    <p>Firebase: ${db?'подключён':'недоступен'}</p>
-   </div>
-  `;
-
- }
-
- if(section==='fighters') {
-
-  root.innerHTML=`
-   <h1>Управление бойцами</h1>
-
-   <div class="admin-card">
-    <h3>Добавить бойца в каталог</h3>
-
-    <label>Имя бойца</label>
-    <input class="admin-input" id="newFighterName"
-     placeholder="Название персонажа">
-
-    <label>Редкость</label>
-    <select class="admin-input" id="newFighterRarity">
-     <option>Обычный</option>
-     <option>Редкий</option>
-     <option>Эпический</option>
-     <option>Легендарный</option>
-     <option>Мифический</option>
-    </select>
-
-    <button class="admin-action" id="addFighter">
-     ДОБАВИТЬ БОЙЦА
-    </button>
-   </div>
-
-   <h3>Каталог</h3>
-   <div id="fighterAdminList"></div>
-  `;
-
-  $('addFighter').onclick=()=>{
-
-   const name=$('newFighterName').value.trim();
-
-   if(name.length<2) {
-    toast('Введите имя бойца');
-    return;
-   }
-
-   RRAdmin.fighters.push({
-    id:'fighter_'+Date.now(),
-    name:name,
-    rarity:$('newFighterRarity').value,
-    enabled:true
-   });
-
-   renderAdmin('fighters');
-   toast('Боец добавлен в локальный каталог');
-  };
-
-  const list=$('fighterAdminList');
-
-  RRAdmin.fighters.forEach(fighter=>{
-
-   const row=document.createElement('div');
-   row.className='admin-row';
-
-   const info=document.createElement('span');
-   info.textContent=fighter.name+' — '+fighter.rarity;
-
-   const toggle=document.createElement('button');
-   toggle.className='admin-action';
-   toggle.textContent=fighter.enabled?'ВЫКЛЮЧИТЬ':'ВКЛЮЧИТЬ';
-
-   toggle.onclick=()=>{
-    fighter.enabled=!fighter.enabled;
-    renderAdmin('fighters');
-   };
-
-   row.append(info,toggle);
-   list.appendChild(row);
-  });
- }
-
- if(section==='shop') {
-
-  root.innerHTML=`
-   <h1>Управление магазином</h1>
-
-   <div class="admin-card">
-    <h3>Добавить предмет</h3>
-
-    <label>Название</label>
-    <input class="admin-input" id="newProductName"
-     placeholder="Название предмета">
-
-    <label>Цена в монетах</label>
-    <input class="admin-input" id="newProductPrice"
-     type="number" min="0" value="100">
-
-    <label>Тип</label>
-    <select class="admin-input" id="newProductType">
-     <option>Скин</option>
-     <option>Эффект</option>
-     <option>Аксессуар</option>
-    </select>
-
-    <button class="admin-action" id="addProduct">
-     ДОБАВИТЬ ПРЕДМЕТ
-    </button>
-   </div>
-
-   <h3>Товары</h3>
-   <div id="productAdminList"></div>
-  `;
-
-  $('addProduct').onclick=()=>{
-
-   const name=$('newProductName').value.trim();
-   const price=Number($('newProductPrice').value);
-
-   if(!name || !Number.isFinite(price) || price<0) {
-    toast('Проверьте название и цену');
-    return;
-   }
-
-   RRAdmin.products.push({
-    id:'product_'+Date.now(),
-    name,
-    price,
-    type:$('newProductType').value,
-    enabled:true
-   });
-
-   renderAdmin('shop');
-   toast('Предмет добавлен в локальный каталог');
-  };
-
-  const list=$('productAdminList');
-
-  RRAdmin.products.forEach(product=>{
-
-   const row=document.createElement('div');
-   row.className='admin-row';
-
-   const info=document.createElement('span');
-   info.textContent=
-    product.name+' — '+product.price+' монет';
-
-   const toggle=document.createElement('button');
-   toggle.className='admin-action';
-   toggle.textContent=product.enabled?'СКРЫТЬ':'ПОКАЗАТЬ';
-
-   toggle.onclick=()=>{
-    product.enabled=!product.enabled;
-    renderAdmin('shop');
-   };
-
-   row.append(info,toggle);
-   list.appendChild(row);
-  });
- }
-
- if(section==='balance') {
-
-  root.innerHTML=`
-   <h1>Баланс игры</h1>
-
-   <div class="admin-card">
-    <h3>Награды за победу</h3>
-
-    <label>Монеты</label>
-    <input class="admin-input" id="balanceCoins"
-     type="number" min="0"
-     value="${RRAdmin.config.battleCoins}">
-
-    <label>Трофеи</label>
-    <input class="admin-input" id="balanceTrophies"
-     type="number" min="0"
-     value="${RRAdmin.config.battleTrophies}">
-
-    <button class="admin-action" id="saveBalance">
-     СОХРАНИТЬ БАЛАНС
-    </button>
-   </div>
-  `;
-
-  $('saveBalance').onclick=()=>{
-
-   const coins=Number($('balanceCoins').value);
-   const trophies=Number($('balanceTrophies').value);
-
-   if(!Number.isFinite(coins) || coins<0 ||
-      !Number.isFinite(trophies) || trophies<0) {
-    toast('Некорректные значения');
-    return;
-   }
-
-   RRAdmin.config.battleCoins=coins;
-   RRAdmin.config.battleTrophies=trophies;
-
-   toast('Баланс сохранён в текущей сессии');
-  };
- }
-
- if(section==='announcement') {
-
-  root.innerHTML=`
-   <h1>Объявление игры</h1>
-
-   <div class="admin-card">
-    <label>Текст объявления</label>
-
-    <textarea class="admin-input"
-     id="announcementText"
-     rows="5">${RRAdmin.config.announcement}</textarea>
-
-    <button class="admin-action" id="saveAnnouncement">
-     СОХРАНИТЬ
-    </button>
-   </div>
-  `;
-
-  $('saveAnnouncement').onclick=()=>{
-   RRAdmin.config.announcement=
-    $('announcementText').value.trim();
-
-   toast('Объявление сохранено локально');
-  };
- }
-
- if(section==='settings') {
-
-  root.innerHTML=`
-   <h1>Настройки</h1>
-
-   <div class="admin-card">
-    <h3>Состояние проекта</h3>
-
-    <p>Версия: Rumble Revolution 1.0</p>
-
-    <p>Игровой движок: Three.js</p>
-
-    <p>Хранилище: Firebase Firestore</p>
-
-    <p>Режим: локальная разработка</p>
-   </div>
-
-   <div class="admin-card">
-    <h3>Сброс локальных настроек</h3>
-
-    <button class="admin-action admin-danger"
-     id="resetAdmin">
-     СБРОСИТЬ НАСТРОЙКИ
-    </button>
-   </div>
-  `;
-
-  $('resetAdmin').onclick=()=>{
-
-   if(!confirm('Сбросить настройки панели?')) return;
-
-   RRAdmin.config={
-    battleCoins:25,
-    battleTrophies:8,
-    maintenance:false,
-    announcement:'Добро пожаловать в Rumble Revolution!'
-   };
-
-   RRAdmin.products=[];
-   RRAdmin.fighters=[];
-
-   toast('Локальные настройки сброшены');
-   renderAdmin('dashboard');
-  };
- }
-}
-
-// ==========================================
-// НАГРАДЫ С УЧЁТОМ БАЛАНСА ИЗ ПАНЕЛИ
-// ==========================================
-
-const originalFinishBattle = finishBattle;
-
-finishBattle = async function(won) {
-
- if(Battle.over) return;
-
- Battle.over=true;
- Battle.active=false;
-
- Battle.coinsReward=won?RRAdmin.config.battleCoins:5;
- Battle.trophiesReward=won?RRAdmin.config.battleTrophies:0;
-
- $('resultTitle').textContent=
-  won?'ПОБЕДА!':'ПОРАЖЕНИЕ';
-
- $('resultDescription').textContent=
-  won?'NEX одержал победу на арене!':
-      'В этот раз победил соперник. Попробуй ещё раз!';
-
- $('rewardCoins').textContent='+'+Battle.coinsReward+' ◈';
- $('rewardTrophies').textContent='+'+Battle.trophiesReward+' 🏆';
-
- $('battleResult').style.display='flex';
-
- me.coins+=Battle.coinsReward;
- me.trophies+=Battle.trophiesReward;
-
- updateHUD();
-
- if(auth && auth.currentUser) {
-
-  try {
-   await db.collection('players').doc(me.uid).update({
-    trophies:me.trophies,
-    coins:me.coins
-   });
-  } catch(error) {
-   toast('Не удалось сохранить награды');
-  }
- }
-};
-
-window.originalFinishBattle = originalFinishBattle;
-
-// ==========================================
-// ДОСТУП К ПАНЕЛИ
-// ==========================================
-
-// Панель не открывается автоматически.
-// Открыть в консоли разработчика: openAdmin()
-
-window.openAdmin=openAdmin;
-window.closeAdmin=closeAdmin;
-window.RRAdmin=RRAdmin;
-
-console.log('%c RUMBLE REVOLUTION ',
- 'background:#6735a6;color:#fff;font-size:20px;font-weight:bold');
-
-console.log('Developer Studio подключена.');
-console.log('Боевая система подключена.');
-console.log('Firebase:',db?'готов':'не подключён');
+},60);
 </script>
 </body>
 </html>
