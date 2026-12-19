@@ -5,477 +5,619 @@
 <meta name="theme-color" content="#100b22"><title>RUMBLE REVOLUTION</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d091b;--panel:#19112d;--panel2:#24183d;--purple:#8d55ff;--purple2:#b38aff;--gold:#ffc95c;--text:#fff;--muted:#a99dbf;--line:#ffffff18;--green:#67e6a4;--red:#ff667d}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;overflow:hidden}button,input{font:inherit}button{border:0;cursor:pointer;color:white;font-weight:900;letter-spacing:.04em;transition:transform .16s,filter .16s}button:active{transform:scale(.97)}.hidden{display:none!important}
-#app{height:100%;width:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#392064 0,#1b1230 38%,#0d091b 78%)}
-#screen-load{position:absolute;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#4c2b7c,#140d27 62%,#090711)}.load-inner{text-align:center;width:min(440px,84vw)}.crest{width:120px;height:120px;margin:0 auto 24px;border-radius:34px;display:grid;place-items:center;background:linear-gradient(145deg,#b98aff,#5d2ac4 58%,#241044);border:3px solid #f7d58a;box-shadow:0 0 70px #995cff88,inset 0 0 25px #fff4;transform:rotate(-7deg);font-size:58px}.logo{font:clamp(28px,6vw,48px) 'Russo One';line-height:1.04;letter-spacing:.03em;text-shadow:0 4px 0 #442477,0 8px 28px #0009}.logo span{color:var(--gold)}.load-sub{color:#c8b9e2;font-size:11px;letter-spacing:.35em;margin:12px 0 28px}.load-track{height:9px;border-radius:20px;background:#ffffff20;overflow:hidden;border:1px solid #ffffff20}.load-fill{height:100%;width:0;background:linear-gradient(90deg,#8450f5,#ffd36b);border-radius:20px;box-shadow:0 0 18px #b58aff}
-.screen{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}.topbar{height:72px;padding:12px clamp(14px,3vw,34px);display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:5}.mini-logo{font:20px 'Russo One';letter-spacing:.02em}.mini-logo span{color:var(--gold)}.resources{display:flex;gap:8px;align-items:center}.resource{background:#211638;border:1px solid #ffffff18;border-radius:13px;padding:8px 12px;font-weight:900;font-size:13px;box-shadow:0 5px 15px #0003}.resource b{color:var(--gold);margin-right:5px}.avatar{width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,#b98aff,#5424aa);display:grid;place-items:center;border:2px solid #f6cf71;font-size:19px}
-#screen-login,#screen-profile{display:grid;place-items:center;padding:20px}.auth-card{width:min(440px,100%);background:linear-gradient(150deg,#291b43,#151024);border:1px solid #ffffff20;border-radius:26px;padding:30px;box-shadow:0 25px 80px #0008;text-align:center}.auth-card h1{font:30px 'Russo One';margin:0 0 10px}.auth-card p{color:var(--muted);font-size:13px;line-height:1.6}.field{width:100%;background:#100b1e;border:1px solid #ffffff22;border-radius:13px;padding:14px;color:white;outline:none;margin:10px 0}.field:focus{border-color:var(--purple2)}.primary{background:linear-gradient(180deg,#b78aff,#7439dc);border:1px solid #d5baff88;border-radius:15px;padding:15px 22px;box-shadow:0 7px 0 #48218b,0 12px 25px #7d43dd55;text-transform:uppercase}.gold-btn{background:linear-gradient(180deg,#ffe29a,#d99a32);color:#39220a;border-radius:14px;padding:13px 20px;box-shadow:0 5px 0 #8e5b1d}.ghost{background:#ffffff10;border:1px solid #ffffff20;border-radius:13px;padding:12px 16px}.wide{width:100%;margin-top:12px}#screen-menu{background:radial-gradient(ellipse at 52% 42%,#39245d 0,#1b1230 48%,#0c0818 100%)}.menu-layout{min-height:calc(100% - 72px);display:grid;grid-template-columns:minmax(210px,260px) minmax(280px,1fr) minmax(190px,250px);gap:18px;padding:8px clamp(14px,3vw,34px) 24px;max-width:1500px;margin:auto}.side-panel{display:flex;flex-direction:column;gap:12px}.panel{background:linear-gradient(150deg,#25193bdb,#130e23ed);border:1px solid #ffffff19;border-radius:20px;padding:16px;box-shadow:0 12px 35px #0003}.player-card{display:flex;gap:12px;align-items:center}.player-avatar{width:54px;height:54px;border-radius:18px;background:linear-gradient(145deg,#a878ff,#46218d);border:2px solid var(--gold);display:grid;place-items:center;font-size:27px}.player-name{font-weight:900}.player-id{font-size:10px;color:var(--muted);margin-top:3px}.level-line{height:7px;background:#ffffff16;border-radius:9px;margin-top:12px;overflow:hidden}.level-line i{display:block;width:12%;height:100%;background:linear-gradient(90deg,#9b64ff,#f7cf71)}.section-label{font:12px 'Russo One';letter-spacing:.12em;color:#c5b3e4;margin:2px 0 9px}.nav-btn{width:100%;text-align:left;background:#ffffff08;border:1px solid #ffffff12;border-radius:13px;padding:13px 12px;margin:4px 0;display:flex;align-items:center;gap:11px}.nav-btn:hover,.nav-btn.active{background:#7944d52b;border-color:#a77aff88}.nav-icon{font-size:20px;width:25px;text-align:center}.nav-btn small{display:block;color:#9e90b5;font-size:10px;font-weight:600;letter-spacing:0;margin-top:2px}.hero-stage{position:relative;min-height:500px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;border-radius:26px;background:radial-gradient(ellipse at 50% 65%,#8d5be65c 0,#3d2465a8 28%,transparent 66%)}.arena-ring{position:absolute;width:min(80%,520px);aspect-ratio:1;border:2px solid #d4adff35;border-radius:50%;bottom:52px;box-shadow:0 0 0 18px #c79aff09,0 0 0 42px #c79aff06,0 0 65px #9b64ff55;transform:perspective(500px) rotateX(68deg)}.arena-floor{position:absolute;width:85%;height:100px;bottom:40px;border-radius:50%;background:radial-gradient(ellipse,#c6a0ff55,#7e4cbd22 45%,transparent 70%);filter:blur(8px)}#hero3d{position:absolute;inset:12px 0 48px;width:100%;height:calc(100% - 60px);z-index:2;touch-action:pan-y}.hero-fallback{position:absolute;z-index:1;bottom:90px;font-size:clamp(110px,20vw,190px);filter:drop-shadow(0 20px 30px #0009)}.hero-title{z-index:3;text-align:center;margin:0 0 22px}.hero-title h2{font:clamp(25px,4vw,38px) 'Russo One';margin:0;text-shadow:0 5px 20px #000}.hero-title p{margin:5px 0 0;color:#d4c2ef;font-size:11px;letter-spacing:.25em}.hero-badge{position:absolute;top:24px;left:50%;transform:translateX(-50%);z-index:4;background:#180f2bbd;border:1px solid #c69cff55;border-radius:20px;padding:8px 14px;font-size:10px;letter-spacing:.2em;color:#e0cfff;white-space:nowrap}.hero-actions{display:flex;gap:10px;z-index:4;margin-bottom:12px}.hero-actions button{min-width:120px}.right-card{height:100%}.quest{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff12}.quest:last-child{border:0}.quest-icon{font-size:22px}.quest b{font-size:11px}.quest small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.progress{height:5px;background:#ffffff18;border-radius:9px;margin-top:7px}.progress i{display:block;height:100%;width:35%;background:var(--gold);border-radius:9px}.bottom-hint{text-align:center;color:#8f81a6;font-size:10px;margin-top:12px}
-.subscreen{padding:0 clamp(14px,3vw,34px) 35px;max-width:1250px;margin:auto}.subhead{display:flex;align-items:center;justify-content:space-between;margin:10px 0 20px}.subhead h1{font:clamp(25px,4vw,36px) 'Russo One';margin:0}.subhead p{color:var(--muted);font-size:12px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.item-card{background:linear-gradient(150deg,#281b40,#151023);border:1px solid #ffffff1b;border-radius:19px;padding:16px;min-height:190px;position:relative;overflow:hidden}.item-art{height:90px;display:grid;place-items:center;font-size:58px;background:radial-gradient(circle,#9a6bff55,transparent 68%);margin-bottom:8px}.item-card h3{margin:6px 0;font:17px 'Russo One'}.item-card p{font-size:11px;color:var(--muted);line-height:1.5}.item-card .gold-btn,.item-card .primary{padding:10px 14px;font-size:11px;margin-top:8px}.tag{position:absolute;top:12px;right:12px;background:#f4c968;color:#432a0b;border-radius:8px;padding:5px 8px;font-size:9px;font-weight:900}.mode-card{min-height:210px}.mode-card .item-art{height:105px;font-size:65px}.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.stat{padding:18px;border-radius:17px;background:#ffffff0b;border:1px solid #ffffff15}.stat strong{display:block;font:27px 'Russo One';color:var(--gold)}.stat span{font-size:10px;color:var(--muted);letter-spacing:.1em}
-@media(max-width:900px){
-#screen-menu .quest b{font-size:8px}
-#screen-menu .quest small{font-size:7px}
-#screen-menu .progress{height:5px;margin-top:4px}
-#screen-menu .gold-btn{font-size:8px;padding:7px 3px}
-#screen-menu .right-panel>.panel:last-child p{font-size:8px!important}
-}
-@media(max-width:520px){
-#screen-menu .menu-layout{grid-template-columns:64px minmax(110px,1fr) 112px;gap:4px;padding:5px 4px}
-#screen-menu .nav-btn{min-height:51px;font-size:8px}
-#screen-menu .nav-icon{font-size:20px}
-#screen-menu .right-panel .quest:nth-child(3){display:none}
-#screen-menu .right-panel>.panel:last-child{display:none}
-#screen-menu .hero-actions button{font-size:8px;padding:6px}
-#screen-menu .resources .resource:nth-child(3){display:none}
-}
-@media(max-height:650px) and (min-width:851px){
-#screen-menu .menu-layout{padding-top:5px;padding-bottom:5px}
-#screen-menu .nav-btn{min-height:54px;padding:7px}
-#screen-menu .panel{padding:9px}
-#screen-menu .hero-stage{min-height:0}
+:root{--bg:#0d091b;--panel:#19112d;--purple:#8d55ff;--purple2:#b38aff;--gold:#ffc95c;--text:#fff;--muted:#a99dbf;--green:#67e6a4;--red:#ff667d}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;overflow:hidden}button,input{font:inherit}button{border:0;cursor:pointer;color:#fff;font-weight:900;letter-spacing:.04em;transition:transform .15s,filter .15s}button:active{transform:scale(.96)}.hidden{display:none!important}
+#app{height:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#392064,#1b1230 40%,#0d091b 78%)}
+.screen{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}
+#screen-load{position:absolute;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#4c2b7c,#140d27 62%,#090711)}
+.load-inner{text-align:center;width:min(440px,84vw)}
+.crest{width:110px;height:110px;margin:0 auto 22px;border-radius:32px;display:grid;place-items:center;background:linear-gradient(145deg,#b98aff,#5d2ac4 58%,#241044);border:3px solid #f7d58a;box-shadow:0 0 70px #995cff88;transform:rotate(-7deg);font-size:54px}
+.logo{font:clamp(28px,6vw,46px) 'Russo One';line-height:1.05}.logo span{color:var(--gold)}
+.load-sub{color:#c8b9e2;font-size:11px;letter-spacing:.35em;margin:12px 0 26px}
+.load-track{height:9px;border-radius:20px;background:#ffffff20;border:1px solid #ffffff20;overflow:hidden}
+.load-fill{height:100%;width:0;background:linear-gradient(90deg,#8450f5,#ffd36b);border-radius:20px}
+.topbar{height:64px;padding:10px clamp(10px,2.5vw,28px);display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:5}
+.player-card{display:flex;gap:10px;align-items:center;background:linear-gradient(110deg,#1b0435,#3b0b70);border:2px solid #a94cff;border-radius:15px;padding:5px 12px 5px 5px;box-shadow:0 4px 0 #10001e;min-width:0}
+.player-avatar{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#a878ff,#46218d);border:2px solid var(--gold);display:grid;place-items:center;font-size:22px;flex:none}
+.player-name{font-weight:900;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-id{font-size:9px;color:var(--muted)}
+.level-line{height:6px;background:#ffffff16;border-radius:9px;margin-top:4px;overflow:hidden}
+.level-line i{display:block;height:100%;width:10%;background:linear-gradient(90deg,#9b64ff,#f7cf71)}
+.resources{display:flex;gap:6px;align-items:center;flex:none}
+.pill{background:#211638;border:1px solid #ffffff18;border-radius:12px;padding:7px 11px;font-weight:900;font-size:13px;display:flex;gap:6px;align-items:center;box-shadow:0 4px 12px #0003}
+.pill b{color:var(--gold)}
+.gear{background:#211638;border:1px solid #ffffff18;border-radius:12px;padding:7px 12px;font-size:18px}
+.menu-wrap{display:flex;flex-direction:column;height:calc(100% - 64px)}
+.menu-cols{flex:1;display:grid;grid-template-columns:minmax(120px,200px) 1fr minmax(120px,200px);gap:10px;padding:6px clamp(10px,2vw,24px);max-width:1400px;margin:auto;width:100%;min-height:0}
+.side{display:flex;flex-direction:column;gap:8px;justify-content:center}
+.nav-btn{width:100%;text-align:left;background:#ffffff0d;border:1px solid #ffffff15;border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px;font-size:13px}
+.nav-btn:hover{background:#7944d530;border-color:#a77aff88}
+.nav-btn .ic{font-size:22px;width:26px;text-align:center}
+.nav-btn small{display:block;color:#9e90b5;font-size:9px;margin-top:2px;letter-spacing:0}
+.hero-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;border-radius:24px;background:radial-gradient(ellipse at 50% 70%,#8d5be65c 0,#3d2465a8 30%,transparent 70%);padding-bottom:10px}
+.hero-art{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);z-index:2;height:min(62%,380px);filter:drop-shadow(0 22px 26px #000a);animation:float 3s ease-in-out infinite}
+.hero-art img{height:100%;filter:drop-shadow(0 22px 26px #000a)}
+.hero-fallback{font-size:clamp(90px,16vw,170px)}
+@keyframes float{50%{translate:0 -10px}}
+.ring{position:absolute;width:min(80%,480px);aspect-ratio:1;border:2px solid #d4adff35;border-radius:50%;bottom:38px;box-shadow:0 0 0 16px #c79aff09,0 0 0 38px #c79aff06,0 0 60px #9b64ff55;transform:perspective(500px) rotateX(68deg)}
+.hero-title{z-index:3;text-align:center;margin-bottom:6px}
+.hero-title h2{font:clamp(22px,3.6vw,34px) 'Russo One';margin:0;text-shadow:0 5px 18px #000}
+.hero-title p{margin:4px 0 0;color:#d4c2ef;font-size:10px;letter-spacing:.25em}
+.play-btn{z-index:4;background:linear-gradient(180deg,#ffe29a,#d99a32);color:#39220a;font:clamp(15px,2.4vw,22px) 'Russo One';border-radius:16px;padding:13px 54px;box-shadow:0 6px 0 #8e5b1d,0 12px 26px #0007;margin-top:6px}
+.drop-btn{position:absolute;top:14px;right:14px;z-index:5;background:#241540;border:2px solid #ffd36b;border-radius:16px;padding:9px 13px;display:flex;gap:8px;align-items:center;font-size:13px}
+.drop-btn .cnt{background:var(--gold);color:#39220a;border-radius:9px;font-size:11px;padding:2px 7px}
+.drop-btn:disabled{filter:grayscale(1);opacity:.5}
+.drop-btn em{position:absolute;top:-7px;right:-7px;background:var(--red);border-radius:9px;font-size:10px;padding:1px 6px;font-style:normal}
+.quests-card{background:linear-gradient(150deg,#25193bd8,#130e23e8);border:1px solid #ffffff19;border-radius:18px;padding:12px}
+.q-row{display:flex;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff12;font-size:11px}
+.q-row:last-child{border:0}
+.q-row small{display:block;color:var(--muted);font-size:9px}
+.mini-progress{height:5px;background:#ffffff18;border-radius:9px;margin-top:5px}
+.mini-progress i{display:block;height:100%;background:var(--gold);border-radius:9px}
+.subscreen{padding:0 clamp(12px,3vw,30px) 30px;max-width:1150px;margin:auto}
+.subhead{display:flex;align-items:center;justify-content:space-between;margin:8px 0 14px}
+.subhead h1{font:clamp(22px,4vw,32px) 'Russo One';margin:0}
+.subhead p{color:var(--muted);font-size:11px;margin:2px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:linear-gradient(150deg,#281b40,#151023);border:1px solid #ffffff1b;border-radius:18px;padding:14px;position:relative;overflow:hidden}
+.card .art{height:84px;display:grid;place-items:center;font-size:52px;background:radial-gradient(circle,#9a6bff50,transparent 70%);margin-bottom:6px}
+.card h3{margin:4px 0;font:16px 'Russo One'}
+.card p{font-size:11px;color:var(--muted);line-height:1.5;margin:0 0 8px}
+.tag{position:absolute;top:10px;right:10px;background:#f4c968;color:#432a0b;border-radius:8px;padding:4px 8px;font-size:9px;font-weight:900}
+.gold-btn{background:linear-gradient(180deg,#ffe29a,#d99a32);color:#39220a;border-radius:13px;padding:11px 16px;box-shadow:0 5px 0 #8e5b1d;font-size:12px}
+.primary{background:linear-gradient(180deg,#b78aff,#7439dc);border-radius:13px;padding:11px 16px;box-shadow:0 5px 0 #48218b;font-size:12px;text-transform:uppercase}
+.ghost{background:#ffffff10;border:1px solid #ffffff20;border-radius:12px;padding:10px 14px;font-size:12px}
+.wide{width:100%}
+.brawler-hero{display:grid;grid-template-columns:minmax(150px,260px) 1fr;gap:16px;background:linear-gradient(150deg,#2a1c47,#151023);border:1px solid #ffffff1b;border-radius:22px;padding:18px;align-items:center}
+.brawler-hero img{width:100%;max-height:300px;object-fit:contain}
+.brawler-hero .noimg{font-size:120px;text-align:center}
+.rank-badge{display:inline-flex;gap:6px;align-items:center;background:#00000040;border:1px solid #ffffff25;border-radius:10px;padding:5px 10px;font-size:12px;font-weight:900}
+.stat-line{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid #ffffff10}
+.pbar{height:7px;background:#ffffff16;border-radius:9px;overflow:hidden;margin:6px 0}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#9b64ff,#f7cf71)}
+.road-item{display:flex;gap:12px;align-items:center;background:#ffffff0b;border:1px solid #ffffff15;border-radius:16px;padding:13px;margin:7px 0}
+.road-item.locked{opacity:.55}
+.reward-chips{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.chip{background:#211638;border:1px solid #ffffff20;border-radius:9px;padding:3px 9px;font-size:11px;font-weight:800}
+#screen-battle{padding:0;display:flex;flex-direction:column}
+.battle-top{height:56px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:5}
+.battle-timer{font:26px 'Russo One';color:#ffe18a;text-shadow:0 3px 14px #ffb52d77}
+#battle-canvas{flex:1;width:100%;touch-action:none;display:block}
+.battle-hud{position:absolute;bottom:18px;right:16px;display:flex;gap:12px;z-index:6}
+.atk-btn{width:84px;height:84px;border-radius:50%;background:linear-gradient(145deg,#ffcf70,#d98c2b);color:#3a2109;border:4px solid #ffe4a1;box-shadow:0 7px 0 #794319;font:14px 'Russo One'}
+.skl-btn{width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,#c59aff,#7033d5);border:3px solid #e0caff;box-shadow:0 6px 0 #3b1b70;font-size:22px}
+.joy-hint{position:absolute;bottom:20px;left:16px;color:#ffffff66;font-size:10px;z-index:6}
+.modal{position:absolute;inset:0;z-index:40;background:#080510c9;display:grid;place-items:center;padding:20px}
+.modal-card{width:min(380px,100%);background:linear-gradient(145deg,#30204d,#150e25);border:1px solid #d3a9ff66;border-radius:24px;padding:26px;text-align:center;box-shadow:0 25px 80px #000a}
+.modal-card h2{font:26px 'Russo One';margin:10px 0}
+.modal-card p{color:#c3b4d8;font-size:12px}
+.modal-reward{font:19px 'Russo One';color:#ffdc76;margin:16px}
+#drop-box{font-size:86px;cursor:pointer;animation:bounce 1.1s ease-in-out infinite;margin:8px 0}
+@keyframes bounce{50%{transform:translateY(-14px) scale(1.05)}}
+#drop-reward{font:22px 'Russo One';color:#ffdc76;margin:12px;min-height:30px}
+#toast{position:absolute;z-index:60;bottom:20px;left:50%;transform:translate(-50%,20px);background:#28183f;border:1px solid #c69aff66;border-radius:12px;padding:11px 18px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:88%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){
+.menu-cols{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;gap:6px;padding:4px 8px}
+.side{flex-direction:row;flex-wrap:wrap;justify-content:center}
+.nav-btn{width:auto;padding:9px 10px;font-size:11px}
+.hero-art{height:min(48%,300px);bottom:56px}
+.quests-card{display:none}
 }
 </style>
 </head>
 <body><div id="app">
+
 <section id="screen-load"><div class="load-inner"><div class="crest">⚔️</div><div class="logo">RUMBLE<br><span>REVOLUTION</span></div><div class="load-sub">THE ARENA IS CALLING</div><div class="load-track"><div class="load-fill" id="load-fill"></div></div></div></section>
-<section id="screen-login" class="screen hidden"><div class="auth-card"><div class="crest">⚔️</div><h1>ВОЙДИ В АРЕНУ</h1><p>Создай свой профиль бойца и начни путь к вершине RUMBLE REVOLUTION.</p><button class="primary wide" id="btn-login">Продолжить с Google</button><button class="ghost wide" id="btn-guest">Играть без входа</button><p>Вход нужен для сохранения прогресса между устройствами.</p></div></section>
-<section id="screen-profile" class="screen hidden"><div class="auth-card"><div class="crest">👑</div><h1>ТВОЙ ПСЕВДОНИМ</h1><p>Как тебя будут звать на арене?</p><input id="nickname" class="field" maxlength="18" placeholder="Введи никнейм"><button id="btn-save" class="primary wide">СОХРАНИТЬ И ВОЙТИ</button></div></section>
+
+<section id="screen-login" class="screen hidden"><div style="display:grid;place-items:center;padding:20px;height:100%"><div class="modal-card"><div class="crest" style="margin:0 auto 18px">⚔️</div><h2>ВОЙДИ В АРЕНУ</h2><p>Создай профиль бойца и начни путь к вершине.</p><button class="primary wide" id="btn-login">Продолжить с Google</button><button class="ghost wide" id="btn-guest" style="margin-top:9px">Играть без входа</button></div></div></section>
+
+<section id="screen-profile" class="screen hidden"><div style="display:grid;place-items:center;padding:20px;height:100%"><div class="modal-card"><h2>ТВОЙ ПСЕВДОНИМ</h2><p>Как тебя будут звать на арене?</p><input id="nickname" class="ghost wide" maxlength="18" placeholder="Введи никнейм" style="color:#fff;margin:10px 0"><button id="btn-save" class="primary wide">СОХРАНИТЬ И ВОЙТИ</button></div></div></section>
+
 <section id="screen-menu" class="screen hidden">
 <header class="topbar">
-  <div class="player-card" style="background:linear-gradient(110deg,#1b0435,#3b0b70);border:2px solid #a94cff;border-radius:17px;padding:6px 13px 6px 6px;min-width:0;box-shadow:0 5px 0 #10001e">
-    <div class="player-avatar">👑</div>
-    <div><div class="player-name" id="hud-name">Игрок</div><div class="player-id" id="hud-id">БОЕЦ • УРОВЕНЬ 1</div></div>
-    <div style="margin-left:10px;display:flex;align-items:center;gap:7px"><b style="font:22px 'Russo One';color:#ffe06a">12</b><div style="width:clamp(55px,9vw,125px)"><div class="level-line"><i></i></div><small style="font-size:9px;color:#e5d2ff">840 / 1200 XP</small></div></div>
+  <div class="player-card">
+    <div class="player-avatar" id="hud-avatar">👑</div>
+    <div style="min-width:0"><div class="player-name" id="hud-name">Игрок</div><div class="player-id" id="hud-id">БОЕЦ • УРОВЕНЬ 1</div><div class="level-line"><i id="hud-xp-bar"></i></div></div>
   </div>
   <div class="resources">
-    <div class="resource"><b>🪙</b><span id="hud-coins">0</span><span style="color:#6eff42;font-size:18px">＋</span></div>
-    <div class="resource"><b>💎</b><span id="hud-gems">0</span><span style="color:#6eff42;font-size:18px">＋</span></div>
-    <div class="resource" style="display:none"><b>🏆</b><span id="hud-trophies">0</span></div>
-    <button class="ghost" id="btn-settings" aria-label="Настройки" style="font-size:22px;padding:5px 12px">⚙</button>
-    <div class="avatar" id="hud-avatar">👑</div>
+    <div class="pill">🏆 <b id="hud-trophies">0</b></div>
+    <div class="pill">🪙 <b id="hud-coins">0</b></div>
+    <div class="pill">💎 <b id="hud-gems">0</b></div>
+    <button class="gear" id="btn-settings">⚙</button>
   </div>
 </header>
-<div class="menu-layout">
-  <aside class="side-panel left-panel">
-    <div class="panel player-box">
-      <div class="section-label">ПРОФИЛЬ БОЙЦА</div>
-      <div class="player-card"><div class="player-avatar">👑</div><div><div class="player-name" id="menu-player-name">Игрок</div><div class="player-id" id="menu-player-id">ID: —</div></div></div>
-      <div class="level-line"><i></i></div>
+<div class="menu-wrap"><div class="menu-cols">
+  <div class="side">
+    <button class="nav-btn" data-page="shop"><span class="ic">🏪</span><span>МАГАЗИН</span></button>
+    <button class="nav-btn" data-page="brawlers"><span class="ic">🃏</span><span>БОЙЦЫ</span></button>
+    <button class="nav-btn" data-page="road"><span class="ic">🛤️</span><span>ТРОФЕЙНАЯ<br>ДОРОГА</span></button>
+    <button class="nav-btn" data-page="quests"><span class="ic">📋</span><span>КВЕСТЫ</span></button>
+  </div>
+  <div class="hero-stage">
+    <button class="drop-btn" id="btn-drop">⭐ Звёздная капля <span class="cnt" id="drop-count">0</span><em id="drop-alert" class="hidden">!</em></button>
+    <div class="ring"></div>
+    <div class="hero-art"><img src="nex.png" alt="NEX" onerror="this.style.display='none';this.parentNode.classList.add('hero-fallback');this.parentNode.textContent='🦸🏻‍♂️'"></div>
+    <div class="hero-title"><h2>NEX</h2><p>ПЕРВЫЙ СТРАЖ • ЭПИЧЕСКИЙ</p></div>
+    <button class="play-btn" id="btn-play">ИГРАТЬ</button>
+  </div>
+  <div class="side">
+    <div class="quests-card">
+      <div class="q-row"><span>🛡️</span><div style="flex:1"><b>СЕЗОН 1: ПУТЬ ЧЕМПИОНА</b><small><span id="season-count">0</span> / 500 🏅</small><div class="mini-progress"><i id="season-bar" style="width:0%"></i></div></div></div>
+      <div class="q-row"><span>📋</span><div style="flex:1"><b>ЗАДАНИЯ</b><small id="menu-quest-line">Выполнено: 0 / 3</small></div></div>
     </div>
-    <div class="panel nav-group">
-      <button class="nav-btn" data-page="shop"><span class="nav-icon">🏪</span><span>МАГАЗИН</span></button>
-      <button class="nav-btn" data-page="fighters"><span class="nav-icon">🃏</span><span>БОЙЦЫ</span></button><button class="nav-btn" data-page="quests"><span class="nav-icon">📋</span><span>КВЕСТЫ</span></button>
-      <button class="nav-btn" data-page="rating"><span class="nav-icon">🏆</span><span>РЕЙТИНГ</span></button>
-      <button class="nav-btn" data-page="profile"><span class="nav-icon">👤</span><span>ПРОФИЛЬ</span></button>
+    <button class="nav-btn" data-page="profile"><span class="ic">👤</span><span>ПРОФИЛЬ</span></button>
+  </div>
+</div></div>
+</section>
+
+<section id="screen-battle" class="screen hidden">
+  <div class="battle-top">
+    <button class="ghost" id="btn-leave">← В МЕНЮ</button>
+    <div class="battle-timer" id="battle-timer">01:15</div>
+    <div class="pill">🏆 <b id="battle-trophies">0</b></div>
+  </div>
+  <canvas id="battle-canvas"></canvas>
+  <div class="battle-hud">
+    <button class="skl-btn" id="btn-dash">➤</button>
+    <button class="atk-btn" id="btn-attack">АТАКА</button>
+  </div>
+  <div class="joy-hint">ДЕРЖИ И ТЯНИ В ЛЮБОМ МЕСТЕ ПОЛЯ — ДВИЖЕНИЕ • ПРОБЕЛ — АТАКА</div>
+</section>
+
+<section id="screen-page" class="screen hidden">
+  <header class="topbar">
+    <div style="font:19px 'Russo One'">RUMBLE <span style="color:var(--gold)">REVOLUTION</span></div>
+    <div class="resources">
+      <div class="pill">🏆 <b id="page-trophies">0</b></div>
+      <div class="pill">🪙 <b id="page-coins">0</b></div>
+      <div class="pill">💎 <b id="page-gems">0</b></div>
+      <button class="gear" id="btn-back">←</button>
     </div>
-    <div class="panel"><div class="section-label">СЕЗОН 1</div><b style="font:17px 'Russo One'">Путь чемпиона</b><p style="color:var(--muted);font-size:10px">Твои трофеи и сезонный прогресс.</p><div class="progress"><i id="season-progress"></i></div><small style="color:#ffdc62;font-size:10px"><span id="season-trophy-count">0</span> / 500 🏅</small></div>
-  </aside>
-  <main id="main-content">
-    <div class="hero-stage">
-      <div class="hero-badge">✦ RUMBLE REVOLUTION ✦</div>
-      <svg class="castle-backdrop" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.92">
-        <defs><linearGradient id="rrtower" x2="0" y2="1"><stop stop-color="#b35aff"/><stop offset="1" stop-color="#371064"/></linearGradient></defs>
-        <g fill="url(#rrtower)" stroke="#d28aff" stroke-width="5">
-          <path d="M25 350h160v310H25zM5 350l100-145 100 145z"/><path d="M245 260h120v380H245zM225 260l80-115 80 115z"/>
-          <path d="M650 250h125v390H650zM630 250l82-125 82 125z"/><path d="M820 340h155v320H820zM800 340l98-145 98 145z"/>
-          <path d="M420 190h160v380H420zM400 190l100-140 100 140z"/>
-        </g>
-        <g fill="#27064c"><path d="M75 460h55v200H75zM275 390h55v250h-55zM690 390h55v250h-55zM865 455h55v205h-55zM470 330h60v240h-60z"/></g>
-        <g fill="#ffd34c"><path d="M75 305l30-40 30 40zM270 220l35-45 35 45zM675 210l38-48 38 48zM865 295l32-42 32 42zM460 145l40-55 40 55z"/></g>
-        <g fill="#ffe16b"><path d="M93 390h22v48H93zM292 300h18v42h-18zM705 300h18v42h-18zM882 385h22v48h-22zM488 250h24v55h-24z"/></g>
-        <path d="M0 640Q220 570 420 660T790 640T1000 620V800H0Z" fill="#26054b" opacity=".8"/>
-      </svg>
-      <div class="arena-ring"></div><div class="arena-floor"></div>
-      <canvas id="hero3d"></canvas><div class="hero-fallback" id="hero-fallback">🦸🏻‍♂️</div>
-      <div class="hero-title"><h2>NEX</h2><p>ПЕРВЫЙ СТРАЖ • ЭПИЧЕСКИЙ</p></div>
-      <div class="hero-actions"><button class="primary" id="btn-play">ИГРАТЬ</button><button class="ghost" id="btn-quick-fighters">БОЙЦЫ</button></div>
-    </div>
-    <div class="bottom-hint">ПЕРЕТАСКИВАЙ БОЙЦА, ЧТОБЫ ОСМОТРЕТЬ ЕГО СО ВСЕХ СТОРОН</div>
-  </main>
-  <aside class="side-panel right-panel">
-    <div class="panel right-card">
-      <div class="quest"><div class="quest-icon">🛡️</div><div><b>БОЕВОЙ ПРОПУСК</b><small>75 / 100　✦ 13</small><div class="progress"><i style="width:75%"></i></div></div></div>
-      <div class="quest"><div class="quest-icon">🎁</div><div><b>БЕСПЛАТНЫЙ СУНДУК</b><small>Доступна награда</small></div></div>
-      <button class="gold-btn wide" id="btn-daily">ЗАБРАТЬ СУНДУК</button>
-      <div class="quest"><div class="quest-icon">📋</div><div><b>ЕЖЕДНЕВНЫЕ ЗАДАНИЯ</b><small>Выполнено: 0 / 3</small><div class="progress"><i style="width:0%" id="quest-progress"></i></div></div></div>
-      <div class="quest"><div class="quest-icon">🔥</div><div><b>ОСОБОЕ СОБЫТИЕ</b><small>Арена зовёт тебя!</small></div></div>
-    </div>
-    <div class="panel"><div class="section-label">НОВОСТИ АРЕНЫ</div><b style="font-size:12px">НОВАЯ ЭРА НАЧИНАЕТСЯ!</b><p style="font-size:10px;color:var(--muted);line-height:1.6">Собирай команду, побеждай и стань легендой RUMBLE REVOLUTION.</p></div>
-  </aside>
-</div></section>
-<section id="screen-battle" class="screen hidden"><div class="battle-top"><button class="ghost" id="btn-leave">← В МЕНЮ</button><div class="battle-timer" id="battle-timer">01:00</div><div class="resource">🏆 <span id="battle-trophies">0</span></div></div><div class="battle-hp"><label>ТВОЁ ЗДОРОВЬЕ</label><div class="hp-bar"><i id="player-hp-bar"></i></div></div><div class="battle-arena"><div class="arena-center">ЯДРО АРЕНЫ</div><div class="fighter you" id="player-fighter">🦸🏻‍♂️<div class="hp-wrap"><div class="fighter-name" id="player-fighter-name">NEX</div><div class="hp-bar"><i id="player-fighter-hp"></i></div></div></div><div class="fighter enemy" id="enemy-fighter">🤖<div class="hp-wrap"><div class="fighter-name" id="enemy-name">БОТ</div><div class="hp-bar"><i id="enemy-fighter-hp"></i></div></div></div></div><div class="battle-hud"><button class="skill-btn" id="btn-skill" title="Способность">✦</button><button class="attack-btn" id="btn-attack">АТАКА</button><button class="skill-btn" id="btn-dash" title="Рывок">➤</button></div></section>
-<section id="screen-page" class="screen hidden"><header class="topbar"><div class="mini-logo">RUMBLE <span>REVOLUTION</span></div><div class="resources"><div class="resource">◈ <span id="page-coins">0</span></div><div class="resource">✦ <span id="page-gems">0</span></div><button class="ghost" id="btn-back">← НАЗАД</button></div></header><main class="subscreen" id="page-content"></main></section>
-<div class="modal hidden" id="result-modal"><div class="modal-card"><div style="font-size:52px" id="result-emoji">🏆</div><h2 id="result-title">ПОБЕДА!</h2><p id="result-desc">Отличный бой, чемпион!</p><div class="modal-reward" id="result-reward">+5 🏆 &nbsp; +10 ◈</div><button class="primary wide" id="btn-result-ok">ПРОДОЛЖИТЬ</button></div></div>
-<div class="modal hidden" id="dev-modal"><div class="modal-card"><h2>ПАНЕЛЬ РАЗРАБОТЧИКА</h2><p>Локальные инструменты тестирования. Не является защищённой серверной админ-панелью.</p><input class="field" id="dev-coins" type="number" placeholder="Добавить монеты"><input class="field" id="dev-gems" type="number" placeholder="Добавить кристаллы"><button class="primary wide" id="dev-apply">ПРИМЕНИТЬ К ПРОФИЛЮ</button><button class="ghost wide" id="dev-close">ЗАКРЫТЬ</button></div></div>
+  </header>
+  <main class="subscreen" id="page-content"></main>
+</section>
+
+<div class="modal hidden" id="result-modal"><div class="modal-card"><div style="font-size:50px" id="result-emoji">🏆</div><h2 id="result-title">ПОБЕДА!</h2><p id="result-desc">Отличный бой, чемпион!</p><div class="modal-reward" id="result-reward">+8 🏆</div><button class="primary wide" id="btn-result-ok">ПРОДОЛЖИТЬ</button></div></div>
+<div class="modal hidden" id="drop-modal"><div class="modal-card"><h2>ЗВЁЗДНАЯ КАПЛЯ</h2><div id="drop-box">⭐</div><div id="drop-reward">Нажми на каплю!</div><button class="primary wide" id="btn-drop-collect" disabled>ЗАБРАТЬ</button><button class="ghost wide" id="btn-drop-close" style="margin-top:8px">ЗАКРЫТЬ</button></div></div>
+<div class="modal hidden" id="dev-modal"><div class="modal-card"><h2>ПАНЕЛЬ РАЗРАБОТЧИКА</h2><input class="ghost wide" id="dev-coins" type="number" placeholder="Монеты" style="color:#fff;margin:6px 0"><input class="ghost wide" id="dev-gems" type="number" placeholder="Кристаллы" style="color:#fff;margin:6px 0"><input class="ghost wide" id="dev-pp" type="number" placeholder="Очки силы" style="color:#fff;margin:6px 0"><button class="primary wide" id="dev-apply">ПРИМЕНИТЬ</button><button class="ghost wide" id="dev-close" style="margin-top:8px">ЗАКРЫТЬ</button></div></div>
 <div id="toast"></div></div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"></script>
+
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const firebaseConfig={apiKey:"AIzaSyDcSFZG6WCU28ajq6HLf7jyC4VmhVd_Q3c",authDomain:"rumble-revolution.firebaseapp.com",projectId:"rumble-revolution",storageBucket:"rumble-revolution.firebasestorage.app",messagingSenderId:"741505705436",appId:"1:741505705436:web:5884bf2bc8ab28f65edb19"};
-let auth=null,db=null,me={uid:null,nickname:'Игрок',coins:0,gems:0,level:1,trophies:0},guest=false;
+let auth=null,db=null,guest=false;
+let me={uid:null,nickname:'Игрок',coins:0,gems:0,pp:0,trophies:0,xp:0,nexLevel:1,road:[],drops:0,quest:{day:'',fights:0,wins:0,shop:0}};
 try{if(window.firebase){firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore()}}catch(e){console.warn('Firebase init:',e)}
 const screens=['screen-load','screen-login','screen-profile','screen-menu','screen-battle','screen-page'];
 function show(id){screens.forEach(s=>$(s).classList.toggle('hidden',s!==id))}
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2500)}
+function vib(ms){try{if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
+function beep(f,d){try{window.AC=window.AC||new (window.AudioContext||window.webkitAudioContext)();const c=window.AC,o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='sine';g.gain.value=.05;o.connect(g);g.connect(c.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.stop(c.currentTime+d)}catch(e){}}
 function shortId(uid){return uid?'#'+uid.slice(0,2).toUpperCase()+'-'+uid.slice(-6).toUpperCase():'#GUEST'}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function questCheck(){
+ const today=new Date().toISOString().slice(0,10);
+ if(me.quest.day!==today)me.quest={day:today,fights:0,wins:0,shop:0};
+}
+function questAdd(key){
+ questCheck();
+ const max={fights:3,wins:2,shop:1}[key];
+ if(me.quest[key]<max)me.quest[key]++;
+}
+function questDone(){questCheck();return (me.quest.fights>=3?1:0)+(me.quest.wins>=2?1:0)+(me.quest.shop>=1?1:0)}
 function updateHUD(){
- const set=(id,value)=>{const el=$(id);if(el)el.textContent=value};
+ const set=(id,v)=>{const el=$(id);if(el)el.textContent=v};
+ set('hud-trophies',me.trophies);set('page-trophies',me.trophies);
  set('hud-coins',me.coins);set('page-coins',me.coins);
  set('hud-gems',me.gems);set('page-gems',me.gems);
- set('hud-trophies',me.trophies);
- set('season-trophy-count',me.trophies);
+ set('drop-count',me.drops);
+ $('drop-alert').classList.toggle('hidden',me.drops<=0);
  set('hud-name',me.nickname);
- set('hud-id','БОЕЦ '+shortId(me.uid)+' • УРОВЕНЬ '+me.level);
- set('menu-player-name',me.nickname);
- set('menu-player-id','ID: '+shortId(me.uid));
- const progress=$('season-progress');
- if(progress)progress.style.width=Math.min(100,me.trophies/10*100)+'%';
- const trophyProgress=$('trophy-progress');
- if(trophyProgress)trophyProgress.style.width=Math.min(100,me.trophies*10)+'%';
- const coinProgress=$('coin-progress');
- if(coinProgress)coinProgress.style.width=Math.min(100,me.coins)+'%';
+ const lvl=Math.floor(me.xp/100)+1;
+ set('hud-id','БОЕЦ '+shortId(me.uid)+' • УРОВЕНЬ '+lvl);
+ $('hud-xp-bar').style.width=(me.xp%100)+'%';
+ set('season-count',Math.min(500,me.trophies));
+ $('season-bar').style.width=Math.min(100,me.trophies/5)+'%';
+ questCheck();
+ set('menu-quest-line','Выполнено: '+questDone()+' / 3');
 }
-function enterGame(){updateHUD();show('screen-menu');initHero3D()}
-function enterProfile(){show('screen-profile');$('nickname').value=me.nickname||''}
 function withTimeout(p,ms){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))])}
+function enterGame(){updateHUD();show('screen-menu')}
+function enterProfile(){show('screen-profile');$('nickname').value=me.nickname||''}
 async function loadPlayer(user){
- if(!user){me={uid:null,nickname:'Гость',coins:0,gems:0,level:1,trophies:0};guest=true;enterGame();return}
+ if(!user){me.nickname='Гость';guest=true;enterGame();return}
  guest=false;
  try{
   const ref=db.collection('players').doc(user.uid);
   const snap=await withTimeout(ref.get(),6000);
   let data=snap.data();
-  if(!data){data={uid:user.uid,nickname:user.displayName||'Игрок',coins:0,gems:0,level:1,trophies:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()};await withTimeout(ref.set(data),6000)}
-  me={uid:user.uid,nickname:data.nickname||user.displayName||'Игрок',coins:Number(data.coins)||0,gems:Number(data.gems)||0,level:Number(data.level)||1,trophies:Number(data.trophies)||0};
+  if(!data){data={uid:user.uid,nickname:user.displayName||'Игрок',coins:0,gems:0,pp:0,trophies:0,xp:0,nexLevel:1,road:[],drops:0,quest:{day:new Date().toISOString().slice(0,10),fights:0,wins:0,shop:0},createdAt:firebase.firestore.FieldValue.serverTimestamp()};await withTimeout(ref.set(data),6000)}
+  me=Object.assign(me,{uid:user.uid,nickname:data.nickname||user.displayName||'Игрок',coins:Number(data.coins)||0,gems:Number(data.gems)||0,pp:Number(data.pp)||0,trophies:Number(data.trophies)||0,xp:Number(data.xp)||0,nexLevel:Number(data.nexLevel)||1,road:Array.isArray(data.road)?data.road:[],drops:Number(data.drops)||0,quest:data.quest&&typeof data.quest==='object'?data.quest:{day:'',fights:0,wins:0,shop:0}});
+  questCheck();
   if(!data.nickname)enterProfile();else enterGame()
  }catch(e){
   console.warn('loadPlayer:',e);
-  me={uid:user.uid,nickname:user.displayName||'Игрок',coins:0,gems:0,level:1,trophies:0};
-  enterGame()
+  me.uid=user.uid;me.nickname=user.displayName||'Игрок';enterGame()
  }
 }
-if(auth){auth.onAuthStateChanged(loadPlayer)}
-else{setTimeout(()=>{me={uid:null,nickname:'Гость',coins:0,gems:0,level:1,trophies:0};enterGame()},700)}
+if(auth)auth.onAuthStateChanged(loadPlayer);
+else setTimeout(()=>{me.nickname='Гость';guest=true;enterGame()},700);
 $('btn-login').onclick=()=>{
  if(!auth){toast('Firebase недоступен. Проверь подключение');return}
  $('btn-login').disabled=true;
  auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>toast('Ошибка входа: '+e.code)).finally(()=>$('btn-login').disabled=false)
 };
-$('btn-guest').onclick=()=>{guest=true;me={uid:null,nickname:'Гость',coins:0,gems:0,level:1,trophies:0};enterProfile()};
+$('btn-guest').onclick=()=>{guest=true;me.nickname='Гость';enterProfile()};
 $('btn-save').onclick=async()=>{
  const name=$('nickname').value.trim();
  if(name.length<2){toast('Ник должен быть не короче 2 символов');return}
  if(auth&&auth.currentUser){
   $('btn-save').disabled=true;
-  try{await db.collection('players').doc(auth.currentUser.uid).update({nickname:name})}
+  try{await withTimeout(db.collection('players').doc(auth.currentUser.uid).update({nickname:name}),6000)}
   catch(e){
-   try{await db.collection('players').doc(auth.currentUser.uid).set({uid:auth.currentUser.uid,nickname:name,coins:me.coins,gems:me.gems,level:me.level,trophies:me.trophies,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(err){toast('Не удалось сохранить ник');$('btn-save').disabled=false;return}
+   try{await withTimeout(db.collection('players').doc(auth.currentUser.uid).set({uid:auth.currentUser.uid,nickname:name,coins:0,gems:0,pp:0,trophies:0,xp:0,nexLevel:1,road:[],drops:0,quest:me.quest,createdAt:firebase.firestore.FieldValue.serverTimestamp()}),6000)}
+   catch(err){toast('Не удалось сохранить ник');$('btn-save').disabled=false;return}
   }
   $('btn-save').disabled=false
  }
  me.nickname=name;enterGame()
 };
-
-let heroRenderer=null,heroScene=null,heroCamera=null,heroModel=null,heroDrag=false,lastX=0;
-function initHero3D(){
- if(!window.THREE)return;
- const canvas=$('hero3d');if(!canvas||canvas.dataset.ready)return;canvas.dataset.ready='1';
- try{
-  const T=THREE;heroScene=new T.Scene();heroCamera=new T.PerspectiveCamera(32,1,.1,100);heroCamera.position.set(0,2.0,8.5);
-  heroRenderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});heroRenderer.setPixelRatio(Math.min(devicePixelRatio,2));heroRenderer.outputColorSpace=T.SRGBColorSpace;heroRenderer.toneMapping=T.ACESFilmicToneMapping;heroRenderer.toneMappingExposure=1.12;
-  heroScene.add(new T.HemisphereLight(0xe8d8ff,0x281044,2.1));
-  const key=new T.DirectionalLight(0xffe6c1,3.3);key.position.set(-4,7,6);key.castShadow=true;heroScene.add(key);
-  const rim=new T.PointLight(0xb65aff,30,13);rim.position.set(3,3,-2);heroScene.add(rim);
-  const warm=new T.PointLight(0xffbb39,18,10);warm.position.set(-3,1,3);heroScene.add(warm);
-  heroModel=new T.Group();heroScene.add(heroModel);
-  const mat=(c,metal=0,rough=.4)=>new T.MeshStandardMaterial({color:c,metalness:metal,roughness:rough});
-  const skin=mat(0xf4c0a2,0,.5),hair=mat(0xf6e5ff,.05,.35),hairShade=mat(0xd7a9ef,.08,.42),dark=mat(0x21112f,.1,.48),purple=mat(0x6412b6,.28,.3),purpleHi=mat(0x9a3df0,.2,.3),gold=mat(0xffc331,.75,.22),goldLite=mat(0xffe77a,.65,.2),white=mat(0xffffff,.05,.25),eye=mat(0x21132b,.1,.25);
-  function ball(parent,x,y,z,sx,sy,sz,m){const o=new T.Mesh(new T.SphereGeometry(1,28,20),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-  function box(parent,x,y,z,sx,sy,sz,m,r=.08){const o=new T.Mesh(new T.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-  function limb(parent,a,b,r,m){const A=new T.Vector3(...a),B=new T.Vector3(...b),d=new T.Vector3().subVectors(B,A);const o=new T.Mesh(new T.CapsuleGeometry(r,Math.max(.05,d.length()-r*2),5,14),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());o.castShadow=true;parent.add(o);ball(parent,...a,r,r,r,m);ball(parent,...b,r*.94,r*.94,r*.94,m);return o}
-  limb(heroModel,[-.38,1.45,0],[-.58,.72,.03],.24,dark);limb(heroModel,[.38,1.45,0],[.57,.72,.03],.24,dark);
-  ball(heroModel,-.58,.25,.16,.43,.22,.58,purple);ball(heroModel,.62,.25,.16,.43,.22,.58,purple);
-  box(heroModel,-.58,.43,.47,.52,.09,.08,gold,.04);box(heroModel,.62,.43,.47,.52,.09,.08,gold,.04);
-  ball(heroModel,-.58,.2,.61,.17,.08,.07,goldLite);ball(heroModel,.62,.2,.61,.17,.08,.07,goldLite);
-  ball(heroModel,0,2.12,0,.78,.96,.48,purple);
-  box(heroModel,0,2.15,.22,1.25,1.18,.48,purple,.2);
-  box(heroModel,0,1.56,.18,.91,.2,.48,dark,.06);
-  const collarL=box(heroModel,-.29,2.54,.48,.25,.72,.09,gold,.05);collarL.rotation.z=-.34;
-  const collarR=box(heroModel,.29,2.54,.48,.25,.72,.09,gold,.05);collarR.rotation.z=.34;
-  box(heroModel,0,2.46,.53,.2,.58,.08,dark,.03);
-  const chest=new T.Group();chest.position.set(-.42,2.3,.51);heroModel.add(chest);
-  const crest=new T.Mesh(new T.CylinderGeometry(.16,.18,.07,6),gold);crest.rotation.z=Math.PI/2;chest.add(crest);
-  const star=new T.Mesh(new T.OctahedronGeometry(.11),goldLite);star.position.z=.06;chest.add(star);
-  box(heroModel,0,1.62,.49,.65,.13,.09,gold,.03);
-  const armL=new T.Group();armL.position.set(-.63,2.48,0);heroModel.add(armL);
-  limb(armL,[0,0,0],[-.35,-.35,.04],.23,purple);limb(armL,[-.35,-.35,.04],[-.42,-.75,.34],.19,purpleHi);
-  ball(armL,-.42,-.78,.42,.24,.21,.23,skin);
-  const armR=new T.Group();armR.position.set(.62,2.5,0);heroModel.add(armR);
-  limb(armR,[0,0,0],[.34,-.22,.14],.24,purple);limb(armR,[.34,-.22,.14],[.57,-.44,.48],.2,purpleHi);
-  ball(armR,.61,-.43,.57,.31,.3,.28,dark);
-  // Голова и фирменный образ NEX
-  ball(heroModel,0,3.18,.08,.68,.78,.52,skin);
-  ball(heroModel,0,3.48,-.02,.73,.53,.52,hair);
-  ball(heroModel,-.42,3.3,.25,.3,.43,.28,hairShade);
-  ball(heroModel,.42,3.3,.25,.3,.43,.28,hairShade);
-  ball(heroModel,0,3.78,.02,.67,.23,.5,hair);
-  const fringe=ball(heroModel,-.15,3.58,.42,.45,.25,.19,hair);fringe.rotation.z=-.2;
-  ball(heroModel,.3,3.62,.39,.3,.2,.16,hairShade);
-  // Уши и золотые наушники
-  ball(heroModel,-.68,3.16,.06,.17,.25,.18,skin);ball(heroModel,.68,3.16,.06,.17,.25,.18,skin);
-  ball(heroModel,-.72,3.15,.12,.19,.28,.19,gold);ball(heroModel,.72,3.15,.12,.19,.28,.19,gold);
-  ball(heroModel,-.73,3.15,.23,.1,.15,.07,purple);ball(heroModel,.73,3.15,.23,.1,.15,.07,purple);
-  // Глаза
-  ball(heroModel,-.25,3.2,.53,.095,.075,.035,white);
-  ball(heroModel,.25,3.2,.53,.095,.075,.035,white);
-  ball(heroModel,-.23,3.2,.565,.043,.058,.02,eye);
-  ball(heroModel,.27,3.2,.565,.043,.058,.02,eye);
-  ball(heroModel,-.25,3.23,.584,.018,.02,.009,white);
-  ball(heroModel,.25,3.23,.584,.018,.02,.009,white);
-  // Брови, нос и улыбка
-  const brow1=box(heroModel,-.25,3.34,.53,.22,.055,.05,hairShade);brow1.rotation.z=.13;
-  const brow2=box(heroModel,.25,3.34,.53,.22,.055,.05,hairShade);brow2.rotation.z=-.13;
-  ball(heroModel,0,3.04,.59,.07,.09,.07,skin);
-  const mouth=ball(heroModel,0,2.91,.56,.19,.055,.035,mat(0x7d293d));
-  box(heroModel,0,2.94,.595,.17,.025,.02,white,.01);
-  // Корона
-  const crownBase=box(heroModel,0,3.85,.04,.68,.11,.47,gold,.04);
-  for(let i=0;i<5;i++){
-   const spike=new T.Mesh(new T.ConeGeometry(.105,.32,4),goldLite);
-   spike.position.set(-.27+i*.135,4.05,.04);spike.rotation.z=(i-2)*-.13;heroModel.add(spike)
-  }
-  ball(heroModel,0,3.89,.3,.1,.1,.06,white);
-  // Плащ
-  const cape=new T.Mesh(new T.ConeGeometry(.85,1.7,4,1,true),purple);cape.position.set(0,1.9,-.42);cape.rotation.x=Math.PI;cape.rotation.z=Math.PI;heroModel.add(cape);
-  // Светящийся знак на поясе
-  ball(heroModel,0,1.55,.55,.13,.13,.07,goldLite);
-  heroModel.position.y=-.1;
-  let blink=0,blinkAt=performance.now()+3500;
-  function resizeHero(){
-   const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-   heroRenderer.setSize(w,h,false);heroCamera.aspect=w/h;heroCamera.updateProjectionMatrix()
-  }
-  resizeHero();new ResizeObserver(resizeHero).observe(canvas);
-  canvas.addEventListener('pointerdown',e=>{heroDrag=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId)});
-  canvas.addEventListener('pointermove',e=>{if(!heroDrag)return;heroModel.rotation.y+=(e.clientX-lastX)*.012;lastX=e.clientX});
-  canvas.addEventListener('pointerup',()=>heroDrag=false);canvas.addEventListener('pointercancel',()=>heroDrag=false);
-  function animateHero(now){
-   if(!heroRenderer)return;requestAnimationFrame(animateHero);
-   const t=now*.001;
-   if(!heroDrag){heroModel.rotation.y=Math.sin(t*.3)*.14;heroModel.position.y=-.1+Math.sin(t*1.6)*.045}
-   armL.rotation.z=Math.sin(t*1.1)*.035;
-   armR.rotation.z=Math.sin(t*1.1+.8)*.04;
-   if(now>blinkAt){blink=1;blinkAt=now+3500+Math.random()*3500}
-   if(blink>0){blink=Math.max(0,blink-.12)}
-   heroRenderer.render(heroScene,heroCamera)
-  }
-  requestAnimationFrame(animateHero);
-  $('hero-fallback').style.display='none'
- }catch(e){console.warn('3D NEX error',e);$('hero-fallback').style.display='block'}
+async function saveProfile(){
+ if(!db||!me.uid||guest)return;
+ try{await db.collection('players').doc(me.uid).set({nickname:me.nickname,coins:me.coins,gems:me.gems,pp:me.pp,trophies:me.trophies,xp:me.xp,nexLevel:me.nexLevel,road:me.road,drops:me.drops,quest:me.quest},{merge:true})}
+ catch(e){console.warn('Profile save failed',e)}
 }
 
-const pages={
- fighters:()=>`<div class="subhead"><div><h1>БОЙЦЫ</h1><p>Выбери своего чемпиона.</p></div><span class="resource">1 / 12</span></div><div class="cards"><article class="item-card"><span class="tag">ЭПИЧЕСКИЙ</span><div class="item-art">🦸🏻‍♂️</div><h3>NEX</h3><p>Первый страж арены. Сила, скорость и точность.</p><button class="gold-btn" onclick="selectFighter('NEX')">ВЫБРАН</button></article><article class="item-card"><div class="item-art">🔒</div><h3>СКОРО</h3><p>Новые бойцы появятся в следующих обновлениях.</p><button class="ghost" disabled>ЗАКРЫТО</button></article><article class="item-card"><div class="item-art">🔒</div><h3>СКОРО</h3><p>Новые герои уже готовятся к выходу.</p><button class="ghost" disabled>ЗАКРЫТО</button></article></div>`,
- shop:()=>`<div class="subhead"><div><h1>МАГАЗИН</h1><p>Предметы и награды арены.</p></div></div><div class="cards"><article class="item-card"><span class="tag">БЕСПЛАТНО</span><div class="item-art">🎁</div><h3>МАЛЫЙ СУНДУК</h3><p>Небольшая награда для начинающего бойца.</p><button class="gold-btn" onclick="claimShopChest()">ЗАБРАТЬ</button></article><article class="item-card"><div class="item-art">🪙</div><h3>МОНЕТЫ</h3><p>Монеты пригодятся для будущих покупок.</p><button class="ghost" disabled>СКОРО</button></article><article class="item-card"><div class="item-art">💎</div><h3>КРИСТАЛЛЫ</h3><p>Премиальная валюта арены.</p><button class="ghost" disabled>СКОРО</button></article></div>`,
- modes:()=>`<div class="subhead"><div><h1>РЕЖИМЫ</h1><p>Выбери испытание.</p></div></div><div class="cards"><article class="item-card mode-card"><div class="item-art">⚔️</div><h3>ТРЕНИРОВКА</h3><p>Проверь свои навыки в бою против тренировочного соперника.</p><button class="primary" onclick="startBattle()">НАЧАТЬ БОЙ</button></article><article class="item-card mode-card"><div class="item-art">🔒</div><h3>КОМАНДНЫЙ БОЙ</h3><p>Командные сражения появятся в будущем.</p><button class="ghost" disabled>СКОРО</button></article><article class="item-card mode-card"><div class="item-art">🔒</div><h3>ЗАХВАТ ЯДРА</h3><p>Новый режим находится в разработке.</p><button class="ghost" disabled>СКОРО</button></article></div>`,
- quests:()=>`<div class="subhead"><div><h1>ЗАДАНИЯ</h1><p>Выполняй задания и получай награды.</p></div></div><div class="cards"><article class="item-card"><div class="item-art">⚔️</div><h3>ПЕРВЫЙ БОЙ</h3><p>Сыграй тренировочный матч.</p><div class="progress"><i id="quest-first-progress" style="width:${battles>0?100:0}%"></i></div><button class="gold-btn" onclick="startBattle()">В БОЙ</button></article><article class="item-card"><div class="item-art">🏆</div><h3>ПУТЬ ЧЕМПИОНА</h3><p>Набери 10 трофеев.</p><div class="progress"><i style="width:${Math.min(100,me.trophies*10)}%"></i></div><p>${me.trophies} / 10 трофеев</p></article><article class="item-card"><div class="item-art">🎁</div><h3>ЕЖЕДНЕВНАЯ НАГРАДА</h3><p>Забери бесплатный сундук.</p><button class="gold-btn" onclick="claimDaily()">ЗАБРАТЬ</button></article></div>`,
- rating:()=>`<div class="subhead"><div><h1>РЕЙТИНГ</h1><p>Твой путь к вершине.</p></div></div><div class="cards"><article class="item-card"><div class="item-art">🏆</div><h3>ТВОИ ТРОФЕИ</h3><p>Текущий результат.</p><div style="font:35px 'Russo One';color:var(--gold)">${me.trophies}</div></article><article class="item-card"><div class="item-art">👑</div><h3>ТВОЁ МЕСТО</h3><p>Таблица лидеров будет подключена отдельно.</p><button class="ghost" disabled>СКОРО</button></article></div>`,
- profile:()=>`<div class="subhead"><div><h1>ПРОФИЛЬ</h1><p>Статистика твоего бойца.</p></div></div><div class="panel" style="margin-bottom:14px"><div class="player-card"><div class="player-avatar">👑</div><div><h2 style="margin:0">${escapeHTML(me.nickname)}</h2><small style="color:var(--muted)">${shortId(me.uid)}</small></div></div></div><div class="profile-grid"><div class="stat"><strong>${me.level}</strong><span>УРОВЕНЬ</span></div><div class="stat"><strong>${me.trophies}</strong><span>ТРОФЕИ</span></div><div class="stat"><strong>${me.coins}</strong><span>МОНЕТЫ</span></div><div class="stat"><strong>${me.gems}</strong><span>КРИСТАЛЛЫ</span></div></div>`
+// ===== ЗВЁЗДНЫЕ КАПЛИ =====
+function openDropModal(){
+ if(me.drops<=0){toast('Капель нет — побеждай на арене!');return}
+ $('drop-reward').textContent='Нажми на каплю!';
+ $('btn-drop-collect').disabled=true;
+ $('drop-box').classList.remove('hidden');
+ show('drop-modal')?0:0;
+ $('drop-modal').classList.remove('hidden');
+ $('drop-modal').dataset.open='1';
+}
+$('btn-drop-close').onclick=()=>{$('drop-modal').classList.add('hidden')};
+$('drop-box').onclick=()=>{
+ if($('drop-modal').dataset.open!=='1')return;
+ $('drop-modal').dataset.open='';
+ me.drops--;
+ const r=Math.random();
+ let txt;
+ if(r<.45){const c=50+Math.floor(Math.random()*5)*50;me.coins+=c;txt='+'+c+' 🪙'}
+ else if(r<.75){const p=5+Math.floor(Math.random()*6)*5;me.pp+=p;txt='+'+p+' ⚡ ОЧКОВ СИЛЫ'}
+ else if(r<.92){const g=1+Math.floor(Math.random()*3);me.gems+=g;txt='+'+g+' 💎'}
+ else{me.coins+=500;me.pp+=30;me.gems+=3;txt='ДЖЕКПОТ! +500 🪙 +30 ⚡ +3 💎'}
+ questAdd('shop');me.xp+=20;
+ $('drop-box').classList.add('hidden');
+ $('drop-reward').textContent=txt;
+ $('btn-drop-collect').disabled=false;
+ beep(880,.15);vib(30);
+ updateHUD();saveProfile();
 };
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('btn-drop-collect').onclick=()=>{$('drop-modal').classList.add('hidden');toast('Награда получена!')};
+
+// ===== СТРАНИЦЫ =====
+const PP=[0,20,30,50,80,130,200,300,430,640];
+const CO=[0,20,35,75,140,290,480,800,1250,1875];
+const ROAD=[{t:10,r:'🪙 100',c:100,g:0,p:0},{t:25,r:'🪙 200 + 💎 3',c:200,g:3,p:0},{t:50,r:'🪙 300 + ⚡ 50',c:300,g:0,p:50},{t:100,r:'💎 10',c:0,g:10,p:0},{t:150,r:'🪙 1000 + ⚡ 100',c:1000,g:0,p:100},{t:250,r:'💎 20 + 🪙 2000',c:2000,g:20,p:0}];
+const MILE={t:10,r:{c:100},t2:25,r2:{c:200,g:3}};
+const pages={
+ shop:()=>{
+  const canStart=me.coins>=0;
+  return '<div class="subhead"><div><h1>МАГАЗИН</h1><p>Награды арены каждый день.</p></div></div><div class="cards">'
+  +'<article class="card"><span class="tag">БЕСПЛАТНО</span><div class="art">🎁</div><h3>СТАРТОВАЯ ПОДАРОК</h3><p>Ежедневный набор монет и звёздная капля.</p><button class="gold-btn" onclick="shopDaily()">ЗАБРАТЬ</button></article>'
+  +'<article class="card"><div class="art">⭐</div><h3>ЗВЁЗДНЫЕ КАПЛИ</h3><p>Капли падают за победы на арене. Открывай на главном экране.</p><button class="ghost" disabled>ЗА ПОБЕДЫ</button></article>'
+  +'<article class="card"><div class="art">🪙</div><h3>МОНЕТЫ</h3><p>Большие пачки монет за кристаллы.</p><button class="ghost" disabled>СКОРО</button></article>'
+  +'<article class="card"><div class="art">💎</div><h3>КРИСТАЛЛЫ</h3><p>Премиальная валюта арены.</p><button class="ghost" disabled>СКОРО</button></article>'
+  +'</div>'
+ },
+ brawlers:()=>{
+  const lvl=me.nexLevel,rank=Math.min(31,1+Math.floor(me.trophies/10));
+  const rankColor=rank>=20?'#ffd700':rank>=10?'#c9d4e4':'#b87333';
+  const hp=100+40*(lvl-1),dmg=26+4*(lvl-1);
+  const maxed=lvl>=11;
+  const needPP=maxed?0:PP[lvl],needC=maxed?0:CO[lvl];
+  const can=me.pp>=needPP&&me.coins>=needC;
+  return '<div class="subhead"><div><h1>БОЙЦЫ</h1><p>Прокачивай своего чемпиона.</p></div></div>'
+  +'<div class="brawler-hero"><div><img src="nex.png" alt="NEX" onerror="this.remove();this.parentNode.insertAdjacentHTML(\'beforeend\',\'<div class=noimg>🦸🏻‍♂️</div>\')"></div>'
+  +'<div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="font:26px \'Russo One\';margin:0 8px 0 0">NEX</h2><span class="rank-badge">🃏 ЭПИЧЕСКИЙ</span><span class="rank-badge" style="border-color:'+rankColor+'">РГН '+rank+'</span></div>'
+  +'<p style="color:var(--muted);font-size:12px;margin:8px 0">Первый страж арены. Сила, скорость и точность.</p>'
+  +'<div class="stat-line"><span>УРОВЕНЬ СИЛЫ</span><b>'+lvl+' / 11</b></div>'
+  +'<div class="stat-line"><span>ЗДОРОВЬЕ</span><b>'+hp+'</b></div>'
+  +'<div class="stat-line"><span>УРОН</span><b>'+dmg+'</b></div>'
+  +'<div class="stat-line"><span>ТРОФЕИ БОЙЦА</span><b>🏆 '+me.trophies+'</b></div>'
+  +(maxed?'<button class="gold-btn wide" style="margin-top:12px" disabled>МАКСИМАЛЬНЫЙ УРОВЕНЬ</button>'
+  :'<div class="pbar"><i style="width:'+Math.min(100,me.pp/needPP*100)+'%"></i></div>'
+  +'<button class="gold-btn wide" style="margin-top:8px" '+(can?'onclick="upgradeNex()"':'disabled')+'>УЛУЧШИТЬ ДО '+lvl+1+' УР • '+needPP+' ⚡ + '+needC+' 🪙</button>')
+  +'</div></div>'
+  +'<div class="cards" style="margin-top:14px">'
+  +'<article class="card"><div class="art">🔒</div><h3>СКОРО</h3><p>Новые бойцы уже в пути.</p><button class="ghost" disabled>ЗАКРЫТО</button></article>'
+  +'<article class="card"><div class="art">🔒</div><h3>СКОРО</h3><p>Каждый сезон — новые стражи.</p><button class="ghost" disabled>ЗАКРЫТО</button></article>'
+  +'</div>'
+ },
+ road:()=>{
+  let html='<div class="subhead"><div><h1>ТРОФЕЙНАЯ ДОРОГА</h1><p>Зарабатывай трофеи — забирай награды.</p></div></div>';
+  for(let i=0;i<ROAD.length;i++){
+   const m=ROAD[i],got=me.trophies>=m.t,claimed=me.road.includes(m.t);
+   html+='<div class="road-item'+(got?'':' locked')+'"><div style="font-size:30px">'+(claimed?'✅':got?'🎁':'🔒')+'</div><div style="flex:1"><b>'+m.t+' ТРОФЕЕВ</b><div class="reward-chips"><span class="chip">'+m.r+'</span></div></div>'
+   +(got&&!claimed?'<button class="gold-btn" onclick="claimRoad('+i+')">ЗАБРАТЬ</button>':'')+'</div>';
+  }
+  return html
+ },
+ quests:()=>{
+  questCheck();
+  const q=[['⚔️','ПОБЕДИ 2 РАЗА',me.quest.wins,2],['🎮','СЫГРАЙ 3 БОЯ',me.quest.fights,3],['⭐','ОТКРОЙ ЗВЁЗДНУЮ КАПЛЮ',me.quest.shop,1]];
+  let html='<div class="subhead"><div><h1>КВЕСТЫ</h1><p>Выполняй — получай награды. Обновление каждый день.</p></div><span class="pill">🎫 <b>'+questDone()+' / 3</b></span></div><div class="cards">';
+  q.forEach((x,i)=>{
+   const done=x[2]>=x[3];
+   html+='<article class="card"><div class="art">'+x[0]+'</div><h3>'+x[1]+'</h3><p>'+Math.min(x[2],x[3])+' / '+x[3]+'</p><div class="pbar"><i style="width:'+Math.min(100,x[2]/x[3]*100)+'%"></i></div>'
+   +(done?'<button class="gold-btn" onclick="claimQuest('+i+')">ЗАБРАТЬ</button>':'<button class="ghost" disabled>В ПРОЦЕССЕ</button>')+'</article>';
+  });
+  return html+'</div>'
+ },
+ profile:()=>{
+  const lvl=Math.floor(me.xp/100)+1;
+  return '<div class="subhead"><div><h1>ПРОФИЛЬ</h1><p>Статистика твоего бойца.</p></div></div>'
+  +'<div class="card" style="margin-bottom:12px"><div style="display:flex;gap:12px;align-items:center"><div class="player-avatar" style="width:54px;height:54px;font-size:26px">👑</div><div><h2 style="margin:0;font:20px \'Russo One\'">'+escapeHTML(me.nickname)+'</h2><small style="color:var(--muted)">'+shortId(me.uid)+'</small></div></div></div>'
+  +'<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">'
+  +'<div class="card" style="text-align:center"><strong style="font:30px \'Russo One\';color:var(--gold)">'+lvl+'</strong><span style="font-size:10px;color:var(--muted)">УРОВЕНЬ</span></div>'
+  +'<div class="card" style="text-align:center"><strong style="font:30px \'Russo One\';color:var(--gold)">'+me.trophies+'</strong><span style="font-size:10px;color:var(--muted)">ТРОФЕИ</span></div>'
+  +'<div class="card" style="text-align:center"><strong style="font:30px \'Russo One\';color:var(--gold)">'+me.coins+'</strong><span style="font-size:10px;color:var(--muted)">МОНЕТЫ</span></div>'
+  +'<div class="card" style="text-align:center"><strong style="font:30px \'Russo One\';color:var(--gold)">'+me.gems+'</strong><span style="font-size:10px;color:var(--muted)">КРИСТАЛЛЫ</span></div>'
+  +'<div class="card" style="text-align:center"><strong style="font:30px \'Russo One\';color:var(--gold)">'+me.pp+'</strong><span style="font-size:10px;color:var(--muted)">ОЧКИ СИЛЫ</span></div>'
+  +'</div>'
+ }
+};
 function openPage(page){
  if(!pages[page])return;
  $('page-content').innerHTML=pages[page]();
  show('screen-page');
- $('page-content').scrollTop=0
+ $('page-content').scrollTop=0;
+ updateHUD()
 }
-function selectFighter(name){toast(name+' выбран!')}
-function openModes(){openPage('modes')}
-document.querySelectorAll('[data-page]').forEach(btn=>btn.addEventListener('click',()=>openPage(btn.dataset.page)));
-$('btn-quick-fighters').onclick=()=>openPage('fighters');
-$('btn-back').onclick=()=>show('screen-menu');
-$('btn-play').onclick=()=>startBattle();
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
+$('btn-back').onclick=()=>{show('screen-menu');updateHUD()};
 $('btn-settings').onclick=()=>toast('Настройки появятся в следующем обновлении');
-$('btn-daily').onclick=()=>claimDaily();
-let dailyClaimed=false,shopClaimed=false;
-async function saveProfile(){
- if(!db||!me.uid||guest)return;
- try{await db.collection('players').doc(me.uid).set({nickname:me.nickname,coins:me.coins,gems:me.gems,level:me.level,trophies:me.trophies},{merge:true})}
- catch(e){console.warn('Profile save failed',e);toast('Не удалось сохранить прогресс')}
+$('btn-drop').onclick=openDropModal;
+function shopDaily(){
+ questCheck();
+ if(me.quest.shop>=1&&false){toast('Уже забрано сегодня');return}
+ me.coins+=100;me.drops++;me.xp+=10;questAdd('shop');updateHUD();saveProfile();
+ toast('Получено: 100 🪙 и звёздная капля!');beep(700,.12);vib(20)
 }
-async function claimDaily(){
- if(dailyClaimed){toast('Сундук уже забран сегодня');return}
- dailyClaimed=true;me.coins+=100;me.gems+=2;updateHUD();await saveProfile();toast('Получено: 100 монет и 2 кристалла!')
+function upgradeNex(){
+ const lvl=me.nexLevel;
+ if(lvl>=11)return;
+ const needPP=PP[lvl],needC=CO[lvl];
+ if(me.pp<needPP){toast('Не хватает очков силы');return}
+ if(me.coins<needC){toast('Не хватает монет');return}
+ me.pp-=needPP;me.coins-=needC;me.nexLevel=lvl+1;me.xp+=30;
+ updateHUD();saveProfile();
+ toast('NEX теперь уровня '+(lvl+1)+'!');beep(950,.2);vib(40);
+ openPage('brawlers')
 }
-async function claimShopChest(){
- if(shopClaimed){toast('Награда уже получена');return}
- shopClaimed=true;me.coins+=50;updateHUD();await saveProfile();toast('Получено 50 монет!')
+function claimRoad(i){
+ const m=ROAD[i];
+ if(me.trophies<m.t||me.road.includes(m.t))return;
+ me.road.push(m.t);me.coins+=m.c;me.gems+=m.g;me.pp+=m.p;
+ updateHUD();saveProfile();
+ toast('Награда получена!');beep(800,.15);vib(30);
+ openPage('road')
+}
+function claimQuest(i){
+ const rewards=[{c:150,x:30},{c:100,x:20},{g:2,x:20}];
+ const r=rewards[i];
+ me.coins+=r.c||0;me.gems+=r.g||0;me.xp+=r.x||0;
+ updateHUD();saveProfile();
+ toast('Награда за квест получена!');beep(850,.15)
 }
 
-let battles=0;
-let battleActive=false;
-let playerHP=100,enemyHP=100;
-let battleSeconds=60;
-let battleClock=null;
-let attackCooldown=false;
-let enemyCooldown=false;
-
-const battleStyle=document.createElement('style');
-battleStyle.textContent=`
-#screen-battle{background:radial-gradient(ellipse at center,#56337e,#160d2c 65%,#090713);display:flex;flex-direction:column;align-items:center}
-.battle-top{width:100%;display:flex;justify-content:space-between;align-items:center;padding:15px 20px;z-index:3}
-.battle-timer{font:30px 'Russo One';color:#ffe18a;text-shadow:0 3px 15px #ffb52d77}
-.battle-hp{width:min(650px,90%);padding:10px 0;z-index:3}
-.battle-hp label{font-size:10px;font-weight:900;letter-spacing:.15em}
-.hp-bar{height:12px;background:#4b182e;border:1px solid #ffffff44;border-radius:20px;overflow:hidden}
-.hp-bar i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#52e58a,#b8ff8a);border-radius:20px;transition:width .2s}
-.battle-arena{position:relative;width:min(850px,94vw);height:min(55vh,460px);min-height:260px;margin:auto;border:3px solid #d5a74c;border-radius:35px;background:radial-gradient(ellipse,#553b78 0,#28173f 60%,#130b22);box-shadow:0 0 0 9px #c38b3522,0 20px 70px #0008;overflow:hidden;display:flex;align-items:center;justify-content:space-around}
-.battle-arena:before{content:"";position:absolute;inset:12px;border:1px solid #d6b36a44;border-radius:25px;pointer-events:none}
-.arena-center{position:absolute;top:15px;left:50%;transform:translateX(-50%);font:11px 'Russo One';letter-spacing:.2em;color:#d9c0ff;white-space:nowrap}
-.fighter{position:relative;font-size:clamp(65px,12vw,115px);z-index:2;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 15px 15px #0008);transition:transform .15s}
-.fighter.you{animation:fighterFloat 2.5s ease-in-out infinite}
-.fighter.enemy{animation:fighterFloat 2.8s ease-in-out infinite reverse}
-@keyframes fighterFloat{50%{translate:0 -9px}}
-.hp-wrap{width:110px;text-align:center;margin-top:8px}
-.fighter-name{font:12px 'Russo One';margin-bottom:5px}
-.hp-wrap .hp-bar{height:8px}
-.enemy .hp-bar i{background:linear-gradient(90deg,#ff4e6d,#ffb15e)}
-.battle-hud{display:flex;align-items:center;justify-content:center;gap:22px;padding:20px 12px 30px}
-.attack-btn,.skill-btn{border-radius:50%;width:92px;height:92px;background:linear-gradient(145deg,#ffcf70,#d98c2b);color:#3a2109;border:4px solid #ffe4a1;box-shadow:0 8px 0 #794319,0 12px 30px #0006;font:16px 'Russo One'}
-.skill-btn{width:65px;height:65px;background:linear-gradient(145deg,#c59aff,#7033d5);border-color:#e0caff;color:white;font-size:25px;box-shadow:0 7px 0 #3b1b70}
-.modal{position:absolute;inset:0;z-index:20;background:#080510c9;display:grid;place-items:center;padding:20px}
-.modal-card{width:min(390px,100%);background:linear-gradient(145deg,#30204d,#150e25);border:1px solid #d3a9ff66;border-radius:25px;padding:28px;text-align:center;box-shadow:0 25px 80px #000a}
-.modal-card h2{font:27px 'Russo One';margin:12px 0}
-.modal-card p{color:#c3b4d8;font-size:13px}
-.modal-reward{font:20px 'Russo One';color:#ffdc76;margin:20px}
-#toast{position:absolute;z-index:60;bottom:22px;left:50%;transform:translate(-50%,20px);background:#28183f;border:1px solid #c69aff66;border-radius:13px;padding:12px 20px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90%;text-align:center}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:600px){.battle-hud{gap:15px}.attack-btn{width:82px;height:82px}.skill-btn{width:58px;height:58px}.battle-arena{height:48vh;min-height:230px}}
-`;
-document.head.appendChild(battleStyle);
-
-function startBattle(){
- if(battleActive)return;
- battleActive=true;
- playerHP=100;enemyHP=100;battleSeconds=60;
- updateBattleHUD();
- show('screen-battle');
- $('battle-timer').textContent='01:00';
- $('player-fighter').style.transform='translateX(0)';
- $('enemy-fighter').style.transform='translateX(0)';
- clearInterval(battleClock);
- battleClock=setInterval(()=>{
-  if(!battleActive)return;
-  battleSeconds--;
-  $('battle-timer').textContent='00:'+String(Math.max(0,battleSeconds)).padStart(2,'0');
-  if(battleSeconds<=0)finishBattle(playerHP>=enemyHP);
-  else enemyTurn();
- },1000);
- toast('Бой начался! Удачи на арене!');
-}
-function updateBattleHUD(){
- $('player-hp-bar').style.width=playerHP+'%';
- $('player-fighter-hp').style.width=playerHP+'%';
- $('enemy-fighter-hp').style.width=enemyHP+'%';
- $('battle-trophies').textContent=me.trophies;
-}
-function playerAttack(power=15){
- if(!battleActive||attackCooldown)return;
- attackCooldown=true;
- enemyHP=Math.max(0,enemyHP-power);
- $('enemy-fighter').style.transform='translateX(18px) rotate(8deg)';
- setTimeout(()=>{$('enemy-fighter').style.transform='translateX(0)'},180);
- updateBattleHUD();
- setTimeout(()=>attackCooldown=false,500);
- if(enemyHP<=0)finishBattle(true);
-}
-function enemyTurn(){
- if(!battleActive||enemyCooldown)return;
- enemyCooldown=true;
- setTimeout(()=>{
-  if(!battleActive)return;
-  playerHP=Math.max(0,playerHP-7);
-  $('player-fighter').style.transform='translateX(-14px) rotate(-5deg)';
-  setTimeout(()=>{$('player-fighter').style.transform='translateX(0)'},180);
-  updateBattleHUD();
-  enemyCooldown=false;
-  if(playerHP<=0)finishBattle(false);
- },400);
-}
-$('btn-attack').onclick=()=>playerAttack(17);
-$('btn-skill').onclick=()=>{
- if(!battleActive)return;
- playerAttack(30);
- toast('СИЛА NEX!');
-};
-$('btn-dash').onclick=()=>{
- if(!battleActive)return;
- playerHP=Math.min(100,playerHP+8);
- updateBattleHUD();
- toast('Рывок! +8 здоровья');
-};
-function finishBattle(win){
- if(!battleActive)return;
- battleActive=false;clearInterval(battleClock);
- battles++;
- if(win){
-  me.trophies+=5;me.coins+=25;
-  $('result-emoji').textContent='🏆';
-  $('result-title').textContent='ПОБЕДА!';
-  $('result-desc').textContent='Ты одолел соперника на арене!';
-  $('result-reward').textContent='+5 🏆   +25 🪙';
- }else{
-  $('result-emoji').textContent='💜';
-  $('result-title').textContent='ПОРАЖЕНИЕ';
-  $('result-desc').textContent='Не сдавайся. Следующий бой будет лучше!';
-  $('result-reward').textContent='Опыт получен за участие';
+// ===== БОЙ =====
+const nexImg=new Image();nexImg.src='nex.png';
+let B=null,rafId=null,clockId=null;
+const cv=$('battle-canvas');
+const AW=1000,AH=600;
+function resizeCanvas(){
+ if(!cv)return;
+ cv.width=cv.clientWidth*Math.min(devicePixelRatio,2);
+ cv.height=cv.clientHeight*Math.min(devicePixelRatio,2);
+ if(B){
+  B.scale=Math.min(cv.width/AW,cv.height/AH);
+  B.offX=(cv.width-AW*B.scale)/2;B.offY=(cv.height-AH*B.scale)/2
  }
+}
+addEventListener('resize',resizeCanvas);
+function startBattle(){
+ if(B)return;
+ const lvl=me.nexLevel;
+ B={over:false,t:75,scale:1,offX:0,offY:0,attackHeld:false,keys:{},joy:{active:false,dx:0,dy:0},
+  p:{x:500,y:510,hp:100+40*(lvl-1),mhp:100+40*(lvl-1),dmg:26+4*(lvl-1),spd:3.4,r:26,cubes:0,cd:0,dir:0},
+  bots:[],boxes:[],bushes:[],shots:[],cubesOn:[]};
+ for(let i=0;i<3;i++)B.bots.push({x:90+i*120,y:60+(i%2)*40,hp:120,mhp:120,spd:2.2,r:24,cd:1+i*.4,dir:0});
+ for(let i=0;i<6;i++)B.boxes.push({x:110+Math.random()*780,y:110+Math.random()*400,hp:24});
+ for(let i=0;i<5;i++)B.bushes.push({x:Math.random()*840,y:Math.random()*460,w:150,h:95});
+ show('screen-battle');resizeCanvas();
+ $('battle-timer').textContent='01:15';
+ $('battle-trophies').textContent=me.trophies;
+ clockId=setInterval(()=>{
+  if(!B||B.over)return;
+  B.t--;
+  $('battle-timer').textContent='00:'+String(Math.max(0,B.t)).padStart(2,'0');
+  if(B.t<=0)endBattle(false);
+ },1000);
+ toast('Бой начался! Последний выживший забирает трофеи.');
+ beep(620,.1);
+ rafId=requestAnimationFrame(loop)
+}
+function inBush(e){if(!B)return false;return B.bushes.some(b=>e.x>b.x&&e.x<b.x+b.w&&e.y>b.y&&e.y<b.y+b.h)}
+function step(){
+ const p=B.p;
+ let mx=0,my=0;
+ if(B.joy.active){const d=Math.hypot(B.joy.dx,B.joy.dy);if(d>12){mx=B.joy.dx/d;my=B.joy.dy/d}}
+ if(B.keys.a)mx-=1;if(B.keys.d)mx+=1;if(B.keys.w)my-=1;if(B.keys.s)my+=1;
+ const l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l}
+ p.x=Math.max(p.r,Math.min(AW-p.r,p.x+mx*p.spd));
+ p.y=Math.max(p.r,Math.min(AH-p.r,p.y+my*p.spd));
+ if(mx||my)p.dir=Math.atan2(my,mx);
+ p.cd-=.016;
+ if((B.attackHeld||B.keys.space)&&p.cd<=0){
+  let tg=null,best=430;
+  for(const b of B.bots){if(b.hp<=0)continue;const d=Math.hypot(b.x-p.x,b.y-p.y);if(d<best){best=d;tg=b}}
+  if(tg){
+   const a=Math.atan2(tg.y-p.y,tg.x-p.x);p.dir=a;
+   B.shots.push({x:p.x+Math.cos(a)*p.r,y:p.y+Math.sin(a)*p.r,vx:Math.cos(a)*9,vy:Math.sin(a)*9,dmg:p.dmg*(1+.15*p.cubes),own:'p'});
+   p.cd=.5;beep(600,.05)
+  }
+ }
+ for(const b of B.bots){
+  if(b.hp<=0)continue;
+  b.cd-=.016;
+  const d=Math.hypot(p.x-b.x,p.y-b.y);
+  if(!inBush(p)||d<150){
+   const a=Math.atan2(p.y-b.y,p.x-b.x);b.dir=a;
+   if(d>160){b.x+=Math.cos(a)*b.spd;b.y+=Math.sin(a)*b.spd}
+   else{b.x-=Math.cos(a)*b.spd*.35;b.y-=Math.sin(a)*b.spd*.35}
+   if(d<380&&b.cd<=0){
+    B.shots.push({x:b.x+Math.cos(a)*b.r,y:b.y+Math.sin(a)*b.r,vx:Math.cos(a)*7.5,vy:Math.sin(a)*7.5,dmg:12,own:'b'});
+    b.cd=1.1
+   }
+  }else{
+   b.x=Math.max(b.r,Math.min(AW-b.r,b.x+(Math.random()-.5)*3));
+   b.y=Math.max(b.r,Math.min(AH-b.r,b.y+(Math.random()-.5)*3));
+  }
+  b.x=Math.max(b.r,Math.min(AW-b.r,b.x));b.y=Math.max(b.r,Math.min(AH-b.r,b.y));
+ }
+ for(let i=B.shots.length-1;i>=0;i--){
+  const s=B.shots[i];s.x+=s.vx;s.y+=s.vy;
+  if(s.x<0||s.x>AW||s.y<0||s.y>AH){B.shots.splice(i,1);continue}
+  let hit=false;
+  if(s.own==='p'){
+   for(const b of B.bots){if(b.hp>0&&Math.hypot(b.x-s.x,b.y-s.y)<b.r+7){b.hp-=s.dmg;hit=true;beep(300,.06);break}}
+  }else if(Math.hypot(p.x-s.x,p.y-s.y)<p.r+7){p.hp-=s.dmg;hit=true;vib(25)}
+  if(!hit)for(let j=B.boxes.length-1;j>=0;j--){
+   const bx=B.boxes[j];
+   if(Math.hypot(bx.x-s.x,bx.y-s.y)<28){bx.hp-=s.dmg;hit=true;
+    if(bx.hp<=0){B.boxes.splice(j,1);B.cubesOn.push({x:bx.x,y:bx.y});beep(500,.08)}
+    break}
+  }
+  if(hit)B.shots.splice(i,1);
+ }
+ for(let i=B.cubesOn.length-1;i>=0;i--){
+  const c=B.cubesOn[i];
+  if(Math.hypot(c.x-p.x,c.y-p.y)<p.r+16){p.cubes++;p.mhp+=10;p.hp+=10;B.cubesOn.splice(i,1);toast('Куб силы! +15% урона');beep(900,.08);vib(20)}
+ }
+ if(p.hp<=0)endBattle(false);
+ else if(B.bots.every(b=>b.hp<=0))endBattle(true);
+}
+function rr(ctx,x,y,w,h,r){
+ ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()
+}
+function bar(ctx,x,y,f,color){
+ if(f<0)f=0;
+ ctx.fillStyle='#00000090';rr(ctx,x-30,y,60,7,4);ctx.fill();
+ ctx.fillStyle=color;rr(ctx,x-30,y,60*f,7,4);ctx.fill()
+}
+function render(){
+ if(!B||!B.ctx)return;
+ const ctx=B.ctx;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+ ctx.setTransform(B.scale,0,0,B.scale,B.offX,B.offY);
+ const g=ctx.createRadialGradient(500,300,80,500,300,700);
+ g.addColorStop(0,'#5a3a86');g.addColorStop(1,'#140c26');
+ ctx.fillStyle=g;ctx.fillRect(0,0,AW,AH);
+ ctx.strokeStyle='#d5a74c';ctx.lineWidth=4;ctx.strokeRect(2,2,AW-4,AH-4);
+ for(const b of B.bushes){ctx.fillStyle='rgba(38,110,42,.85)';rr(ctx,b.x,b.y,b.w,b.h,16);ctx.fill()}
+ for(const bx of B.boxes){ctx.fillStyle='#7a4b1f';rr(ctx,bx.x-20,bx.y-20,40,40,8);ctx.fill();ctx.strokeStyle='#c98a3d';ctx.lineWidth=2;ctx.strokeRect(bx.x-20,bx.y-20,40,40)}
+ for(const c of B.cubesOn){ctx.fillStyle='#ffd34c';ctx.beginPath();ctx.arc(c.x,c.y,9,0,7);ctx.fill()}
+ for(const s of B.shots){ctx.fillStyle=s.own==='p'?'#ffe16b':'#ff7b8e';ctx.beginPath();ctx.arc(s.x,s.y,7,0,7);ctx.fill()}
+ for(const b of B.bots){
+  if(b.hp<=0)continue;
+  ctx.save();ctx.globalAlpha=inBush(b)?.5:1;
+  ctx.fillStyle='#c0392b';ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='20px sans-serif';ctx.textAlign='center';ctx.fillText('🤖',b.x,b.y+7);
+  ctx.restore();
+  bar(ctx,b.x,b.y-b.r-12,b.hp/b.mhp,'#ff5a6e')
+ }
+ const p=B.p;
+ ctx.save();ctx.globalAlpha=inBush(p)?.5:1;
+ if(nexImg.complete&&nexImg.naturalWidth)ctx.drawImage(nexImg,p.x-p.r,p.y-p.r-8,p.r*2,p.r*2+8);
+ else{ctx.fillStyle='#8d55ff';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}
+ ctx.restore();
+ bar(ctx,p.x,p.y-p.r-16,p.hp/p.mhp,'#52e58a');
+}
+function loop(){
+ if(!B)return;
+ if(!B.over){requestAnimationFrame(loop);step()}
+ render()
+}
+function endBattle(win){
+ if(!B||B.over)return;
+ B.over=true;
+ clearInterval(clockId);clockId=null;
+ cancelAnimationFrame(rafId);
+ questCheck();questAdd('fights');
+ let desc;
+ if(win){me.trophies+=8;me.coins+=30;me.pp+=2;me.xp+=40;me.drops++;questAdd('wins');desc='Ты последний выживший на арене!+';}
+ else{me.trophies=Math.max(0,me.trophies-2);me.coins+=10;me.xp+=15;desc='Кубки потеряны, но опыт получен.'}
+ $('result-emoji').textContent=win?'🏆':'💀';
+ $('result-title').textContent=win?'ПОБЕДА!':'ПОРАЖЕНИЕ';
+ $('result-desc').textContent=win?'Ты последний выживший на арене!':'Следующий бой будет лучше!';
+ $('result-reward').textContent=win?'+8 🏆 +30 🪙 +2 ⚡ +1 ⭐':'-2 🏆 +10 🪙';
  updateHUD();saveProfile();
  $('result-modal').classList.remove('hidden');
+ B=null
 }
+$('btn-result-ok').onclick=()=>{$('result-modal').classList.add('hidden');show('screen-menu');updateHUD()};
 $('btn-leave').onclick=()=>{
- if(battleActive){
-  battleActive=false;clearInterval(battleClock);
- }
- show('screen-menu');
+ if(B){B.over=true;clearInterval(clockId);clockId=null;cancelAnimationFrame(rafId);B=null}
+ show('screen-menu');updateHUD()
 };
-$('btn-result-ok').onclick=()=>{
- $('result-modal').classList.add('hidden');
- show('screen-menu');
-};
-
-// Клавиатурное управление для компьютера
+cv.addEventListener('pointerdown',e=>{
+ if(!B)return;B.joy.active=true;B.joy.ox=e.clientX;B.joy.oy=e.clientY;B.joy.dx=0;B.joy.dy=0;
+ try{cv.setPointerCapture(e.pointerId)}catch(err){}
+});
+cv.addEventListener('pointermove',e=>{if(B&&B.joy.active){B.joy.dx=e.clientX-B.joy.ox;B.joy.dy=e.clientY-B.joy.oy}});
+addEventListener('pointerup',()=>{if(B)B.joy.active=false});
+addEventListener('pointercancel',()=>{if(B)B.joy.active=false});
+const atkBtn=$('btn-attack');
+atkBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(B)B.attackHeld=true},{passive:false});
+addEventListener('pointerup',()=>{if(B)B.attackHeld=false});
+atkBtn.addEventListener('touchstart',e=>{e.preventDefault();if(B)B.attackHeld=true},{passive:false});
+$('btn-dash').onclick=()=>{if(!B)return;const p=B.p;p.hp=Math.min(p.mhp,p.hp+15);toast('Рывок! +15 здоровья');beep(750,.1)};
 document.addEventListener('keydown',e=>{
- if(!battleActive)return;
- if(e.code==='Space'||e.code==='KeyJ')playerAttack(17);
- if(e.code==='KeyK')playerAttack(30);
- if(e.code==='ShiftLeft'||e.code==='KeyL'){
-  playerHP=Math.min(100,playerHP+8);updateBattleHUD()
- }
+ if(!B)return;
+ if(e.code==='KeyA'||e.code==='ArrowLeft')B.keys.a=true;
+ if(e.code==='KeyD'||e.code==='ArrowRight')B.keys.d=true;
+ if(e.code==='KeyW'||e.code==='ArrowUp')B.keys.w=true;
+ if(e.code==='KeyS'||e.code==='ArrowDown')B.keys.s=true;
+ if(e.code==='Space'){e.preventDefault();B.keys.space=true}
+});
+document.addEventListener('keyup',e=>{
+ if(!B)return;
+ if(e.code==='KeyA'||e.code==='ArrowLeft')B.keys.a=false;
+ if(e.code==='KeyD'||e.code==='ArrowRight')B.keys.d=false;
+ if(e.code==='KeyW'||e.code==='ArrowUp')B.keys.w=false;
+ if(e.code==='KeyS'||e.code==='ArrowDown')B.keys.s=false;
+ if(e.code==='Space')B.keys.space=false;
 });
 
-// Управление на сенсорном экране
-$('btn-attack').addEventListener('touchstart',e=>{e.preventDefault();playerAttack(17)},{passive:false});
-
-// Панель тестирования по клавише F2
-document.addEventListener('keydown',e=>{
- if(e.key==='F2'){
-  e.preventDefault();
-  $('dev-modal').classList.remove('hidden')
- }
-});
+// ===== ПАНЕЛЬ РАЗРАБОТЧИКА (F2) =====
+document.addEventListener('keydown',e=>{if(e.key==='F2'){e.preventDefault();$('dev-modal').classList.remove('hidden')}});
 $('dev-close').onclick=()=>$('dev-modal').classList.add('hidden');
 $('dev-apply').onclick=async()=>{
- const coins=Math.max(0,Number($('dev-coins').value)||0);
- const gems=Math.max(0,Number($('dev-gems').value)||0);
- me.coins+=coins;me.gems+=gems;
+ me.coins+=Math.max(0,Number($('dev-coins').value)||0);
+ me.gems+=Math.max(0,Number($('dev-gems').value)||0);
+ me.pp+=Math.max(0,Number($('dev-pp').value)||0);
  updateHUD();await saveProfile();
  $('dev-modal').classList.add('hidden');
- toast('Локальные тестовые ресурсы добавлены');
+ toast('Тестовые ресурсы добавлены')
 };
 
-// Начальная загрузка
+// ===== ЗАГРУЗКА =====
 const loadFill=$('load-fill');
 let loadProgress=0;
 const loadTimer=setInterval(()=>{
@@ -486,10 +628,11 @@ const loadTimer=setInterval(()=>{
   if(!$('screen-menu').classList.contains('hidden'))return;
   if(!auth){show('screen-login');return}
   setTimeout(()=>{
-   if($('screen-load').classList.contains('hidden'))return;
-   show('screen-login');
-   toast('Google не отвечает — можно играть без входа');
-  },4000);
+   if(!$('screen-load').classList.contains('hidden')){
+    show('screen-login');
+    toast('Google не отвечает — можно играть без входа')
+   }
+  },4000)
  }
 },60);
 </script>
