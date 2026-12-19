@@ -138,17 +138,21 @@ function updateHUD(){
 }
 function enterGame(){updateHUD();show('screen-menu');initHero3D()}
 function enterProfile(){show('screen-profile');$('nickname').value=me.nickname||''}
+function withTimeout(p,ms){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))])}
 async function loadPlayer(user){
  if(!user){me={uid:null,nickname:'Гость',coins:0,gems:0,level:1,trophies:0};guest=true;enterGame();return}
  guest=false;
  try{
-  const ref=db.collection('players').doc(user.uid),snap=await ref.get();let data=snap.data();
-  if(!data){data={uid:user.uid,nickname:user.displayName||'Игрок',coins:0,gems:0,level:1,trophies:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()};await ref.set(data)}
+  const ref=db.collection('players').doc(user.uid);
+  const snap=await withTimeout(ref.get(),6000);
+  let data=snap.data();
+  if(!data){data={uid:user.uid,nickname:user.displayName||'Игрок',coins:0,gems:0,level:1,trophies:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()};await withTimeout(ref.set(data),6000)}
   me={uid:user.uid,nickname:data.nickname||user.displayName||'Игрок',coins:Number(data.coins)||0,gems:Number(data.gems)||0,level:Number(data.level)||1,trophies:Number(data.trophies)||0};
   if(!data.nickname)enterProfile();else enterGame()
  }catch(e){
-  toast('Ошибка базы: '+(e.code||e.message));
-  me={uid:user.uid,nickname:user.displayName||'Игрок',coins:0,gems:0,level:1,trophies:0};enterGame()
+  console.warn('loadPlayer:',e);
+  me={uid:user.uid,nickname:user.displayName||'Игрок',coins:0,gems:0,level:1,trophies:0};
+  enterGame()
  }
 }
 if(auth){auth.onAuthStateChanged(loadPlayer)}
@@ -480,7 +484,12 @@ const loadTimer=setInterval(()=>{
  if(loadProgress>=100){
   clearInterval(loadTimer);
   if(!$('screen-menu').classList.contains('hidden'))return;
-  if(!auth)show('screen-login');
+  if(!auth){show('screen-login');return}
+  setTimeout(()=>{
+   if($('screen-load').classList.contains('hidden'))return;
+   show('screen-login');
+   toast('Google не отвечает — можно играть без входа');
+  },4000);
  }
 },60);
 </script>
