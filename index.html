@@ -2,116 +2,152 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#1a0f3a"><title>RUMBLE REVOLUTION</title>
+<meta name="theme-color" content="#0f0a1e"><title>RUMBLE REVOLUTION</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#2b6cb8;--dblue:#1b4a85;--gold:#ffd23e;--dgold:#d99a1e;--txt:#fff;--shadow:0 4px 0 rgba(0,0,0,.35)}
+:root{--gold:#ffc23e;--dgold:#c98a10;--txt:#fff;--dark:#170f30}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#1a0f3a;color:#fff;font-family:Nunito,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#0f0a1e;color:#fff;font-family:Nunito,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
 button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
 .hidden{display:none!important}
 .screen{position:absolute;inset:0;display:flex;flex-direction:column}
 /* ===== ЗАГРУЗКА ===== */
-#screen-load{background:linear-gradient(180deg,#2b6cb8,#1b2a5e 60%,#12092b);align-items:center;justify-content:center;text-align:center}
-.logo-big{font:clamp(38px,9vw,74px) 'Lilita One';line-height:.95;text-shadow:0 5px 0 #16244d,0 10px 30px #0009;transform:rotate(-3deg)}
+#screen-load{background:linear-gradient(180deg,#2b1a52,#120a28 70%);align-items:center;justify-content:center;text-align:center}
+.logo-big{font:clamp(36px,8vw,68px) 'Lilita One';line-height:.95;text-shadow:0 5px 0 #1c1140,0 10px 30px #000a;transform:rotate(-2deg)}
 .logo-big span{color:var(--gold)}
-.load-track{width:min(320px,70vw);height:16px;margin:26px auto 0;background:#00000055;border:3px solid #ffffff33;border-radius:12px;overflow:hidden}
-.load-fill{height:100%;width:0;background:linear-gradient(90deg,#7ec9ff,#ffd23e);border-radius:9px;transition:width .1s}
-.load-tip{margin-top:14px;font-size:12px;font-weight:800;color:#bcd6ff}
-/* ===== ВЫБОР НИКА ===== */
-#screen-name{background:radial-gradient(ellipse at 50% 30%,#3b6fd4,#1a2a5e 65%,#12092b);align-items:center;justify-content:center;text-align:center;padding:24px}
-.name-card{width:min(420px,100%);background:linear-gradient(180deg,#3a5aa8,#24397a);border:4px solid #12244d;border-radius:22px;padding:26px;box-shadow:0 10px 0 #12244d,0 20px 50px #0007}
-.name-card h1{font:30px 'Lilita One';margin:8px 0 6px}
-.name-card p{color:#cfe0ff;font-size:13px;margin:0 0 14px}
-#nickname{width:100%;background:#101c3e;border:3px solid #0d1733;border-radius:12px;padding:13px;color:#fff;font-weight:900;font-size:16px;outline:none;text-align:center}
-#nickname:focus{border-color:#7ec9ff}
+.load-track{width:min(320px,70vw);height:14px;margin:24px auto 0;background:#00000055;border:3px solid #ffffff2e;border-radius:12px;overflow:hidden}
+.load-fill{height:100%;width:0;background:linear-gradient(90deg,#7ec9ff,var(--gold));transition:width .1s}
+.load-tip{margin-top:12px;font-size:11px;font-weight:800;color:#b9a8e0;letter-spacing:.08em}
+/* ===== ВХОД ===== */
+#screen-auth{background:radial-gradient(ellipse at 50% 30%,#4a1d4f,#1c0f33 65%,#0f0a1e);align-items:center;justify-content:center;padding:20px;text-align:center}
+.auth-card{width:min(400px,100%);background:linear-gradient(180deg,#33205c,#1c1233);border:4px solid #0f0a1e;border-radius:22px;padding:26px;box-shadow:0 10px 0 #0f0a1e,0 24px 60px #000a}
+.auth-card h1{font:28px 'Lilita One';margin:10px 0 6px}
+.auth-card p{color:#c9bce0;font-size:13px;font-weight:700;margin:0 0 16px}
+.g-btn{width:100%;background:#fff;color:#3c4043;border-radius:12px;padding:13px;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 0 #b8b8b8}
+.g-btn img{width:20px;height:20px}
+.skip{background:transparent;border:0;color:#9a8cc0;font-size:12px;font-weight:800;margin-top:12px;text-decoration:underline}
 /* ===== ШАПКА ===== */
-.topbar{flex:none;height:58px;display:flex;align-items:center;gap:8px;padding:8px 10px;background:linear-gradient(180deg,#0e1c3f,#16295a);border-bottom:3px solid #0a142e;z-index:6}
-.player-chip{display:flex;align-items:center;gap:8px;background:#0d1834;border:2px solid #2b4a8f;border-radius:13px;padding:4px 12px 4px 4px;min-width:0}
-.p-avatar{width:40px;height:40px;border-radius:11px;background:linear-gradient(145deg,#ffcf5a,#e08a1e);display:grid;place-items:center;font-size:20px;border:2px solid #8a5a10}
-.p-name{font-size:12px;font-weight:900;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
-.p-trophy{font-size:10px;color:#ffd23e;font-weight:900}
-.currencies{margin-left:auto;display:flex;gap:6px;align-items:center}
-.cur{display:flex;align-items:center;gap:5px;background:#0d1834;border:2px solid #2b4a8f;border-radius:11px;padding:5px 9px;font-weight:900;font-size:13px}
-.cur b{color:var(--gold)}
-.cur button{background:linear-gradient(180deg,#5ecb63,#2e9c46);border:2px solid #1d6b2e;border-radius:8px;width:20px;height:20px;font-size:13px;line-height:1;color:#fff;font-weight:900;padding:0}
-/* ===== МЕНЮ ===== */
-#screen-menu{background:linear-gradient(180deg,#2547a8 0%,#1b2f6e 40%,#141d47 100%)}
-.menu-bg{position:absolute;inset:0;opacity:.35;background:
- radial-gradient(circle at 20% 30%,#4d7dff55,transparent 40%),
- radial-gradient(circle at 80% 20%,#ffd23e33,transparent 35%),
- radial-gradient(circle at 60% 80%,#8d55ff44,transparent 45%)}
-.menu-mid{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:8px;min-height:0}
-.brawler-look{position:relative;z-index:2;height:min(52%,340px);margin-bottom:4px;animation:bob 2.6s ease-in-out infinite}
-.brawler-look img{height:100%;filter:drop-shadow(0 18px 22px #000a)}
-.brawler-look.emoji{font-size:clamp(110px,26vw,200px);line-height:1}
-@keyframes bob{50%{transform:translateY(-12px)}}
-.plate{position:relative;z-index:1;width:min(560px,92%);text-align:center}
-.plate .bname{font:clamp(24px,5vw,36px) 'Lilita One';text-shadow:0 4px 0 #14204a,0 8px 18px #0008}
-.plate .rarity{font-size:11px;font-weight:900;letter-spacing:.3em;color:#ffd23e}
-.podium{width:min(420px,80%);height:26px;margin:6px auto 0;background:linear-gradient(180deg,#3a5aa8,#24397a);border:3px solid #12244d;border-radius:10px;box-shadow:0 8px 0 #0e1c3f}
-/* нижняя навигация как в BS */
-.bottom-nav{flex:none;display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#0e1c3f,#0a142e);border-top:4px solid #060d20;z-index:6}
-.nav2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.bs-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:15px;padding:8px 6px;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.03em;border:3px solid rgba(0,0,0,.4);box-shadow:0 5px 0 rgba(0,0,0,.4);transition:transform .12s}
-.bs-btn:active{transform:translateY(3px)}
-.bs-btn .bic{font-size:24px;line-height:1}
-.shop-btn{background:linear-gradient(180deg,#5ecb63,#2e9c46);box-shadow:0 5px 0 #1d6b2e}
-.brawlers-btn{background:linear-gradient(180deg,#64a7ff,#2b6cb8);box-shadow:0 5px 0 #1b4a85}
-.quests-btn{background:linear-gradient(180deg,#ff9a4d,#e0611e);box-shadow:0 5px 0 #9c3a10}
-.profile-btn{background:linear-gradient(180deg,#c59aff,#7439dc);box-shadow:0 5px 0 #48218b}
-.play-wrap{display:grid;place-items:center}
-.play-big{width:100%;max-width:190px;aspect-ratio:1.6;border-radius:22px;background:radial-gradient(ellipse at 50% 20%,#ffe98a,#ffc23e 55%,#e08a1e);border:4px solid #8a5a10;box-shadow:0 7px 0 #8a5a10,0 14px 30px #0007;font:clamp(22px,5vw,30px) 'Lilita One';color:#4a2c05;text-shadow:0 2px 0 #ffffff88;display:grid;place-items:center;transition:transform .12s}
-.play-big:active{transform:translateY(4px)}
-.play-big small{display:block;font:10px Nunito;font-weight:900;color:#6b4410;letter-spacing:.2em}
-.badge-red{position:absolute;transform:translate(26px,-6px);background:#ff4d5e;border:2px solid #fff;border-radius:9px;font-size:10px;padding:1px 6px;font-weight:900}
-/* ===== СТРАНИЦЫ ===== */
-#screen-page{background:linear-gradient(180deg,#2547a8,#141d47)}
-.page-head{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0e1c3f;border-bottom:3px solid #0a142e}
-.page-head h1{font:22px 'Lilita One';margin:0;flex:1}
-.back-btn{background:#0d1834;border:2px solid #2b4a8f;border-radius:11px;padding:8px 14px;font-weight:900}
+.topbar{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px;z-index:8}
+.tcard{background:#00000066;border:2px solid #ffffff26;border-radius:10px;display:flex;align-items:center;gap:6px;padding:4px 10px;font-weight:900;font-size:14px;box-shadow:0 3px 0 #0006}
+.tcard img.ticon{width:22px;height:22px}
+.player-plate{background:linear-gradient(180deg,#3a2c66,#241845);border:3px solid #12091f;border-radius:14px;display:flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;box-shadow:0 4px 0 #0f0a1e;cursor:pointer}
+.pp-avatar{width:46px;height:46px;border-radius:10px;background:linear-gradient(145deg,#ffcf5a,#e08a1e);border:2px solid #8a5a10;display:grid;place-items:center;font-size:24px}
+.pp-col{display:flex;flex-direction:column;line-height:1.15}
+.pp-name{font-size:13px;font-weight:900}
+.pp-trophy{font-size:12px;font-weight:900;color:#fff;display:flex;gap:5px;align-items:center}
+.pp-trophy b{color:var(--gold)}
+.pp-xp{height:8px;width:110px;background:#00000066;border-radius:6px;overflow:hidden;margin-top:3px}
+.pp-xp i{display:block;height:100%;background:linear-gradient(90deg,#ffe16b,#ffb02e)}
+.gems-plate{background:linear-gradient(180deg,#2f2455,#1d1440);border:3px solid #12091f;border-radius:14px;display:flex;align-items:center;gap:6px;padding:6px 12px;box-shadow:0 4px 0 #0f0a1e;font-weight:900;font-size:14px}
+.gems-plate b{color:#fff;font-size:15px}
+.plus-chip{width:22px;height:22px;border-radius:7px;background:linear-gradient(180deg,#5ecb63,#2e9c46);border:2px solid #1d6b2e;display:grid;place-items:center;font-size:14px;color:#fff;font-weight:900;padding:0}
+.burger{width:46px;height:46px;border-radius:12px;background:#00000055;border:2px solid #ffffff26;font-size:22px}
+.spacer{flex:1}
+/* ===== МЕНЮ-ФОН ===== */
+#screen-menu{overflow:hidden}
+.menu-bg{position:absolute;inset:0;z-index:0;background:
+ radial-gradient(circle at 50% 62%,#ffb44d22 0,transparent 34%),
+ radial-gradient(circle at 50% 66%,#e8532f55 0,#8f1d3a66 40%,transparent 62%),
+ linear-gradient(180deg,#4a0f22 0%,#5c1226 34%,#3a0c1e 60%,#1a0716 100%)}
+.city{position:absolute;bottom:0;left:0;right:0;height:46%;z-index:1;pointer-events:none}
+.moon{position:absolute;left:50%;top:34%;transform:translateX(-50%);width:min(46vh,340px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd98a,#ff9a3c 55%,transparent 72%);filter:blur(2px);opacity:.85;z-index:1;pointer-events:none}
+/* левый столбик */
+.side-l{position:absolute;left:10px;top:76px;bottom:96px;display:flex;flex-direction:column;gap:9px;z-index:5}
+.tab{width:104px;border-radius:13px;border:3px solid #12091f;box-shadow:0 4px 0 #0f0a1e;display:flex;align-items:center;gap:8px;padding:8px 10px;font:13px 'Lilita One';text-align:left;position:relative}
+.tab .tic{font-size:24px}
+.tab small{display:block;font:800 9px Nunito;letter-spacing:.05em;opacity:.85}
+.tab.red{background:linear-gradient(180deg,#e8445a,#a81e3c)}
+.tab.blue{background:linear-gradient(180deg,#3f8fe0,#1f5cab)}
+.tab.gold{background:linear-gradient(180deg,#ffcf5a,#e08a1e);color:#4a2c05}
+.tab.purple{background:linear-gradient(180deg,#b06fff,#6b2fc9)}
+.tab .new{position:absolute;top:-8px;right:-8px;background:#ff4d5e;border:2px solid #fff;border-radius:8px;font:900 9px Nunito;padding:1px 5px}
+.tab .cnt{position:absolute;top:-9px;right:-9px;background:#ffd23e;color:#4a2c05;border:2px solid #fff;border-radius:9px;font:900 10px Nunito;padding:1px 6px}
+.tab .bar{width:54px}
+.xp-card{margin-top:auto;width:128px;background:#1c1233e8;border:3px solid #12091f;border-radius:13px;padding:7px 10px;box-shadow:0 4px 0 #0f0a1e;display:flex;align-items:center;gap:8px;font:900 11px Nunito}
+.xp-card .xp-ic{width:34px;height:34px;border-radius:9px;background:linear-gradient(145deg,#7ec9ff,#2b6cb8);display:grid;place-items:center;font-size:16px;border:2px solid #123}
+.xp-track{height:8px;background:#00000077;border-radius:6px;margin-top:4px;overflow:hidden}
+.xp-track i{display:block;height:100%;background:linear-gradient(90deg,#7ec9ff,#ffd23e)}
+.quests-card{width:128px;background:#1c1233e8;border:3px solid #12091f;border-radius:13px;padding:9px 10px;box-shadow:0 4px 0 #0f0a1e;display:flex;align-items:center;gap:8px;font:900 12px Nunito;cursor:pointer}
+.quests-card .qic{width:34px;height:34px;border-radius:9px;background:linear-gradient(145deg,#ffe16b,#e08a1e);display:grid;place-items:center;font-size:17px;border:2px solid #8a5a10}
+/* центр — боец */
+.center-stage{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12vh;pointer-events:none}
+.brawler-look{height:min(56%,400px);animation:bob 2.8s ease-in-out infinite;pointer-events:auto;position:relative}
+.brawler-look img{height:100%;filter:drop-shadow(0 20px 24px #000c)}
+.brawler-look.emoji{font-size:clamp(110px,24vw,190px);line-height:1;display:grid;place-items:end center}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.name-bubble{position:absolute;left:110%;top:6%;background:#fff;color:#221;border-radius:12px;padding:5px 12px;font:900 12px Nunito;white-space:nowrap;box-shadow:0 4px 10px #0006;pointer-events:auto}
+.name-bubble:after{content:"";position:absolute;left:-8px;top:60%;border:8px solid transparent;border-right-color:#fff}
+.skin-btn{position:absolute;bottom:0;right:24%;width:52px;height:52px;border-radius:12px;background:#fff2e0;color:#5a4632;font-size:24px;box-shadow:0 4px 0 #c9b090;pointer-events:auto}
+/* правый столбик */
+.side-r{position:absolute;right:10px;top:76px;display:flex;flex-direction:column;gap:9px;align-items:flex-end;z-index:5}
+.team-card{background:#00000066;border:2px solid #ffffff26;border-radius:10px;padding:6px 12px;text-align:right;font:900 11px Nunito}
+.team-card b{color:var(--gold);letter-spacing:.06em}
+.team-card .quit{margin-top:4px;background:linear-gradient(180deg,#ff5a4d,#c02a1e);border:2px solid #7a1408;border-radius:8px;padding:3px 12px;font:900 11px Nunito;color:#fff}
+.rank-lamp{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe98a,#e08a1e 60%,#8a5a10);border:4px solid #12091f;display:grid;place-items:center;font:22px 'Lilita One';color:#4a2c05;box-shadow:0 5px 0 #0f0a1e}
+/* низ: событие + играть */
+.bottom-row{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:flex-end;justify-content:flex-end;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.event-card{background:#1c1233ee;border:3px solid #12091f;border-radius:16px;display:flex;align-items:center;gap:12px;padding:10px 14px;box-shadow:0 5px 0 #0f0a1e;max-width:52vw}
+.ev-ic{width:56px;height:56px;border-radius:12px;background:linear-gradient(145deg,#8d55ff,#5424aa);display:grid;place-items:center;font-size:28px;border:2px solid #c9b0ff66}
+.ev-info{text-align:left;min-width:0}
+.ev-time{font:900 10px Nunito;color:#9a8cc0;display:flex;gap:6px;align-items:center}
+.ev-title{font:16px 'Lilita One';line-height:1.1}
+.ev-sub{font:800 11px Nunito;color:#ffd23e}
+.flame-badge{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb84d,#e05a1e 60%,#8a2a0a);border:3px solid #12091f;display:grid;place-items:center;font:15px 'Lilita One';color:#fff}
+.play-btn{background:radial-gradient(ellipse at 50% 25%,#ffe98a,#ffc23e 55%,#e08a1e);border:4px solid #8a5a10;box-shadow:0 7px 0 #8a5a10,0 14px 34px #000a;border-radius:18px;padding:16px 46px;font:clamp(24px,4.5vw,34px) 'Lilita One';color:#4a2c05;text-shadow:0 2px 0 #ffffff88;transition:transform .1s}
+.play-btn:active{transform:translateY(4px)}
+/* ===== СТРАНИЦА ===== */
+#screen-page{background:linear-gradient(180deg,#2a1440,#160c2b)}
+.page-head{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px;background:#00000055;border-bottom:3px solid #0f0a1e}
+.page-head h1{font:24px 'Lilita One';margin:0;flex:1}
+.back-btn{background:#00000055;border:2px solid #ffffff2e;border-radius:11px;padding:9px 16px;font-weight:900}
 .page-body{flex:1;overflow:auto;padding:14px;-webkit-overflow-scrolling:touch}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.bs-card{background:linear-gradient(180deg,#2a448f,#1b2f6e);border:3px solid #12244d;border-radius:16px;padding:12px;text-align:center;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.35)}
-.bs-card .art{height:76px;display:grid;place-items:center;font-size:46px}
-.bs-card h3{margin:2px 0;font:16px 'Lilita One'}
-.bs-card p{font-size:11px;color:#bcd6ff;margin:0 0 8px;line-height:1.4;font-weight:700}
+.bs-card{background:linear-gradient(180deg,#33205c,#1c1233);border:3px solid #0f0a1e;border-radius:16px;padding:12px;text-align:center;position:relative;box-shadow:0 5px 0 #0f0a1e}
+.bs-card .art{height:76px;display:grid;place-items:center;font-size:46px;background:radial-gradient(circle,#ffffff14,transparent 70%);border-radius:12px}
+.bs-card h3{margin:4px 0;font:17px 'Lilita One'}
+.bs-card p{font-size:11px;color:#c9bce0;margin:0 0 8px;line-height:1.4;font-weight:700}
 .tag{position:absolute;top:8px;left:8px;background:var(--gold);color:#4a2c05;border-radius:8px;padding:3px 8px;font-size:9px;font-weight:900}
 .btn-y{background:linear-gradient(180deg,#ffe98a,#ffc23e);color:#4a2c05;border:3px solid #8a5a10;border-radius:12px;padding:10px 14px;font-weight:900;box-shadow:0 4px 0 #8a5a10}
 .btn-y:disabled{filter:grayscale(1);opacity:.6}
 .btn-g{background:linear-gradient(180deg,#64a7ff,#2b6cb8);border:3px solid #1b4a85;border-radius:12px;padding:10px 14px;font-weight:900;box-shadow:0 4px 0 #1b4a85}
 .btn-d{background:linear-gradient(180deg,#c59aff,#7439dc);border:3px solid #48218b;border-radius:12px;padding:10px 14px;font-weight:900;box-shadow:0 4px 0 #48218b}
-.price-row{display:flex;gap:6px;justify-content:center;margin:8px 0}
-.deal{background:linear-gradient(180deg,#2a448f,#1b2f6e);border:3px solid #12244d;border-radius:16px;padding:14px;text-align:center}
-.deal .art{height:90px;display:grid;place-items:center;font-size:56px;background:radial-gradient(circle,#ffd23e33,transparent 70%);border-radius:12px}
-.q-card{display:flex;gap:12px;align-items:center;background:linear-gradient(180deg,#2a448f,#1b2f6e);border:3px solid #12244d;border-radius:16px;padding:12px;margin-bottom:10px}
+.q-card{display:flex;gap:12px;align-items:center;background:linear-gradient(180deg,#33205c,#1c1233);border:3px solid #0f0a1e;border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 4px 0 #0f0a1e}
 .q-card .ic{font-size:34px}
-.q-card b{font-size:14px}
-.q-card small{display:block;color:#bcd6ff;font-size:11px;font-weight:700;margin:2px 0 6px}
-.q-bar{height:10px;background:#101c3e;border-radius:8px;overflow:hidden;border:2px solid #0d1733}
+.q-card small{display:block;color:#c9bce0;font-size:11px;font-weight:700;margin:2px 0 6px}
+.q-bar{height:10px;background:#0f0a1e;border-radius:8px;overflow:hidden}
 .q-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23e,#ff9a4d)}
-.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat-bs{background:linear-gradient(180deg,#2a448f,#1b2f6e);border:3px solid #12244d;border-radius:14px;padding:12px;text-align:center}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat-bs{background:linear-gradient(180deg,#33205c,#1c1233);border:3px solid #0f0a1e;border-radius:14px;padding:12px;text-align:center;box-shadow:0 4px 0 #0f0a1e}
 .stat-bs strong{display:block;font:26px 'Lilita One';color:var(--gold)}
-.stat-bs span{font-size:10px;font-weight:900;color:#bcd6ff;letter-spacing:.1em}
+.stat-bs span{font-size:10px;font-weight:900;color:#c9bce0;letter-spacing:.08em}
 /* ===== БОЙ ===== */
 #screen-battle{background:#0c1428}
 .battle-top{flex:none;height:50px;display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#0e1c3f;border-bottom:3px solid #0a142e;z-index:5}
 .b-timer{font:24px 'Lilita One';color:var(--gold)}
 #battle-canvas{flex:1;width:100%;min-height:0;touch-action:none;display:block}
-.b-hud{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 18px;z-index:6;pointer-events:none}
+.b-hud{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 18px;z-index:6;pointer-events:none}
 .b-hud>*{pointer-events:auto}
 .hp-pill{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#0d1834cc;border:2px solid #2b4a8f;border-radius:10px;padding:4px 14px;font-size:11px;font-weight:900;z-index:5}
-/* ===== МОДАЛКИ ===== */
+#joy-zone{width:120px;height:120px;position:relative}
+#joy-base{position:absolute;inset:0;border-radius:50%;background:#ffffff14;border:3px solid #ffffff2e}
+#joy-knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:linear-gradient(180deg,#64a7ff,#2b6cb8);border:3px solid #1b4a85}
+#btn-attack{width:92px;height:92px;border-radius:50%;background:radial-gradient(ellipse at 50% 25%,#ffe98a,#e08a1e);border:5px solid #8a5a10;box-shadow:0 6px 0 #8a5a10;font:18px 'Lilita One';color:#4a2c05}
+/* модалки */
 .modal{position:absolute;inset:0;z-index:40;background:#05091acc;display:grid;place-items:center;padding:20px}
-.modal-card{width:min(380px,100%);background:linear-gradient(180deg,#3a5aa8,#24397a);border:4px solid #12244d;border-radius:22px;padding:24px;text-align:center;box-shadow:0 10px 0 #12244d,0 24px 60px #000a}
+.modal-card{width:min(380px,100%);background:linear-gradient(180deg,#33205c,#1c1233);border:4px solid #0f0a1e;border-radius:22px;padding:24px;text-align:center;box-shadow:0 10px 0 #0f0a1e,0 24px 60px #000a}
 .modal-card h2{font:26px 'Lilita One';margin:8px 0}
-.modal-card p{color:#cfe0ff;font-size:13px;font-weight:700}
+.modal-card p{color:#c9bce0;font-size:13px;font-weight:700}
 .modal-reward{font:22px 'Lilita One';color:var(--gold);margin:14px}
-.trophy-fly{font:44px 'Lilita One';color:var(--gold);text-shadow:0 4px 0 #8a5a10}
-#toast{position:absolute;z-index:60;bottom:88px;left:50%;transform:translate(-50%,16px);background:#0d1834f0;border:2px solid #2b4a8f;border-radius:12px;padding:10px 18px;font-size:13px;font-weight:900;opacity:0;pointer-events:none;transition:.2s;max-width:88%;text-align:center}
-#toast.show{opacity:1;transform:translate(-50%,0)}
 #drop-box{font-size:90px;cursor:pointer;animation:bob 1s ease-in-out infinite}
+#toast{position:absolute;z-index:60;bottom:96px;left:50%;transform:translate(-50%,16px);background:#1c1233f0;border:2px solid #6b4ac9;border-radius:12px;padding:10px 18px;font-size:13px;font-weight:900;opacity:0;pointer-events:none;transition:.2s;max-width:88%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:720px){
+.side-l{transform:scale(.72);transform-origin:top left;bottom:auto}
+.side-r{transform:scale(.8);transform-origin:top right}
+.xp-card,.quests-card{display:none}
+.event-card{max-width:46vw}.ev-title{font-size:13px}.play-btn{padding:12px 26px}
+.name-bubble{left:auto;right:110%;top:2%}
+}
 </style>
 </head>
 <body>
@@ -125,52 +161,95 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
   </div>
 </div>
 
-<!-- НИК -->
-<div class="screen hidden" id="screen-name">
-  <div class="name-card">
-    <div style="font-size:64px">⚔️</div>
-    <h1>КАК ТЕБЯ ЗВАТЬ?</h1>
-    <p>Это имя увидят соперники на арене</p>
-    <input id="nickname" maxlength="14" placeholder="Твой ник">
-    <button class="btn-y" style="width:100%;margin-top:14px;font-size:16px" id="btn-name">В БОЙ!</button>
+<!-- ВХОД (один раз) -->
+<div class="screen hidden" id="screen-auth">
+  <div class="auth-card">
+    <div style="font-size:60px">⚔️</div>
+    <h1>RUMBLE REVOLUTION</h1>
+    <p>Войди через Google один раз — прогресс сохранится навсегда.</p>
+    <button class="g-btn" id="btn-glogin"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="G">Войти через Google</button>
+    <button class="skip" id="btn-guest">Играть без входа</button>
   </div>
 </div>
 
 <!-- МЕНЮ -->
 <div class="screen hidden" id="screen-menu">
-  <div class="menu-bg"></div>
+  <div class="menu-bg"></div><div class="moon"></div>
+  <svg class="city" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="#1a0716">
+      <rect x="20" y="120" width="90" height="200"/><rect x="130" y="70" width="60" height="250"/>
+      <rect x="210" y="150" width="110" height="170"/><rect x="340" y="100" width="70" height="220"/>
+      <rect x="430" y="180" width="130" height="140"/><rect x="590" y="90" width="80" height="230"/>
+      <rect x="690" y="160" width="120" height="160"/><rect x="840" y="110" width="65" height="210"/>
+      <rect x="930" y="170" width="120" height="150"/><rect x="1070" y="95" width="80" height="225"/>
+      <rect x="1170" y="150" width="40" height="170"/>
+    </g>
+    <g fill="#2a0d20">
+      <rect x="60" y="200" width="120" height="120"/><rect x="270" y="210" width="150" height="110"/>
+      <rect x="480" y="230" width="160" height="90"/><rect x="720" y="205" width="140" height="115"/>
+      <rect x="980" y="220" width="150" height="100"/>
+    </g>
+    <g fill="#ffe16b" opacity=".8">
+      <rect x="42" y="140" width="8" height="10"/><rect x="66" y="140" width="8" height="10"/><rect x="42" y="170" width="8" height="10"/>
+      <rect x="142" y="90" width="7" height="9"/><rect x="166" y="120" width="7" height="9"/>
+      <rect x="352" y="120" width="7" height="9"/><rect x="602" y="110" width="7" height="9"/><rect x="852" y="130" width="7" height="9"/>
+    </g>
+  </svg>
+
+  <!-- ШАПКА -->
   <div class="topbar">
-    <div class="player-chip" data-open="profile" style="cursor:pointer">
-      <div class="p-avatar">🦸</div>
-      <div><div class="p-name" id="hud-name">Боец</div><div class="p-trophy">🏆 <span id="hud-trophies">0</span></div></div>
+    <div class="player-plate" data-open="profile">
+      <div class="pp-avatar">🦸</div>
+      <div class="pp-col">
+        <span class="pp-name" id="hud-name">Боец</span>
+        <span class="pp-trophy">☠ <b id="hud-trophies">0</b></span>
+        <div class="pp-xp"><i id="hud-xp" style="width:20%"></i></div>
+      </div>
     </div>
-    <div class="currencies">
-      <div class="cur">🪙 <b id="hud-coins">0</b><button data-open="shop">+</button></div>
-      <div class="cur">💎 <b id="hud-gems">0</b><button data-open="shop">+</button></div>
-    </div>
+    <div class="tcard" data-open="profile" style="cursor:pointer"><span>🏅</span><span style="color:var(--gold)" id="hud-bp">10</span></div>
+    <div class="spacer"></div>
+    <div class="gems-plate">💎 <b id="hud-gems">0</b><button class="plus-chip" data-open="shop">+</button></div>
+    <div class="gems-plate">🪙 <b id="hud-coins">0</b><button class="plus-chip" data-open="shop">+</button></div>
+    <div class="gems-plate">🎟️ <b id="hud-toks">0</b></div>
+    <button class="burger" id="btn-menu2">☰</button>
   </div>
-  <div class="menu-mid">
-    <div class="brawler-look emoji" id="hero-look">🦸</div>
-    <div class="plate">
-      <div class="rarity" id="hero-rarity">ЭПИЧЕСКИЙ</div>
-      <div class="bname" id="hero-name">NEX</div>
-      <div class="podium"></div>
-    </div>
+
+  <!-- ЛЕВЫЙ СТОЛБИК -->
+  <div class="side-l">
+    <button class="tab red" data-open="shop"><span class="new">NEW</span><span class="tic">🏪</span><span>МАГАЗИН<small>OFFERS</small></span></button>
+    <button class="tab blue" data-open="brawlers"><span class="cnt" id="br-count">4</span><span class="tic">🃏</span><span>БОЙЦЫ<small>BRAWLERS</small></span></button>
+    <button class="tab gold" data-open="road"><span class="tic">🏆</span><span>КОНКУРС<small id="trophy-frac">0 / 500</small></span></button>
+    <button class="tab purple" data-open="news"><span class="tic">📰</span><span>ИНФО<small>NEWS</small></span></button>
+    <div class="xp-card"><div class="xp-ic">😎</div><div style="flex:1"><span id="xp-lvl-text">XP 0 / 100</span><div class="xp-track"><i id="xp-bar2" style="width:0%"></i></div></div></div>
+    <button class="quests-card" data-open="quests"><div class="qic">📋</div><div style="flex:1;text-align:left">КВЕСТЫ<div class="xp-track" style="margin-top:3px"><i id="q-badge-bar" style="width:0%"></i></div></div><span id="q-badge" style="font-size:16px">0/3</span></button>
   </div>
-  <div class="bottom-nav">
-    <div class="nav2">
-      <button class="bs-btn shop-btn" data-open="shop"><span class="bic">🏪</span>МАГАЗИН</button>
-      <button class="bs-btn brawlers-btn" data-open="brawlers"><span class="bic">🃏</span>БОЙЦЫ</button>
-      <button class="bs-btn quests-btn" data-open="quests" style="position:relative"><span class="badge-red" id="quest-badge">3</span><span class="bic">📋</span>ЗАДАНИЯ</button>
-      <button class="bs-btn profile-btn" data-open="profile"><span class="bic">👤</span>ПРОФИЛЬ</button>
+
+  <!-- ЦЕНТР -->
+  <div class="center-stage">
+    <div class="brawler-look emoji" id="hero-look">🦸
+      <div class="name-bubble" id="hero-nick" contenteditable="false">Боец</div>
     </div>
-    <div class="play-wrap"><button class="play-big" id="btn-play">ИГРАТЬ<small>РЕЖИМ: ШТОРМ</small></button></div>
-    <div class="nav2">
-      <button class="bs-btn" style="background:linear-gradient(180deg,#ffd23e,#e08a1e);box-shadow:0 5px 0 #8a5a10" id="btn-drop" data-drop><span class="bic">⭐</span>КАПЛЯ <span id="drop-cnt" style="color:#4a2c05"></span></button>
-      <button class="bs-btn" style="background:linear-gradient(180deg,#ff7b8e,#d43a55);box-shadow:0 5px 0 #8a1e35" data-open="news"><span class="bic">📰</span>НОВОСТИ</button>
-      <button class="bs-btn" style="background:linear-gradient(180deg,#5ecb63,#2e9c46);box-shadow:0 5px 0 #1d6b2e" data-open="road"><span class="bic">🛤️</span>ДОРОГА</button>
-      <button class="bs-btn" style="background:linear-gradient(180deg,#64a7ff,#2b6cb8);box-shadow:0 5px 0 #1b4a85" id="btn-settings"><span class="bic">⚙</span>НАСТРОЙКИ</button>
+    <button class="skin-btn" id="btn-skin">🛍</button>
+  </div>
+
+  <!-- ПРАВЫЙ СТОЛБИК -->
+  <div class="side-r">
+    <div class="team-card">Код команды: <b id="team-code">RR7K3M</b><button class="quit" id="btn-quit-team">ВЫЙТИ</button></div>
+    <div class="rank-lamp" id="rank-lamp">10</div>
+  </div>
+
+  <!-- НИЗ -->
+  <div class="bottom-row">
+    <div class="event-card">
+      <div class="ev-ic">💀</div>
+      <div class="ev-info">
+        <div class="ev-time">Обновление через: <b id="ev-timer">2 ч 28 мин</b> ℹ️</div>
+        <div class="ev-title">ШТОРМ-ВЫЖИВАНИЕ</div>
+        <div class="ev-sub">Поставь рекорд сезона!</div>
+      </div>
+      <div class="flame-badge">🔥</div>
     </div>
+    <button class="play-btn" id="btn-play">ИГРАТЬ</button>
   </div>
 </div>
 
@@ -185,136 +264,187 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
   <div class="battle-top">
     <button class="back-btn" id="btn-leave">✕</button>
     <div class="b-timer" id="b-timer">1:15</div>
-    <div class="cur">🏆 <b id="b-trophies">0</b></div>
+    <div class="tcard">🏆 <b id="b-trophies">0</b></div>
   </div>
   <canvas id="battle-canvas"></canvas>
   <div class="hp-pill" id="hp-pill">100 / 100</div>
   <div class="b-hud">
-    <div style="width:120px;height:120px;position:relative" id="joy-zone">
-      <div id="joy-base" style="position:absolute;inset:0;border-radius:50%;background:#ffffff18;border:3px solid #ffffff30"></div>
-      <div id="joy-knob" style="position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:linear-gradient(180deg,#64a7ff,#2b6cb8);border:3px solid #1b4a85"></div>
-    </div>
-    <button id="btn-attack" style="width:92px;height:92px;border-radius:50%;background:radial-gradient(ellipse at 50% 25%,#ffe98a,#e08a1e);border:5px solid #8a5a10;box-shadow:0 6px 0 #8a5a10;font:18px 'Lilita One';color:#4a2c05">🔥</button>
+    <div id="joy-zone"><div id="joy-base"></div><div id="joy-knob"></div></div>
+    <button id="btn-attack">🔥</button>
   </div>
 </div>
 
 <!-- РЕЗУЛЬТАТ -->
 <div class="modal hidden" id="modal-result"><div class="modal-card">
-  <div class="trophy-fly" id="r-emoji">🏆</div>
-  <h2 id="r-title">ПОБЕДА!</h2>
-  <p id="r-desc"></p>
+  <div style="font:46px 'Lilita One';color:var(--gold)" id="r-emoji">🏆</div>
+  <h2 id="r-title">ПОБЕДА!</h2><p id="r-desc"></p>
   <div class="modal-reward" id="r-reward"></div>
   <button class="btn-y" style="width:100%" id="r-ok">ПРОДОЛЖИТЬ</button>
 </div></div>
 
 <!-- КАПЛЯ -->
 <div class="modal hidden" id="modal-drop"><div class="modal-card">
-  <h2>ЗВЁЗДНАЯ КАПЛЯ</h2>
-  <div id="drop-box">⭐</div>
+  <h2>ЗВЁЗДНАЯ КАПЛЯ</h2><div id="drop-box">⭐</div>
   <div class="modal-reward" id="drop-reward">Нажми на каплю!</div>
   <button class="btn-y" style="width:100%" id="drop-ok" disabled>ЗАБРАТЬ</button>
 </div></div>
 
 <div id="toast"></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const S={name:'Боец',coins:150,gems:10,pp:20,trophies:0,xp:0,power:1,wins:0,battles:0,road:[],drops:1,quest:{day:'',fights:0,wins:0,shop:0},qClaim:[]};
-function save(){try{localStorage.setItem('rr_save',JSON.stringify(S))}catch(e){}}
+const firebaseConfig={apiKey:"AIzaSyDcSFZG6WCU28ajq6HLf7jyC4VmhVd_Q3c",authDomain:"rumble-revolution.firebaseapp.com",projectId:"rumble-revolution",storageBucket:"rumble-revolution.firebasestorage.app",messagingSenderId:"741505705436",appId:"1:741505705436:web:5884bf2bc8ab28f65edb19"};
+let auth=null,db=null,cloudOn=false,cloudSaveTimer=null;
+let S={name:'Боец',coins:150,gems:10,pp:20,trophies:0,xp:0,power:1,wins:0,battles:0,road:[],drops:1,quest:{day:'',fights:0,wins:0,shop:0},qClaim:[]};
+function save(){try{localStorage.setItem('rr_save',JSON.stringify(S))}catch(e){}cloudQueue()}
 function load(){try{const d=JSON.parse(localStorage.getItem('rr_save')||'{}');Object.assign(S,d)}catch(e){}}
 load();
+function cloudQueue(){ // не чаще раза в 5 секунд
+ if(!cloudOn)return;
+ clearTimeout(cloudSaveTimer);
+ cloudSaveTimer=setTimeout(async()=>{
+  try{await db.collection('players').doc(auth.currentUser.uid).set(S,{merge:true})}catch(e){}
+ },5000);
+}
+try{if(window.firebase){firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore()}}catch(e){}
 const PP=[0,20,30,50,80,130,200,300,430,640],CO=[0,20,35,75,140,290,480,800,1250,1875];
-const FIGHTERS=[{name:'NEX',icon:'🦸',rarity:'ЭПИЧЕСКИЙ',desc:'Первый страж арены',img:'nex.png'},{name:'ВОЛНА',icon:'🌊',rarity:'РЕДКИЙ',desc:'Скоро в игре',img:''},{name:'ГРОМ',icon:'⚡',rarity:'СВЕРХРЕДКИЙ',desc:'Скоро в игре',img:''},{name:'ФАНТОМ',icon:'👻',rarity:'ЛЕГЕНДАРНЫЙ',desc:'Скоро в игре',img:''}];
-const SHOP=[{icon:'🎁',tag:'БЕСПЛАТНО',name:'СУНДУК ДНЯ',desc:'Монеты и капля',act:'daily'},{icon:'🪙',name:'МЕШОК МОНЕТ',desc:'500 монет',coins:500,price:20,cur:'gems',act:'buy'},{icon:'⚡',name:'ОЧКИ СИЛЫ',desc:'50 очков силы',pp:50,price:30,cur:'gems',act:'buy'},{icon:'⭐',name:'ЗВЁЗДНАЯ КАПЛЯ',desc:'Случайная награда',price:15,cur:'gems',act:'dropbuy'}];
+const FIGHTERS=[{name:'NEX',icon:'🦸',rarity:'ЭПИЧЕСКИЙ',desc:'Первый страж арены',img:'nex.png'},{name:'ВОЛНА',icon:'🌊',rarity:'РЕДКИЙ'},{name:'ГРОМ',icon:'⚡',rarity:'СВЕРХРЕДКИЙ'},{name:'ФАНТОМ',icon:'👻',rarity:'ЛЕГЕНДАРНЫЙ'}];
+const SHOP=[{icon:'🎁',tag:'БЕСПЛАТНО',name:'СУНДУК ДНЯ',desc:'Монеты и капля',act:'daily'},{icon:'🪙',name:'МЕШОК МОНЕТ',desc:'500 монет',coins:500,price:20,act:'buy'},{icon:'⚡',name:'ОЧКИ СИЛЫ',desc:'50 очков силы',pp:50,price:30,act:'buy'},{icon:'⭐',name:'ЗВЁЗДНАЯ КАПЛЯ',desc:'Случайная награда',price:15,act:'dropbuy'}];
 const ROAD=[{t:10,c:100,g:0,p:0},{t:25,c:200,g:3,p:0},{t:50,c:300,g:0,p:50},{t:100,c:0,g:10,p:0},{t:150,c:1000,g:0,p:100},{t:250,c:2000,g:20,p:0}];
-const screens=['screen-load','screen-name','screen-menu','screen-page','screen-battle'];
+const screens=['screen-load','screen-auth','screen-menu','screen-page','screen-battle'];
 function show(id){screens.forEach(s=>$(s).classList.toggle('hidden',s!==id))}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2200)}
 function vib(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 function beep(f,d,type){try{window.AC=window.AC||new (window.AudioContext||window.webkitAudioContext)();const c=window.AC,o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type=type||'sine';g.gain.value=.06;o.connect(g);g.connect(c.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.stop(c.currentTime+d)}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function questCheck(){const d=new Date().toISOString().slice(0,10);if(S.quest.day!==d)S.quest={day:d,fights:0,wins:0,shop:0};if(!Array.isArray(S.qClaim))S.qClaim=[]}
-function qAdd(k){questCheck();const max=Math.max(2,k==='fights'?3:k==='shop'?1:2);if(S.quest[k]<max)S.quest[k]++}
+function qAdd(k){questCheck();const max=k==='fights'?3:k==='shop'?1:2;if(S.quest[k]<max)S.quest[k]++}
 function qDone(){questCheck();let n=0;if(S.quest.wins>=2)n++;if(S.quest.fights>=3)n++;if(S.quest.shop>=1)n++;return n}
 function lvl(){return Math.floor(S.xp/100)+1}
 function updateHUD(){
  $('hud-name').textContent=S.name;$('hud-trophies').textContent=S.trophies;
  $('hud-coins').textContent=S.coins;$('hud-gems').textContent=S.gems;
- $('drop-cnt').textContent=S.drops>0?'×'+S.drops:'';
- $('hero-look').textContent=FIGHTERS[0].img&&document.querySelector('img')?'':'🦸';
- const f=document.querySelector('.brawler-look img');
- if(!f&&!$('hero-look').querySelector('.fallback-emoji')){$('hero-look').textContent='🦸'}
- $('hero-rarity').textContent=FIGHTERS[0].rarity;$('hero-name').textContent=FIGHTERS[0].name;
- const b=$('quest-badge');if(b)b.textContent=3-qDone();
+ $('hud-toks').textContent=S.trophies;
+ $('hud-bp').textContent=Math.min(30,1+Math.floor(S.trophies/10));
+ const xpIn=S.xp%100;
+ $('hud-xp').style.width=xpIn+'%';
+ $('xp-lvl-text').textContent='XP '+xpIn+' / 100';$('xp-bar2').style.width=xpIn+'%';
+ $('trophy-frac').textContent=S.trophies+' / 500';
+ $('br-count').textContent=FIGHTERS.length;
+ const q=qDone();$('q-badge').textContent=q+'/3';$('q-badge-bar').style.width=(q/3*100)+'%';
+ $('hero-nick').textContent=S.name;
+ $('rank-lamp').textContent=Math.min(31,1+Math.floor(S.trophies/10));
+ $('hero-look').firstChild&&($('hero-look').childNodes[0].nodeValue='🦸');
+ if($('hero-look').querySelector('img')===null&&!$('hero-look').dataset.fallback){
+  $('hero-look').dataset.fallback='1';
+  const im=document.createElement('img');im.src='nex.png';
+  im.onerror=()=>im.remove();
+  im.onload=()=>{$('hero-look').classList.remove('emoji');$('hero-look').prepend(im)};
+  $('hero-look').prepend(im)
+ }
 }
-function openPage(name){
- questCheck();
- const T={shop:'МАГАЗИН',brawlers:'БОЙЦЫ',quests:'ЗАДАНИЯ',profile:'ПРОФИЛЬ',road:'ТРОФЕЙНАЯ ДОРОГА',news:'НОВОСТИ'}[name]||'';
- $('page-title').textContent=T;
- $('page-body').innerHTML=(PAGES[name]||PAGES.shop)();
- show('screen-page');updateHUD()
+/* ВХОД ОДИН РАЗ */
+function afterAuth(u,isNew){
+ cloudOn=true;
+ db.collection('players').doc(u.uid).get().then(snap=>{
+  if(snap.exists){
+   const d=snap.data();
+   if(S.name==='Боец'&&d.name)Object.assign(S,d);
+   show('screen-menu');updateHUD();
+  }else{
+   db.collection('players').doc(u.uid).set(S,{merge:true}).catch(()=>{});
+   show('screen-name2')||askName()
+  }
+ }).catch(()=>{show('screen-menu');updateHUD()})
 }
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.open)));
-document.querySelectorAll('[data-drop]').forEach(b=>b.addEventListener('click',openDrop));
-$('btn-back').onclick=()=>{show('screen-menu');updateHUD()};
-$('btn-settings').onclick=()=>toast('Настройки — скоро!');
-$('btn-play').onclick=()=>{startBattle();beep(700,.15,'square')};
+function askName(){openPage('profile');toast('Заполни профиль — имя и всё остальное')}
+if(auth){
+ auth.onAuthStateChanged(u=>{
+  if(!u){ // не входим автоматически впервые: показываем экран только если нет сохранённого профиля
+   if(localStorage.getItem('rr_save')&&S.name!=='Боец'){show('screen-menu');updateHUD()}
+   else show('screen-auth');
+   return
+  }
+  afterAuth(u)
+ })
+}else{show('screen-auth')}
+$('btn-glogin').onclick=()=>{
+ if(!auth){toast('Firebase недоступен — играем без входа');guestGo();return}
+ $('btn-glogin').disabled=true;
+ auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>toast('Ошибка входа: '+e.code)).finally(()=>$('btn-glogin').disabled=false)
+};
+function guestGo(){show('screen-menu');updateHUD()}
+$('btn-guest').onclick=guestGo;
+/* НИК ЧЕРЕЗ ПУЗЫРЬ */
+$('hero-nick').addEventListener('keydown',e=>{
+ if(e.key==='Enter'){e.preventDefault();$('hero-nick').blur()}
+});
+$('hero-nick').addEventListener('blur',()=>{
+ const n=$('hero-nick').textContent.trim();
+ if(n.length<2){$('hero-nick').textContent=S.name;toast('Ник от 2 символов');return}
+ S.name=n;save();updateHUD();toast('Имя обновлено: '+n)
+});
+/* СТРАНИЦЫ */
 const PAGES={
- shop:()=>{
-  let h='<div class="grid">';
-  SHOP.forEach((it,i)=>{
-   h+='<div class="deal">'+(it.tag?'<span class="tag">'+it.tag+'</span>':'')+'<div class="art">'+it.icon+'</div><h3 style="font:17px \'Lilita One\';margin:6px 0">'+esc(it.name)+'</h3><p style="font-size:11px;color:#bcd6ff;font-weight:700;margin:0 0 8px">'+esc(it.desc)+'</p>';
-   if(it.act==='daily')h+='<button class="btn-y" onclick="actShop('+i+')">ЗАБРАТЬ БЕСПЛАТНО</button>';
-   else h+='<button class="btn-g" onclick="actShop('+i+')">'+it.price+' 💎</button>';
-   h+='</div>'
-  });
-  return h+'</div>'
- },
+ shop:()=>{let h='<div class="grid">';SHOP.forEach((it,i)=>{
+  h+='<div class="bs-card">'+(it.tag?'<span class="tag">'+it.tag+'</span>':'')+'<div class="art">'+it.icon+'</div><h3>'+esc(it.name)+'</h3><p>'+esc(it.desc)+'</p>'
+  +(it.act==='daily'?'<button class="btn-y" onclick="actShop('+i+')">ЗАБРАТЬ БЕСПЛАТНО</button>':'<button class="btn-g" onclick="actShop('+i+')">'+it.price+' 💎</button>')+'</div>'});
+  return h+'</div>'},
  brawlers:()=>{
   const f=FIGHTERS[0],maxed=S.power>=11;
   const needPP=maxed?0:PP[S.power],needC=maxed?0:CO[S.power];
   const can=!maxed&&S.pp>=needPP&&S.coins>=needC;
-  let h='<div class="bs-card" style="margin-bottom:12px"><div class="art" style="height:120px;font-size:80px">'+f.icon+'</div><h3 style="font:24px \'Lilita One\'">'+f.name+'</h3><div class="price-row"><span class="tag" style="position:static">'+f.rarity+'</span></div><p>'+esc(f.desc)+'</p>'
+  let h='<div class="bs-card" style="margin-bottom:12px"><div class="art" style="height:130px;font-size:86px">'+f.icon+'</div><h3 style="font:26px \'Lilita One\'">'+f.name+'</h3><div style="margin:4px 0"><span class="tag" style="position:static">'+f.rarity+'</span></div><p>'+esc(f.desc)+'</p>'
   +'<div class="q-bar" style="margin:8px 0"><i style="width:'+Math.min(100,S.pp/(maxed?1:needPP)*100)+'%"></i></div>'
   +(maxed?'<button class="btn-y" disabled style="width:100%">МАКС. УРОВЕНЬ</button>'
   :'<button class="btn-y" style="width:100%" '+(can?'onclick="upgrade()"':'disabled')+'>УРОВЕНЬ '+(S.power+1)+' • '+needPP+'⚡ + '+needC+'🪙</button>')
   +'</div><div class="grid">';
   for(let i=1;i<FIGHTERS.length;i++){const x=FIGHTERS[i];h+='<div class="bs-card"><div class="art">🔒</div><h3>'+x.name+'</h3><p>'+x.rarity+'</p><button class="btn-d" disabled>ОТКРЫТЬ</button></div>'}
-  return h+'</div>'
- },
+  return h+'</div>'},
  quests:()=>{
   const list=[['⚔️','ПОБЕДИ 2 РАЗА',S.quest.wins,2,{c:150},0],['🎮','СЫГРАЙ 3 БОЯ',S.quest.fights,3,{c:100},1],['⭐','ОТКРОЙ КАПЛЮ',S.quest.shop,1,{g:2},2]];
   let h='';
   list.forEach(q=>{
    const done=q[2]>=q[3],claimed=S.qClaim.includes(q[5]);
-   h+='<div class="q-card"><div class="ic">'+q[0]+'</div><div style="flex:1"><b>'+q[1]+'</b><small>'+Math.min(q[2],q[3])+' / '+q[3]+' — '+Object.entries(q[4]).map(([k,v])=>v+(k==='c'?'🪙':k==='g'?'💎':'⚡')).join(' + ')+'</small><div class="q-bar"><i style="width:'+Math.min(100,q[2]/q[3]*100)+'%"></i></div></div>'
-   +(done&&!claimed?'<button class="btn-y" onclick="claimQ('+q[5]+')">ЗАБРАТЬ</button>':claimed?'<span style="font-size:24px">✅</span>':'<span style="font-size:22px">🔒</span>')+'</div>'
-  });
-  return h
- },
- road:()=>{
-  let h='';
-  ROAD.forEach((m,i)=>{
-   const got=S.trophies>=m.t,cl=S.road.includes(m.t);
-   const rew=[m.c?m.c+'🪙':'',m.g?m.g+'💎':'',m.p?m.p+'⚡':''].filter(Boolean).join(' + ');
-   h+='<div class="q-card" style="opacity:'+(got?1:.55)+'"><div class="ic">'+(cl?'✅':got?'🎁':'🔒')+'</div><div style="flex:1"><b>'+m.t+' ТРОФЕЕВ</b><small>'+rew+'</small></div>'+(got&&!cl?'<button class="btn-y" onclick="claimR('+i+')">ЗАБРАТЬ</button>':'')+'</div>'
-  });
-  return h
- },
+   h+='<div class="q-card"><div class="ic">'+q[0]+'</div><div style="flex:1"><b>'+q[1]+'</b><small>'+Math.min(q[2],q[3])+' / '+q[3]+' — '+Object.entries(q[4]).map(([k,v])=>v+(k==='c'?'🪙':'💎')).join(' + ')+'</small><div class="q-bar"><i style="width:'+Math.min(100,q[2]/q[3]*100)+'%"></i></div></div>'
+   +(done&&!claimed?'<button class="btn-y" onclick="claimQ('+q[5]+')">ЗАБРАТЬ</button>':claimed?'<span style="font-size:24px">✅</span>':'<span style="font-size:22px">🔒</span>')+'</div>'});
+  return h},
+ road:()=>{let h='';ROAD.forEach((m,i)=>{
+  const got=S.trophies>=m.t,cl=S.road.includes(m.t);
+  const rew=[m.c?m.c+'🪙':'',m.g?m.g+'💎':'',m.p?m.p+'⚡':''].filter(Boolean).join(' + ');
+  h+='<div class="q-card" style="opacity:'+(got?1:.55)+'"><div class="ic">'+(cl?'✅':got?'🎁':'🔒')+'</div><div style="flex:1"><b>'+m.t+' ТРОФЕЕВ</b><small>'+rew+'</small></div>'+(got&&!cl?'<button class="btn-y" onclick="claimR('+i+')">ЗАБРАТЬ</button>':'')+'</div>'});
+  return h},
  profile:()=>{
-  return '<div class="bs-card" style="text-align:left;margin-bottom:12px;display:flex;gap:14px;align-items:center"><div class="p-avatar" style="width:64px;height:64px;font-size:32px">🦸</div><div><h3 style="font:22px \'Lilita One\';margin:0">'+esc(S.name)+'</h3><p style="margin:4px 0 0">Уровень '+lvl()+' • '+S.wins+' побед из '+S.battles+' боёв</p></div></div>'
+  return '<div class="bs-card" style="text-align:left;margin-bottom:12px;display:flex;gap:14px;align-items:center"><div class="pp-avatar" style="width:64px;height:64px;font-size:32px">🦸</div><div><h3 style="font:22px \'Lilita One\';margin:0">'+esc(S.name)+'</h3><p style="margin:4px 0 0">Уровень '+lvl()+' • '+S.wins+' побед из '+S.battles+' боёв</p>'+(cloudOn?'<p style="color:#5ecb63;margin:2px 0 0">☁ Прогресс в облаке</p>':'<p style="color:#9a8cc0;margin:2px 0 0">Гостевой режим</p>')+'</div></div>'
   +'<div class="stat-grid">'
   +'<div class="stat-bs"><strong>'+S.trophies+'</strong><span>ТРОФЕИ</span></div>'
   +'<div class="stat-bs"><strong>'+lvl()+'</strong><span>УРОВЕНЬ</span></div>'
   +'<div class="stat-bs"><strong>'+S.coins+'</strong><span>МОНЕТЫ</span></div>'
   +'<div class="stat-bs"><strong>'+S.gems+'</strong><span>КРИСТАЛЛЫ</span></div>'
   +'<div class="stat-bs"><strong>'+S.pp+'</strong><span>ОЧКИ СИЛЫ</span></div>'
-  +'<div class="stat-bs"><strong>'+S.wins+'</strong><span>ПОБЕДЫ</span></div>'
-  +'</div>'
- },
- news:()=>'<div class="bs-card"><div class="art">🎉</div><h3>СЕЗОН 1: ПУТЬ ЧЕМПИОНА</h3><p>Собирай трофеи, открывай дорогу и стань легендой арены!</p></div><div class="bs-card" style="margin-top:10px"><div class="art">🆕</div><h3>ЧТО ДАЛЬШЕ</h3><p>Новые бойцы, режимы и ивенты — каждую неделю.</p></div>'
+  +'<div class="stat-bs"><strong>'+S.wins+'</strong><span>ПОБЕДЫ</span></div></div>'},
+ news:()=>'<div class="bs-card"><div class="art">🎉</div><h3>СЕЗОН 1: ПУТЬ ЧЕМПИОНА</h3><p>Собирай трофеи, открывай дорогу и стань легендой арены!</p></div><div class="bs-card" style="margin-top:10px"><div class="art">🎮</div><h3>КАК ИГРАТЬ НА ПК</h3><p>WASD или стрелки — движение. Мышь — прицел, клик — выстрел, пробел — тоже выстрел.</p></div>'
 };
+function openPage(name){
+ questCheck();
+ $('page-title').textContent={shop:'МАГАЗИН',brawlers:'БОЙЦЫ',quests:'КВЕСТЫ',profile:'ПРОФИЛЬ',road:'КОНКУРС ТРОФЕЕВ',news:'ИНФО'}[name]||'';
+ $('page-body').innerHTML=(PAGES[name]||PAGES.shop)();
+ show('screen-page');updateHUD()
+}
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.open)));
+$('btn-back').onclick=()=>{show('screen-menu');updateHUD()};
+$('btn-menu2').onclick=()=>openPage('profile');
+$('btn-skin').onclick=()=>openPage('brawlers');
+$('btn-quit-team').onclick=()=>{$('team-code').textContent='RR'+Math.floor(1000+Math.random()*9000)};
+$('btn-play').onclick=()=>{startBattle();beep(700,.15,'square')};
+/* ТАЙМЕР СОБЫТИЯ */
+let evMin=148;
+setInterval(()=>{if(document.hidden)return;evMin=Math.max(0,evMin-1);
+ $('ev-timer').textContent=Math.floor(evMin/60)+' ч '+(evMin%60)+' мин'},60000);
 function actShop(i){
  const it=SHOP[i];
  if(it.act==='daily'){
@@ -358,6 +488,7 @@ function openDrop(){
  $('drop-reward').textContent='Нажми на каплю!';$('drop-ok').disabled=true;
  $('drop-box').style.display='';$('modal-drop').classList.remove('hidden');$('modal-drop')._open=1
 }
+document.querySelectorAll('[data-drop]').forEach(b=>b.addEventListener('click',openDrop));
 $('drop-box').onclick=()=>{
  if(!$('modal-drop')._open)return;$('modal-drop')._open=0;
  S.drops--;const r=Math.random();let txt;
@@ -373,7 +504,7 @@ $('drop-ok').onclick=()=>{$('modal-drop').classList.add('hidden');toast('Отл�
 
 /* ===== БОЙ ===== */
 const nexImg=new Image();nexImg.src='nex.png';
-let B=null,raf=0,clock=0;
+let B=null,raf=0,clock=0,mouseAim=false;
 const cv=$('battle-canvas'),ctx=cv.getContext('2d');
 const AW=1000,AH=620;
 function sizeCv(){
@@ -386,7 +517,7 @@ function startBattle(){
  const pw=S.power;
  B={over:false,t:75,sc:1,ox:0,oy:0,move:{on:0,dx:0,dy:0},aim:null,keys:{},
   p:{x:500,y:540,hp:90+30*pw,mhp:90+30*pw,dmg:24+4*pw,spd:3.6,r:24,cd:0,cubes:0,ang:-Math.PI/2,flash:0},
-  bots:[],boxes:[],bushes:[],shots:[],cubes:[],parts:[],hitFx:[]};
+  bots:[],boxes:[],bushes:[],shots:[],cubes:[],hitFx:[]};
  for(let i=0;i<3;i++)B.bots.push({x:120+i*140,y:70+(i%2)*60,hp:100,mhp:100,spd:2.3,r:22,cd:1+i*.5,ang:0,flash:0,name:['БОТ-ГРОМ','БОТ-ЗУБ','БОТ-ТЕНЬ'][i]});
  for(let i=0;i<7;i++)B.boxes.push({x:90+Math.random()*820,y:100+Math.random()*380,hp:30,ang:Math.random()*6});
  for(let i=0;i<6;i++)B.bushes.push({x:Math.random()*820+30,y:Math.random()*440+30,w:170,h:110});
@@ -415,8 +546,6 @@ function step(){
  p.y=Math.max(p.r,Math.min(AH-p.r,p.y+my*p.spd));
  if(mx||my)p.ang=Math.atan2(my,mx);
  p.cd-=.016;if(p.flash>0)p.flash-=.1;
- // прицельная кнопка: потянул — прицел, отпустил — выстрел
- if(B.aim&&!B.aim.shot){const d=Math.hypot(B.aim.dx,B.aim.dy);if(d>18)p.ang=Math.atan2(B.aim.dy,B.aim.dx)}
  for(const b of B.bots){
   if(b.hp<=0)continue;
   b.cd-=.016;if(b.flash>0)b.flash-=.1;
@@ -425,7 +554,6 @@ function step(){
    b.ang=Math.atan2(p.y-b.y,p.x-b.x);
    if(d>170){b.x+=Math.cos(b.ang)*b.spd;b.y+=Math.sin(b.ang)*b.spd}
    else if(d<110){b.x-=Math.cos(b.ang)*b.spd*.5;b.y-=Math.sin(b.ang)*b.spd*.5}
-   // боты обходят друг друга
    for(const o of B.bots){if(o===b||o.hp<=0)continue;const od=Math.hypot(o.x-b.x,o.y-b.y);if(od<50&&od>0){b.x+=(b.x-o.x)/od*.8;b.y+=(b.y-o.y)/od*.8}}
    if(d<360&&b.cd<=0){
     B.shots.push({x:b.x+Math.cos(b.ang)*b.r,y:b.y+Math.sin(b.ang)*b.r,vx:Math.cos(b.ang)*7.5,vy:Math.sin(b.ang)*7.5,dmg:11,own:'b'});
@@ -451,25 +579,20 @@ function step(){
  if(p.hp<=0)endBattle(false);
  else if(B.bots.every(b=>b.hp<=0))endBattle(true)
 }
+function rr2(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function draw(){
  if(!B)return;
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
  ctx.setTransform(B.sc,0,0,B.sc,B.ox,B.oy);
- // поле травы клетками
  for(let x=0;x<AW;x+=62.5)for(let y=0;y<AH;y+=62){ctx.fillStyle=((x/62.5+y/62)%2<1)?'#4a8f3c':'#438335';ctx.fillRect(x,y,62.5,62)}
- // кусты
  for(const b of B.bushes){ctx.fillStyle='#2c6e2a';ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,b.w/2,b.h/2,0,0,7);ctx.fill();
   ctx.fillStyle='#3a8a34';for(let k=0;k<4;k++){ctx.beginPath();ctx.arc(b.x+30+k*36,b.y+b.h/2+(k%2?12:-8),26,0,7);ctx.fill()}}
- // ящики
  for(const bx of B.boxes){ctx.save();ctx.translate(bx.x,bx.y);ctx.rotate(bx.ang*.2);
   ctx.fillStyle='#8a5a2a';ctx.fillRect(-20,-20,40,40);ctx.strokeStyle='#c98a3d';ctx.lineWidth=3;ctx.strokeRect(-20,-20,40,40);
   ctx.strokeStyle='#6b3f18';ctx.beginPath();ctx.moveTo(-20,-20);ctx.lineTo(20,20);ctx.stroke();ctx.restore()}
- // кубы
  for(const c of B.cubes){const t=performance.now()*.004;ctx.fillStyle='#ffd23e';ctx.save();ctx.translate(c.x,c.y+Math.sin(t)*3);ctx.fillRect(-9,-9,18,18);ctx.fillStyle='#fff';ctx.fillRect(-3,-3,6,6);ctx.restore()}
- // снаряды
  for(const s of B.shots){ctx.fillStyle=s.own==='p'?'#ffe16b':'#ff7b8e';ctx.beginPath();ctx.arc(s.x,s.y,7,0,7);ctx.fill();
   ctx.fillStyle='#ffffffaa';ctx.beginPath();ctx.arc(s.x,s.y,3,0,7);ctx.fill()}
- // боты
  for(const b of B.bots){
   if(b.hp<=0)continue;
   ctx.save();ctx.globalAlpha=inBush(b)?.55:1;
@@ -477,30 +600,23 @@ function draw(){
   ctx.fillStyle='#0d1834';ctx.beginPath();ctx.arc(b.x-7,b.y-4,3.5,0,7);ctx.arc(b.x+7,b.y-4,3.5,0,7);ctx.fill();
   ctx.fillStyle='#fff';ctx.font='900 9px Nunito';ctx.textAlign='center';ctx.fillText(b.name,b.x,b.y-b.r-16);
   ctx.restore();
-  // хп
   ctx.fillStyle='#00000090';ctx.fillRect(b.x-26,b.y-b.r-11,52,6);
   ctx.fillStyle='#ff5a6e';ctx.fillRect(b.x-26,b.y-b.r-11,52*Math.max(0,b.hp/b.mhp),6)
  }
- // игрок
  const p=B.p;
  ctx.save();ctx.globalAlpha=inBush(p)?.55:1;
  if(nexImg.complete&&nexImg.naturalWidth){ctx.drawImage(nexImg,p.x-p.r-4,p.y-p.r-6,(p.r+4)*2,(p.r+4)*2+6)}
  else{ctx.fillStyle=p.flash>0?'#fff':'#7439dc';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();
   ctx.fillStyle='#0d1834';ctx.beginPath();ctx.arc(p.x-7,p.y-4,3.5,0,7);ctx.arc(p.x+7,p.y-4,3.5,0,7);ctx.fill()}
- // прицел
  ctx.strokeStyle='#ffd23e88';ctx.lineWidth=3;ctx.setLineDash([8,8]);
  ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+Math.cos(p.ang)*90,p.y+Math.sin(p.ang)*90);ctx.stroke();ctx.setLineDash([]);
  ctx.restore();
  ctx.fillStyle='#00000090';ctx.fillRect(p.x-26,p.y-p.r-14,52,6);
  ctx.fillStyle='#5ecb63';ctx.fillRect(p.x-26,p.y-p.r-14,52*Math.max(0,p.hp/p.mhp),6);
- // эффекты попаданий
  for(let i=B.hitFx.length-1;i>=0;i--){const f=B.hitFx[i];f.t-=.02;
   if(f.t<=0){B.hitFx.splice(i,1);continue}
-  ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.globalAlpha=f.t*3;ctx.beginPath();ctx.arc(f.x,f.y,(0.3-f.t)*90,0,7);ctx.stroke();ctx.globalAlpha=1}
- // джойстик отрисовка
- if(B.move.on){const j=$('joy-knob');
-  const d=Math.min(45,Math.hypot(B.move.dx,B.move.dy));
-  const a=Math.atan2(B.move.dy,B.move.dx);
+  ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.globalAlpha=f.t*3;ctx.beginPath();ctx.arc(f.x,f.y,(0.3-f.t)*90,0,7);ctx.stroke();ctx.globalAlpha=1}
+ if(B.move.on){const j=$('joy-knob');const d=Math.min(45,Math.hypot(B.move.dx,B.move.dy));const a=Math.atan2(B.move.dy,B.move.dx);
   j.style.left=(35+Math.cos(a)*d)+'px';j.style.top=(35+Math.sin(a)*d)+'px'}
  else{$('joy-knob').style.left='35px';$('joy-knob').style.top='35px'}
  $('hp-pill').textContent=Math.max(0,Math.round(p.hp))+' / '+p.mhp+(p.cubes?' ⚡'+p.cubes:'')
@@ -523,29 +639,26 @@ function endBattle(win){
 }
 $('r-ok').onclick=()=>{$('modal-result').classList.add('hidden');show('screen-menu');updateHUD()};
 $('btn-leave').onclick=()=>{if(B){B.over=true;clearInterval(clock);cancelAnimationFrame(raf);B=null}show('screen-menu');updateHUD()};
-// джойстик движения
+/* джойстик (телефон) */
 const jz=$('joy-zone');
 jz.addEventListener('pointerdown',e=>{if(!B)return;B.move.on=1;jz.setPointerCapture(e.pointerId);mv(e)});
 jz.addEventListener('pointermove',e=>{if(B&&B.move.on)mv(e)});
 jz.addEventListener('pointerup',()=>{if(B)B.move.on=0});
 jz.addEventListener('pointercancel',()=>{if(B)B.move.on=0});
 function mv(e){if(!B)return;const r=jz.getBoundingClientRect();B.move.dx=e.clientX-(r.left+r.width/2);B.move.dy=e.clientY-(r.top+r.height/2)}
-// кнопка атаки: тап — выстрел по автоприцелу, потянуть — ручной прицел
-const atk=$('btn-attack');
-atk.addEventListener('pointerdown',e=>{if(!B)return;atk.setPointerCapture(e.pointerId);B.aim={ox:e.clientX,oy:e.clientY,dx:0,dy:0,shot:0}});
-atk.addEventListener('pointermove',e=>{if(B&&B.aim){B.aim.dx=e.clientX-B.aim.ox;B.aim.dy=e.clientY-B.aim.oy}});
-atk.addEventListener('pointerup',()=>{
- if(!B||!B.aim)return;
- const d=Math.hypot(B.aim.dx,B.aim.dy);
- if(d>18){B.aim.shot=1;shootP()}else{
-  let tg=null,best=430;
-  for(const b of B.bots){if(b.hp<=0)continue;const dd=Math.hypot(b.x-B.p.x,b.y-B.p.y);if(dd<best){best=dd;tg=b}}
-  if(tg)B.p.ang=Math.atan2(tg.y-B.p.y,tg.x-B.p.x);
-  shootP()
- }
- B.aim=null
+/* ПК: мышь — прицел, клик — выстрел */
+cv.addEventListener('mousemove',e=>{
+ if(!B)return;const r=cv.getBoundingClientRect();
+ const wx=(e.clientX-r.left)/r.width*AW,wy=(e.clientY-r.top)/r.height*AH;
+ B.p.ang=Math.atan2(wy-B.p.y,wx-B.p.x)
 });
-// клавиатура
+cv.addEventListener('mousedown',()=>{if(B)shootP()});
+const atk=$('btn-attack');
+atk.addEventListener('pointerdown',e=>{if(!B)return;atk.setPointerCapture(e.pointerId);B.aim={ox:e.clientX,oy:e.clientY,dx:0,dy:0}});
+atk.addEventListener('pointermove',e=>{if(B&&B.aim){B.aim.dx=e.clientX-B.aim.ox;B.aim.dy=e.clientY-B.aim.oy;
+ const d=Math.hypot(B.aim.dx,B.aim.dy);if(d>18)B.p.ang=Math.atan2(B.aim.dy,B.aim.dx)}});
+atk.addEventListener('pointerup',()=>{if(B)shootP();B.aim=null});
+/* клавиатура ПК */
 addEventListener('keydown',e=>{if(!B)return;
  if(e.code==='KeyA'||e.code==='ArrowLeft')B.keys.a=1;
  if(e.code==='KeyD'||e.code==='ArrowRight')B.keys.d=1;
@@ -559,22 +672,18 @@ addEventListener('keyup',e=>{if(!B)return;
  if(e.code==='KeyS'||e.code==='ArrowDown')B.keys.s=0});
 
 /* ===== СТАРТ ===== */
-const tips=['КАК В БРАВЛ СТАРС','СОБИРАЙ КУБЫ СИЛЫ','ПРЯЧЬСЯ В КУСТАХ','ОТКРЫВАЙ КАПЛИ','СТАНЬ ЛЕГЕНДОЙ'];
+const tips=['СОБИРАЙ КУБЫ СИЛЫ','ПРЯЧЬСЯ В КУСТАХ','ОТКРЫВАЙ КАПЛИ','СТАНЬ ЛЕГЕНДОЙ'];
 let prog=0;
 $('load-tip').textContent='СОВЕТ: '+tips[Math.floor(Math.random()*tips.length)];
 const li=setInterval(()=>{
  prog=Math.min(100,prog+4);$('load-fill').style.width=prog+'%';
  if(prog>=100){
   clearInterval(li);
-  if(!S.name||S.name==='Боец'){show('screen-name')}
-  else{show('screen-menu');updateHUD()}
+  if(!auth){if(S.name==='Боец')show('screen-auth');else show('screen-menu');updateHUD()}
+  else if(auth.currentUser){afterAuth(auth.currentUser)}
+  else show('screen-auth')
  }
 },50);
-$('btn-name').onclick=()=>{
- const n=$('nickname').value.trim();
- if(n.length<2){toast('Ник от 2 символов');return}
- S.name=n;save();show('screen-menu');updateHUD();toast('Добро пожаловать, '+n+'!')
-};
 updateHUD();
 </script>
 </body>
