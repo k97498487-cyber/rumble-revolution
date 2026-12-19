@@ -5,20 +5,18 @@
 <meta name="theme-color" content="#0f0a1e"><title>RUMBLE REVOLUTION</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#ffc23e;--dgold:#c98a10;--txt:#fff;--dark:#170f30}
+:root{--gold:#ffc23e;--dgold:#c98a10;--txt:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0f0a1e;color:#fff;font-family:Nunito,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
 button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
 .hidden{display:none!important}
 .screen{position:absolute;inset:0;display:flex;flex-direction:column}
-/* ===== ЗАГРУЗКА ===== */
 #screen-load{background:linear-gradient(180deg,#2b1a52,#120a28 70%);align-items:center;justify-content:center;text-align:center}
 .logo-big{font:clamp(36px,8vw,68px) 'Lilita One';line-height:.95;text-shadow:0 5px 0 #1c1140,0 10px 30px #000a;transform:rotate(-2deg)}
 .logo-big span{color:var(--gold)}
 .load-track{width:min(320px,70vw);height:14px;margin:24px auto 0;background:#00000055;border:3px solid #ffffff2e;border-radius:12px;overflow:hidden}
 .load-fill{height:100%;width:0;background:linear-gradient(90deg,#7ec9ff,var(--gold));transition:width .1s}
 .load-tip{margin-top:12px;font-size:11px;font-weight:800;color:#b9a8e0;letter-spacing:.08em}
-/* ===== ВХОД ===== */
 #screen-auth{background:radial-gradient(ellipse at 50% 30%,#4a1d4f,#1c0f33 65%,#0f0a1e);align-items:center;justify-content:center;padding:20px;text-align:center}
 .auth-card{width:min(400px,100%);background:linear-gradient(180deg,#33205c,#1c1233);border:4px solid #0f0a1e;border-radius:22px;padding:26px;box-shadow:0 10px 0 #0f0a1e,0 24px 60px #000a}
 .auth-card h1{font:28px 'Lilita One';margin:10px 0 6px}
@@ -26,10 +24,8 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
 .g-btn{width:100%;background:#fff;color:#3c4043;border-radius:12px;padding:13px;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 0 #b8b8b8}
 .g-btn img{width:20px;height:20px}
 .skip{background:transparent;border:0;color:#9a8cc0;font-size:12px;font-weight:800;margin-top:12px;text-decoration:underline}
-/* ===== ШАПКА ===== */
 .topbar{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px;z-index:8}
 .tcard{background:#00000066;border:2px solid #ffffff26;border-radius:10px;display:flex;align-items:center;gap:6px;padding:4px 10px;font-weight:900;font-size:14px;box-shadow:0 3px 0 #0006}
-.tcard img.ticon{width:22px;height:22px}
 .player-plate{background:linear-gradient(180deg,#3a2c66,#241845);border:3px solid #12091f;border-radius:14px;display:flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;box-shadow:0 4px 0 #0f0a1e;cursor:pointer}
 .pp-avatar{width:46px;height:46px;border-radius:10px;background:linear-gradient(145deg,#ffcf5a,#e08a1e);border:2px solid #8a5a10;display:grid;place-items:center;font-size:24px}
 .pp-col{display:flex;flex-direction:column;line-height:1.15}
@@ -43,7 +39,6 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
 .plus-chip{width:22px;height:22px;border-radius:7px;background:linear-gradient(180deg,#5ecb63,#2e9c46);border:2px solid #1d6b2e;display:grid;place-items:center;font-size:14px;color:#fff;font-weight:900;padding:0}
 .burger{width:46px;height:46px;border-radius:12px;background:#00000055;border:2px solid #ffffff26;font-size:22px}
 .spacer{flex:1}
-/* ===== МЕНЮ-ФОН ===== */
 #screen-menu{overflow:hidden}
 .menu-bg{position:absolute;inset:0;z-index:0;background:
  radial-gradient(circle at 50% 62%,#ffb44d22 0,transparent 34%),
@@ -51,7 +46,6 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
  linear-gradient(180deg,#4a0f22 0%,#5c1226 34%,#3a0c1e 60%,#1a0716 100%)}
 .city{position:absolute;bottom:0;left:0;right:0;height:46%;z-index:1;pointer-events:none}
 .moon{position:absolute;left:50%;top:34%;transform:translateX(-50%);width:min(46vh,340px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd98a,#ff9a3c 55%,transparent 72%);filter:blur(2px);opacity:.85;z-index:1;pointer-events:none}
-/* левый столбик */
 .side-l{position:absolute;left:10px;top:76px;bottom:96px;display:flex;flex-direction:column;gap:9px;z-index:5}
 .tab{width:104px;border-radius:13px;border:3px solid #12091f;box-shadow:0 4px 0 #0f0a1e;display:flex;align-items:center;gap:8px;padding:8px 10px;font:13px 'Lilita One';text-align:left;position:relative}
 .tab .tic{font-size:24px}
@@ -62,14 +56,12 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
 .tab.purple{background:linear-gradient(180deg,#b06fff,#6b2fc9)}
 .tab .new{position:absolute;top:-8px;right:-8px;background:#ff4d5e;border:2px solid #fff;border-radius:8px;font:900 9px Nunito;padding:1px 5px}
 .tab .cnt{position:absolute;top:-9px;right:-9px;background:#ffd23e;color:#4a2c05;border:2px solid #fff;border-radius:9px;font:900 10px Nunito;padding:1px 6px}
-.tab .bar{width:54px}
 .xp-card{margin-top:auto;width:128px;background:#1c1233e8;border:3px solid #12091f;border-radius:13px;padding:7px 10px;box-shadow:0 4px 0 #0f0a1e;display:flex;align-items:center;gap:8px;font:900 11px Nunito}
 .xp-card .xp-ic{width:34px;height:34px;border-radius:9px;background:linear-gradient(145deg,#7ec9ff,#2b6cb8);display:grid;place-items:center;font-size:16px;border:2px solid #123}
 .xp-track{height:8px;background:#00000077;border-radius:6px;margin-top:4px;overflow:hidden}
 .xp-track i{display:block;height:100%;background:linear-gradient(90deg,#7ec9ff,#ffd23e)}
 .quests-card{width:128px;background:#1c1233e8;border:3px solid #12091f;border-radius:13px;padding:9px 10px;box-shadow:0 4px 0 #0f0a1e;display:flex;align-items:center;gap:8px;font:900 12px Nunito;cursor:pointer}
 .quests-card .qic{width:34px;height:34px;border-radius:9px;background:linear-gradient(145deg,#ffe16b,#e08a1e);display:grid;place-items:center;font-size:17px;border:2px solid #8a5a10}
-/* центр — боец */
 .center-stage{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12vh;pointer-events:none}
 .brawler-look{height:min(56%,400px);animation:bob 2.8s ease-in-out infinite;pointer-events:auto;position:relative}
 .brawler-look img{height:100%;filter:drop-shadow(0 20px 24px #000c)}
@@ -78,13 +70,11 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
 .name-bubble{position:absolute;left:110%;top:6%;background:#fff;color:#221;border-radius:12px;padding:5px 12px;font:900 12px Nunito;white-space:nowrap;box-shadow:0 4px 10px #0006;pointer-events:auto}
 .name-bubble:after{content:"";position:absolute;left:-8px;top:60%;border:8px solid transparent;border-right-color:#fff}
 .skin-btn{position:absolute;bottom:0;right:24%;width:52px;height:52px;border-radius:12px;background:#fff2e0;color:#5a4632;font-size:24px;box-shadow:0 4px 0 #c9b090;pointer-events:auto}
-/* правый столбик */
 .side-r{position:absolute;right:10px;top:76px;display:flex;flex-direction:column;gap:9px;align-items:flex-end;z-index:5}
 .team-card{background:#00000066;border:2px solid #ffffff26;border-radius:10px;padding:6px 12px;text-align:right;font:900 11px Nunito}
 .team-card b{color:var(--gold);letter-spacing:.06em}
 .team-card .quit{margin-top:4px;background:linear-gradient(180deg,#ff5a4d,#c02a1e);border:2px solid #7a1408;border-radius:8px;padding:3px 12px;font:900 11px Nunito;color:#fff}
 .rank-lamp{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe98a,#e08a1e 60%,#8a5a10);border:4px solid #12091f;display:grid;place-items:center;font:22px 'Lilita One';color:#4a2c05;box-shadow:0 5px 0 #0f0a1e}
-/* низ: событие + играть */
 .bottom-row{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:flex-end;justify-content:flex-end;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 .event-card{background:#1c1233ee;border:3px solid #12091f;border-radius:16px;display:flex;align-items:center;gap:12px;padding:10px 14px;box-shadow:0 5px 0 #0f0a1e;max-width:52vw}
 .ev-ic{width:56px;height:56px;border-radius:12px;background:linear-gradient(145deg,#8d55ff,#5424aa);display:grid;place-items:center;font-size:28px;border:2px solid #c9b0ff66}
@@ -95,7 +85,6 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
 .flame-badge{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb84d,#e05a1e 60%,#8a2a0a);border:3px solid #12091f;display:grid;place-items:center;font:15px 'Lilita One';color:#fff}
 .play-btn{background:radial-gradient(ellipse at 50% 25%,#ffe98a,#ffc23e 55%,#e08a1e);border:4px solid #8a5a10;box-shadow:0 7px 0 #8a5a10,0 14px 34px #000a;border-radius:18px;padding:16px 46px;font:clamp(24px,4.5vw,34px) 'Lilita One';color:#4a2c05;text-shadow:0 2px 0 #ffffff88;transition:transform .1s}
 .play-btn:active{transform:translateY(4px)}
-/* ===== СТРАНИЦА ===== */
 #screen-page{background:linear-gradient(180deg,#2a1440,#160c2b)}
 .page-head{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px;background:#00000055;border-bottom:3px solid #0f0a1e}
 .page-head h1{font:24px 'Lilita One';margin:0;flex:1}
@@ -120,11 +109,11 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
 .stat-bs{background:linear-gradient(180deg,#33205c,#1c1233);border:3px solid #0f0a1e;border-radius:14px;padding:12px;text-align:center;box-shadow:0 4px 0 #0f0a1e}
 .stat-bs strong{display:block;font:26px 'Lilita One';color:var(--gold)}
 .stat-bs span{font-size:10px;font-weight:900;color:#c9bce0;letter-spacing:.08em}
-/* ===== БОЙ ===== */
 #screen-battle{background:#0c1428}
-.battle-top{flex:none;height:50px;display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#0e1c3f;border-bottom:3px solid #0a142e;z-index:5}
+.battle-top{flex:none;height:50px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:#0e1c3f;border-bottom:3px solid #0a142e;z-index:5}
 .b-timer{font:24px 'Lilita One';color:var(--gold)}
-#battle-canvas{flex:1;width:100%;min-height:0;touch-action:none;display:block}
+.b-alive{font:900 12px Nunito;color:#9fb8e8}
+#battle-canvas{flex:1;width:100%;min-height:0;touch-action:none;display:block;cursor:crosshair}
 .b-hud{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 18px;z-index:6;pointer-events:none}
 .b-hud>*{pointer-events:auto}
 .hp-pill{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#0d1834cc;border:2px solid #2b4a8f;border-radius:10px;padding:4px 14px;font-size:11px;font-weight:900;z-index:5}
@@ -132,7 +121,6 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
 #joy-base{position:absolute;inset:0;border-radius:50%;background:#ffffff14;border:3px solid #ffffff2e}
 #joy-knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:linear-gradient(180deg,#64a7ff,#2b6cb8);border:3px solid #1b4a85}
 #btn-attack{width:92px;height:92px;border-radius:50%;background:radial-gradient(ellipse at 50% 25%,#ffe98a,#e08a1e);border:5px solid #8a5a10;box-shadow:0 6px 0 #8a5a10;font:18px 'Lilita One';color:#4a2c05}
-/* модалки */
 .modal{position:absolute;inset:0;z-index:40;background:#05091acc;display:grid;place-items:center;padding:20px}
 .modal-card{width:min(380px,100%);background:linear-gradient(180deg,#33205c,#1c1233);border:4px solid #0f0a1e;border-radius:22px;padding:24px;text-align:center;box-shadow:0 10px 0 #0f0a1e,0 24px 60px #000a}
 .modal-card h2{font:26px 'Lilita One';margin:8px 0}
@@ -152,7 +140,6 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
 </head>
 <body>
 
-<!-- ЗАГРУЗКА -->
 <div class="screen" id="screen-load">
   <div>
     <div class="logo-big">RUMBLE<br><span>REVOLUTION</span></div>
@@ -161,7 +148,6 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
   </div>
 </div>
 
-<!-- ВХОД (один раз) -->
 <div class="screen hidden" id="screen-auth">
   <div class="auth-card">
     <div style="font-size:60px">⚔️</div>
@@ -172,7 +158,6 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
   </div>
 </div>
 
-<!-- МЕНЮ -->
 <div class="screen hidden" id="screen-menu">
   <div class="menu-bg"></div><div class="moon"></div>
   <svg class="city" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -196,7 +181,6 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
     </g>
   </svg>
 
-  <!-- ШАПКА -->
   <div class="topbar">
     <div class="player-plate" data-open="profile">
       <div class="pp-avatar">🦸</div>
@@ -214,7 +198,6 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
     <button class="burger" id="btn-menu2">☰</button>
   </div>
 
-  <!-- ЛЕВЫЙ СТОЛБИК -->
   <div class="side-l">
     <button class="tab red" data-open="shop"><span class="new">NEW</span><span class="tic">🏪</span><span>МАГАЗИН<small>OFFERS</small></span></button>
     <button class="tab blue" data-open="brawlers"><span class="cnt" id="br-count">4</span><span class="tic">🃏</span><span>БОЙЦЫ<small>BRAWLERS</small></span></button>
@@ -224,28 +207,25 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
     <button class="quests-card" data-open="quests"><div class="qic">📋</div><div style="flex:1;text-align:left">КВЕСТЫ<div class="xp-track" style="margin-top:3px"><i id="q-badge-bar" style="width:0%"></i></div></div><span id="q-badge" style="font-size:16px">0/3</span></button>
   </div>
 
-  <!-- ЦЕНТР -->
   <div class="center-stage">
     <div class="brawler-look emoji" id="hero-look">🦸
-      <div class="name-bubble" id="hero-nick" contenteditable="false">Боец</div>
+      <div class="name-bubble" id="hero-nick">Боец</div>
     </div>
     <button class="skin-btn" id="btn-skin">🛍</button>
   </div>
 
-  <!-- ПРАВЫЙ СТОЛБИК -->
   <div class="side-r">
     <div class="team-card">Код команды: <b id="team-code">RR7K3M</b><button class="quit" id="btn-quit-team">ВЫЙТИ</button></div>
     <div class="rank-lamp" id="rank-lamp">10</div>
   </div>
 
-  <!-- НИЗ -->
   <div class="bottom-row">
     <div class="event-card">
       <div class="ev-ic">💀</div>
       <div class="ev-info">
         <div class="ev-time">Обновление через: <b id="ev-timer">2 ч 28 мин</b> ℹ️</div>
-        <div class="ev-title">ШТОРМ-ВЫЖИВАНИЕ</div>
-        <div class="ev-sub">Поставь рекорд сезона!</div>
+        <div class="ev-title">ОДИНОЧНОЕ СРАЖЕНИЕ</div>
+        <div class="ev-sub">10 бойцов • каждый сам за себя</div>
       </div>
       <div class="flame-badge">🔥</div>
     </div>
@@ -253,17 +233,16 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
   </div>
 </div>
 
-<!-- СТРАНИЦА -->
 <div class="screen hidden" id="screen-page">
   <div class="page-head"><button class="back-btn" id="btn-back">← Назад</button><h1 id="page-title">Заголовок</h1></div>
   <div class="page-body" id="page-body"></div>
 </div>
 
-<!-- БОЙ -->
 <div class="screen hidden" id="screen-battle">
   <div class="battle-top">
     <button class="back-btn" id="btn-leave">✕</button>
-    <div class="b-timer" id="b-timer">1:15</div>
+    <div class="b-timer" id="b-timer">1:30</div>
+    <div class="b-alive">ЖИВЫХ: <b id="b-alive-n" style="color:#ffd23e">10</b></div>
     <div class="tcard">🏆 <b id="b-trophies">0</b></div>
   </div>
   <canvas id="battle-canvas"></canvas>
@@ -274,7 +253,6 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
   </div>
 </div>
 
-<!-- РЕЗУЛЬТАТ -->
 <div class="modal hidden" id="modal-result"><div class="modal-card">
   <div style="font:46px 'Lilita One';color:var(--gold)" id="r-emoji">🏆</div>
   <h2 id="r-title">ПОБЕДА!</h2><p id="r-desc"></p>
@@ -282,7 +260,6 @@ button{font:inherit;border:0;cursor:pointer;color:#fff;font-weight:900}
   <button class="btn-y" style="width:100%" id="r-ok">ПРОДОЛЖИТЬ</button>
 </div></div>
 
-<!-- КАПЛЯ -->
 <div class="modal hidden" id="modal-drop"><div class="modal-card">
   <h2>ЗВЁЗДНАЯ КАПЛЯ</h2><div id="drop-box">⭐</div>
   <div class="modal-reward" id="drop-reward">Нажми на каплю!</div>
@@ -303,12 +280,10 @@ let S={name:'Боец',coins:150,gems:10,pp:20,trophies:0,xp:0,power:1,wins:0,ba
 function save(){try{localStorage.setItem('rr_save',JSON.stringify(S))}catch(e){}cloudQueue()}
 function load(){try{const d=JSON.parse(localStorage.getItem('rr_save')||'{}');Object.assign(S,d)}catch(e){}}
 load();
-function cloudQueue(){ // не чаще раза в 5 секунд
+function cloudQueue(){
  if(!cloudOn)return;
  clearTimeout(cloudSaveTimer);
- cloudSaveTimer=setTimeout(async()=>{
-  try{await db.collection('players').doc(auth.currentUser.uid).set(S,{merge:true})}catch(e){}
- },5000);
+ cloudSaveTimer=setTimeout(async()=>{try{await db.collection('players').doc(auth.currentUser.uid).set(S,{merge:true})}catch(e){}},5000);
 }
 try{if(window.firebase){firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore()}}catch(e){}
 const PP=[0,20,30,50,80,130,200,300,430,640],CO=[0,20,35,75,140,290,480,800,1250,1875];
@@ -338,37 +313,18 @@ function updateHUD(){
  const q=qDone();$('q-badge').textContent=q+'/3';$('q-badge-bar').style.width=(q/3*100)+'%';
  $('hero-nick').textContent=S.name;
  $('rank-lamp').textContent=Math.min(31,1+Math.floor(S.trophies/10));
- $('hero-look').firstChild&&($('hero-look').childNodes[0].nodeValue='🦸');
- if($('hero-look').querySelector('img')===null&&!$('hero-look').dataset.fallback){
-  $('hero-look').dataset.fallback='1';
-  const im=document.createElement('img');im.src='nex.png';
-  im.onerror=()=>im.remove();
-  im.onload=()=>{$('hero-look').classList.remove('emoji');$('hero-look').prepend(im)};
-  $('hero-look').prepend(im)
- }
 }
-/* ВХОД ОДИН РАЗ */
-function afterAuth(u,isNew){
+function afterAuth(u){
  cloudOn=true;
  db.collection('players').doc(u.uid).get().then(snap=>{
-  if(snap.exists){
-   const d=snap.data();
-   if(S.name==='Боец'&&d.name)Object.assign(S,d);
-   show('screen-menu');updateHUD();
-  }else{
-   db.collection('players').doc(u.uid).set(S,{merge:true}).catch(()=>{});
-   show('screen-name2')||askName()
-  }
+  if(snap.exists){const d=snap.data();if(S.name==='Боец'&&d.name)Object.assign(S,d);show('screen-menu');updateHUD()}
+  else{db.collection('players').doc(u.uid).set(S,{merge:true}).catch(()=>{});askName()}
  }).catch(()=>{show('screen-menu');updateHUD()})
 }
 function askName(){openPage('profile');toast('Заполни профиль — имя и всё остальное')}
 if(auth){
  auth.onAuthStateChanged(u=>{
-  if(!u){ // не входим автоматически впервые: показываем экран только если нет сохранённого профиля
-   if(localStorage.getItem('rr_save')&&S.name!=='Боец'){show('screen-menu');updateHUD()}
-   else show('screen-auth');
-   return
-  }
+  if(!u){if(localStorage.getItem('rr_save')&&S.name!=='Боец'){show('screen-menu');updateHUD()}else show('screen-auth');return}
   afterAuth(u)
  })
 }else{show('screen-auth')}
@@ -379,16 +335,12 @@ $('btn-glogin').onclick=()=>{
 };
 function guestGo(){show('screen-menu');updateHUD()}
 $('btn-guest').onclick=guestGo;
-/* НИК ЧЕРЕЗ ПУЗЫРЬ */
-$('hero-nick').addEventListener('keydown',e=>{
- if(e.key==='Enter'){e.preventDefault();$('hero-nick').blur()}
-});
+$('hero-nick').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('hero-nick').blur()}});
 $('hero-nick').addEventListener('blur',()=>{
  const n=$('hero-nick').textContent.trim();
  if(n.length<2){$('hero-nick').textContent=S.name;toast('Ник от 2 символов');return}
  S.name=n;save();updateHUD();toast('Имя обновлено: '+n)
 });
-/* СТРАНИЦЫ */
 const PAGES={
  shop:()=>{let h='<div class="grid">';SHOP.forEach((it,i)=>{
   h+='<div class="bs-card">'+(it.tag?'<span class="tag">'+it.tag+'</span>':'')+'<div class="art">'+it.icon+'</div><h3>'+esc(it.name)+'</h3><p>'+esc(it.desc)+'</p>'
@@ -427,7 +379,8 @@ const PAGES={
   +'<div class="stat-bs"><strong>'+S.gems+'</strong><span>КРИСТАЛЛЫ</span></div>'
   +'<div class="stat-bs"><strong>'+S.pp+'</strong><span>ОЧКИ СИЛЫ</span></div>'
   +'<div class="stat-bs"><strong>'+S.wins+'</strong><span>ПОБЕДЫ</span></div></div>'},
- news:()=>'<div class="bs-card"><div class="art">🎉</div><h3>СЕЗОН 1: ПУТЬ ЧЕМПИОНА</h3><p>Собирай трофеи, открывай дорогу и стань легендой арены!</p></div><div class="bs-card" style="margin-top:10px"><div class="art">🎮</div><h3>КАК ИГРАТЬ НА ПК</h3><p>WASD или стрелки — движение. Мышь — прицел, клик — выстрел, пробел — тоже выстрел.</p></div>'
+ news:()=>'<div class="bs-card"><div class="art">💀</div><h3>ОДИНОЧНОЕ СРАЖЕНИЕ</h3><p>10 бойцов, каждый сам за себя. Серые точки — точки появления. Прячься в кустах, собирай кубы силы, останься последним!</p></div>'
+ +'<div class="bs-card" style="margin-top:10px"><div class="art">🎮</div><h3>УПРАВЛЕНИЕ</h3><p>ПК: WASD — движение, мышь — прицел, ЛКМ — атака (авто по врагам рядом), пробел — тоже атака. Телефон: джойстик слева, кнопка огня справа.</p></div>'
 };
 function openPage(name){
  questCheck();
@@ -441,7 +394,6 @@ $('btn-menu2').onclick=()=>openPage('profile');
 $('btn-skin').onclick=()=>openPage('brawlers');
 $('btn-quit-team').onclick=()=>{$('team-code').textContent='RR'+Math.floor(1000+Math.random()*9000)};
 $('btn-play').onclick=()=>{startBattle();beep(700,.15,'square')};
-/* ТАЙМЕР СОБЫТИЯ */
 let evMin=148;
 setInterval(()=>{if(document.hidden)return;evMin=Math.max(0,evMin-1);
  $('ev-timer').textContent=Math.floor(evMin/60)+' ч '+(evMin%60)+' мин'},60000);
@@ -502,136 +454,350 @@ $('drop-box').onclick=()=>{
 };
 $('drop-ok').onclick=()=>{$('modal-drop').classList.add('hidden');toast('Отличная награда!')};
 
-/* ===== БОЙ ===== */
+/* ============================================================
+   БОЙ: ОДИНОЧНОЕ СРАЖЕНИЕ — тайловая карта, камера, кусты, автоатака
+   ============================================================ */
 const nexImg=new Image();nexImg.src='nex.png';
-let B=null,raf=0,clock=0,mouseAim=false;
+let B=null,raf=0,clock=0;
 const cv=$('battle-canvas'),ctx=cv.getContext('2d');
-const AW=1000,AH=620;
+const TS=64,MW=40,MH=40,WW=MW*TS,WH=MH*TS; // мир 2560x2560
+const AR=340; // радиус атаки (автоатаки)
+/* 0 песок, 1 стена, 2 вода, 3 куст */
+let MAP=null;
+function buildMap(){
+ const t=Array.from({length:MH},()=>new Array(MW).fill(0));
+ for(let x=0;x<MW;x++){t[0][x]=1;t[1][x]=1;t[MH-1][x]=1;t[MH-2][x]=1}
+ for(let y=0;y<MH;y++){t[y][0]=1;t[y][1]=1;t[y][MW-1]=1;t[y][MW-2]=1}
+ let seed=20261219;
+ const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
+ const QW=Math.floor(MW/2),QH=Math.floor(MH/2);
+ for(let i=0;i<16;i++){ // стены-кластеры в четверти
+  const w=1+Math.floor(rnd()*3),h=1+Math.floor(rnd()*3);
+  const x=3+Math.floor(rnd()*(QW-5)),y=3+Math.floor(rnd()*(QH-5));
+  for(let dx=0;dx<w;dx++)for(let dy=0;dy<h;dy++)t[y+dy][x+dx]=1;
+ }
+ for(let i=0;i<3;i++){ // вода
+  const w=2+Math.floor(rnd()*4),h=1+Math.floor(rnd()*2);
+  const x=4+Math.floor(rnd()*(QW-8)),y=4+Math.floor(rnd()*(QH-8));
+  for(let dx=0;dx<w;dx++)for(let dy=0;dy<h;dy++)t[y+dy][x+dx]=2;
+ }
+ for(let i=0;i<6;i++){ // кусты
+  const w=2+Math.floor(rnd()*4),h=2+Math.floor(rnd()*3);
+  const x=2+Math.floor(rnd()*(QW-6)),y=2+Math.floor(rnd()*(QH-6));
+  for(let dx=0;dx<w;dx++)for(let dy=0;dy<h;dy++)if(t[y+dy][x+dx]===0)t[y+dy][x+dx]=3;
+ }
+ // зеркалим — как на карте из скрина
+ for(let y=0;y<MH;y++)for(let x=0;x<QW;x++)t[y][MW-1-x]=t[y][x];
+ for(let y=0;y<QH;y++)for(let x=0;x<MW;x++)t[MH-1-y][x]=t[y][x];
+ // 10 точек спавна, вокруг расчистка
+ const spawnTiles=[[4,4],[20,4],[35,4],[4,20],[35,20],[4,35],[20,35],[35,35],[13,13],[26,26]];
+ const spawns=spawnTiles.map(([tx,ty])=>{
+  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
+   const X=tx+dx,Y=ty+dy;
+   if(X>1&&Y>1&&X<MW-2&&Y<MH-2)t[Y][X]=0;
+  }
+  return{x:tx*TS+TS/2,y:ty*TS+TS/2};
+ });
+ // ящики с кубами
+ const boxes=[];
+ let tries=0;
+ while(boxes.length<10&&tries<300){
+  tries++;
+  const tx=2+Math.floor(rnd()*(MW-4)),ty=2+Math.floor(rnd()*(MH-4));
+  if(t[ty][tx]!==0)continue;
+  const x=tx*TS+TS/2,y=ty*TS+TS/2;
+  if(spawns.some(s=>Math.hypot(s.x-x,s.y-y)<TS*2.5))continue;
+  if(boxes.some(b=>Math.hypot(b.x-x,b.y-y)<TS*2))continue;
+  boxes.push({x,y,hp:30});
+ }
+ MAP={tiles:t,spawns,boxes};
+}
+function tileAtPx(x,y){
+ const tx=Math.floor(x/TS),ty=Math.floor(y/TS);
+ if(tx<0||ty<0||tx>=MW||ty>=MH)return 1;
+ return MAP.tiles[ty][tx];
+}
+const wallAt=(x,y)=>tileAtPx(x,y)===1;
+const blockMove=(x,y)=>{const t=tileAtPx(x,y);return t===1||t===2};
+function freeCircle(x,y,r){
+ const o=[[r,0],[-r,0],[0,r],[0,-r],[r*.7,r*.7],[-r*.7,r*.7],[r*.7,-r*.7],[-r*.7,-r*.7],[0,0]];
+ for(const[ox,oy]of o)if(blockMove(x+ox,y+oy))return false;
+ return true;
+}
+function moveEnt(e,dx,dy){
+ if(freeCircle(e.x+dx,e.y,e.r))e.x+=dx;
+ if(freeCircle(e.x,e.y+dy,e.r))e.y+=dy;
+}
+const inBush=e=>tileAtPx(e.x,e.y)===3;
+function canSee(a,b){ // не видно врага в кустах дальше 170
+ const d=Math.hypot(b.x-a.x,b.y-a.y);
+ if(inBush(b)&&d>170)return false;
+ if(inBush(a)&&d>170)return false;
+ return true;
+}
 function sizeCv(){
  cv.width=cv.clientWidth*2;cv.height=cv.clientHeight*2;
- if(B){B.sc=Math.min(cv.width/AW,cv.height/AH);B.ox=(cv.width-AW*B.sc)/2;B.oy=(cv.height-AH*B.sc)/2}
 }
 addEventListener('resize',sizeCv);
+const BOTNAMES=['БОТ-ГРОМ','БОТ-ЗУБ','БОТ-ТЕНЬ','БОТ-КОБРА','БОТ-ЛЁД','БОТ-ПЫЛЬ','БОТ-РЫСЬ','БОТ-ШТОРМ','БОТ-КЛИНОК'];
 function startBattle(){
  if(B)return;
+ buildMap();
  const pw=S.power;
- B={over:false,t:75,sc:1,ox:0,oy:0,move:{on:0,dx:0,dy:0},aim:null,keys:{},
-  p:{x:500,y:540,hp:90+30*pw,mhp:90+30*pw,dmg:24+4*pw,spd:3.6,r:24,cd:0,cubes:0,ang:-Math.PI/2,flash:0},
-  bots:[],boxes:[],bushes:[],shots:[],cubes:[],hitFx:[]};
- for(let i=0;i<3;i++)B.bots.push({x:120+i*140,y:70+(i%2)*60,hp:100,mhp:100,spd:2.3,r:22,cd:1+i*.5,ang:0,flash:0,name:['БОТ-ГРОМ','БОТ-ЗУБ','БОТ-ТЕНЬ'][i]});
- for(let i=0;i<7;i++)B.boxes.push({x:90+Math.random()*820,y:100+Math.random()*380,hp:30,ang:Math.random()*6});
- for(let i=0;i<6;i++)B.bushes.push({x:Math.random()*820+30,y:Math.random()*440+30,w:170,h:110});
+ const order=[...MAP.spawns].sort(()=>Math.random()-.5);
+ B={over:false,t:90,sc:1,camX:0,camY:0,attackHeld:false,keys:{},move:{on:0,dx:0,dy:0},
+  ents:[],shots:[],cubes:[],hitFx:[],spawns:MAP.spawns,boxes:MAP.boxes.map(b=>({...b}))};
+ // игрок
+ const sp=order[0];
+ B.p={isP:true,alive:true,x:sp.x,y:sp.y,hp:90+30*pw,mhp:90+30*pw,dmg:24+4*pw,spd:3.8,r:24,cd:0,cubes:0,ang:0,flash:0,name:S.name};
+ B.ents.push(B.p);
+ // 9 ботов — по остальным спавнам
+ for(let i=0;i<9;i++){
+  const s=order[i+1];
+  B.ents.push({isP:false,alive:true,x:s.x,y:s.y,hp:100,mhp:100,spd:2.6+Math.random()*.6,r:22,cd:1+Math.random(),ang:Math.random()*6,cubes:0,flash:0,wander:Math.random()*6,wT:0,name:BOTNAMES[i]});
+ }
  show('screen-battle');sizeCv();
- $('b-timer').textContent='1:15';$('b-trophies').textContent=S.trophies;
+ $('b-timer').textContent='1:30';$('b-trophies').textContent=S.trophies;
  clock=setInterval(()=>{
   if(!B||B.over)return;B.t--;
   $('b-timer').textContent=Math.floor(B.t/60)+':'+String(B.t%60).padStart(2,'0');
-  if(B.t<=0)endBattle(false)
+  if(B.t<=0)endBattle(false,'Время вышло!')
  },1000);
- toast('Последний выживший забирает трофеи!');
+ toast('ОДИНОЧНОЕ СРАЖЕНИЕ! Остался последним — победа');
  raf=requestAnimationFrame(loop)
 }
-function inBush(e){return B.bushes.some(b=>e.x>b.x&&e.x<b.x+b.w&&e.y>b.y&&e.y<b.y+b.h)}
-function shootP(){
- const p=B.p;if(p.cd>0)return;
- B.shots.push({x:p.x+Math.cos(p.ang)*p.r,y:p.y+Math.sin(p.ang)*p.r,vx:Math.cos(p.ang)*10,vy:Math.sin(p.ang)*10,dmg:p.dmg*(1+.15*p.cubes),own:'p'});
+function shootP(tgt){
+ const p=B.p;if(p.cd>0||!p.alive)return;
+ if(tgt)p.ang=Math.atan2(tgt.y-p.y,tgt.x-p.x);
+ B.shots.push({x:p.x+Math.cos(p.ang)*p.r,y:p.y+Math.sin(p.ang)*p.r,vx:Math.cos(p.ang)*11,vy:Math.sin(p.ang)*11,dmg:p.dmg*(1+.15*p.cubes),owner:p});
  p.cd=.45;beep(620,.06,'square')
 }
+function nearestEnemy(e,range){
+ let best=null,bd=range;
+ for(const o of B.ents){
+  if(o===e||!o.alive)continue;
+  if(!canSee(e,o))continue;
+  const d=Math.hypot(o.x-e.x,o.y-e.y);
+  if(d<bd){bd=d;best=o}
+ }
+ return best;
+}
 function step(){
- const p=B.p;let mx=0,my=0;
+ const p=B.p;
+ // ---- движение игрока ----
+ let mx=0,my=0;
  if(B.move.on){const d=Math.hypot(B.move.dx,B.move.dy);if(d>10){mx=B.move.dx/d;my=B.move.dy/d}}
  if(B.keys.a)mx--;if(B.keys.d)mx++;if(B.keys.w)my--;if(B.keys.s)my++;
  const l=Math.hypot(mx,my);if(l>1){mx/=l;my/=l}
- p.x=Math.max(p.r,Math.min(AW-p.r,p.x+mx*p.spd));
- p.y=Math.max(p.r,Math.min(AH-p.r,p.y+my*p.spd));
- if(mx||my)p.ang=Math.atan2(my,mx);
+ if(p.alive){moveEnt(p,mx*p.spd,my*p.spd);if(mx||my)p.ang=Math.atan2(my,mx)}
  p.cd-=.016;if(p.flash>0)p.flash-=.1;
- for(const b of B.bots){
-  if(b.hp<=0)continue;
+ // ---- автоатака игрока ----
+ if(p.alive&&B.attackHeld&&p.cd<=0){
+  const tgt=nearestEnemy(p,AR);
+  shootP(tgt); // есть цель — авто-наведение, нет — стреляем по курсу
+ }
+ // ---- боты ----
+ for(const b of B.ents){
+  if(b.isP||!b.alive)continue;
   b.cd-=.016;if(b.flash>0)b.flash-=.1;
-  const d=Math.hypot(p.x-b.x,p.y-b.y);
-  if(!inBush(p)||d<140){
-   b.ang=Math.atan2(p.y-b.y,p.x-b.x);
-   if(d>170){b.x+=Math.cos(b.ang)*b.spd;b.y+=Math.sin(b.ang)*b.spd}
-   else if(d<110){b.x-=Math.cos(b.ang)*b.spd*.5;b.y-=Math.sin(b.ang)*b.spd*.5}
-   for(const o of B.bots){if(o===b||o.hp<=0)continue;const od=Math.hypot(o.x-b.x,o.y-b.y);if(od<50&&od>0){b.x+=(b.x-o.x)/od*.8;b.y+=(b.y-o.y)/od*.8}}
-   if(d<360&&b.cd<=0){
-    B.shots.push({x:b.x+Math.cos(b.ang)*b.r,y:b.y+Math.sin(b.ang)*b.r,vx:Math.cos(b.ang)*7.5,vy:Math.sin(b.ang)*7.5,dmg:11,own:'b'});
-    b.cd=1+Math.random()*.5
+  const tgt=nearestEnemy(b,420);
+  let dirx=0,diry=0;
+  if(tgt){
+   const d=Math.hypot(tgt.x-b.x,tgt.y-b.y);
+   b.ang=Math.atan2(tgt.y-b.y,tgt.x-b.x);
+   if(d>190){dirx=Math.cos(b.ang);diry=Math.sin(b.ang)}
+   else if(d<120){dirx=-Math.cos(b.ang);diry=-Math.sin(b.ang)}
+   else{dirx=Math.cos(b.ang+1.57)*.6;diry=Math.sin(b.ang+1.57)*.6} // стрейф
+   if(d<AR*.95&&b.cd<=0){
+    B.shots.push({x:b.x+Math.cos(b.ang)*b.r,y:b.y+Math.sin(b.ang)*b.r,vx:Math.cos(b.ang)*8.5,vy:Math.sin(b.ang)*8.5,dmg:11,owner:b});
+    b.cd=.9+Math.random()*.6
+   }
+  }else{
+   // без цели: идём к ближайшему кубу или гуляем
+   let cube=null,cd=500;
+   for(const c of B.cubes){const d=Math.hypot(c.x-b.x,c.y-b.y);if(d<cd){cd=d;cube=c}}
+   if(cube){const d=Math.max(1,cd);dirx=(cube.x-b.x)/d;diry=(cube.y-b.y)/d}
+   else{b.wT-=.016;if(b.wT<=0){b.wander=Math.random()*6.28;b.wT=1+Math.random()*2}dirx=Math.cos(b.wander)*.5;diry=Math.sin(b.wander)*.5}
+  }
+  if(dirx||diry){
+   const dl=Math.hypot(dirx,diry)||1;dirx/=dl;diry/=dl;
+   const ox=b.x,oy=b.y;
+   moveEnt(b,dirx*b.spd,diry*b.spd);
+   if(Math.abs(b.x-ox)<.01&&Math.abs(b.y-oy)<.01){ // упёрся — в сторону
+    const a=b.wander+1.57;
+    moveEnt(b,Math.cos(a)*b.spd,Math.sin(a)*b.spd);
+    b.wander=Math.random()*6.28;b.wT=1+Math.random()
    }
   }
-  b.x=Math.max(b.r,Math.min(AW-b.r,b.x));b.y=Math.max(b.r,Math.min(AH-b.r,b.y))
  }
+ // ---- снаряды ----
  for(let i=B.shots.length-1;i>=0;i--){
   const s=B.shots[i];s.x+=s.vx;s.y+=s.vy;
-  if(s.x<0||s.x>AW||s.y<0||s.y>AH){B.shots.splice(i,1);continue}
+  if(wallAt(s.x,s.y)||s.x<0||s.x>WW||s.y<0||s.y>WH){B.shots.splice(i,1);continue}
   let hit=false;
-  if(s.own==='p'){for(const b of B.bots){if(b.hp>0&&Math.hypot(b.x-s.x,b.y-s.y)<b.r+7){b.hp-=s.dmg;b.flash=1;hit=true;B.hitFx.push({x:s.x,y:s.y,t:.3});beep(320,.06,'sawtooth');break}}}
-  else if(Math.hypot(p.x-s.x,p.y-s.y)<p.r+7){p.hp-=s.dmg;p.flash=1;hit=true;vib(25);B.hitFx.push({x:s.x,y:s.y,t:.3})}
-  if(!hit)for(let j=B.boxes.length-1;j>=0;j--){const bx=B.boxes[j];
-   if(Math.hypot(bx.x-s.x,bx.y-s.y)<27){bx.hp-=s.dmg;hit=true;
+  for(const e of B.ents){
+   if(!e.alive||e===s.owner)continue;
+   if(Math.hypot(e.x-s.x,e.y-s.y)<e.r+7){
+    e.hp-=s.dmg;e.flash=1;hit=true;
+    B.hitFx.push({x:s.x,y:s.y,t:.3});
+    if(e.isP){vib(25)}else{beep(320,.06,'sawtooth')}
+    if(e.hp<=0){
+     e.alive=false;
+     // выпадают его кубы
+     for(let k=0;k<Math.min(6,e.cubes);k++)B.cubes.push({x:e.x+(Math.random()-.5)*40,y:e.y+(Math.random()-.5)*40});
+     B.hitFx.push({x:e.x,y:e.y,t:.6,big:true});
+     beep(200,.25,'sawtooth')
+    }
+    break
+   }
+  }
+  if(!hit)for(let j=B.boxes.length-1;j>=0;j--){
+   const bx=B.boxes[j];
+   if(Math.hypot(bx.x-s.x,bx.y-s.y)<26){
+    bx.hp-=s.dmg;hit=true;
     if(bx.hp<=0){B.boxes.splice(j,1);B.cubes.push({x:bx.x,y:bx.y});beep(520,.1,'triangle')}
-    break}}
+    break
+   }
+  }
   if(hit)B.shots.splice(i,1)
  }
- for(let i=B.cubes.length-1;i>=0;i--){const c=B.cubes[i];
-  if(Math.hypot(c.x-p.x,c.y-p.y)<p.r+16){p.cubes++;p.mhp+=12;p.hp+=12;B.cubes.splice(i,1);toast('⚡ КУБ СИЛЫ! Урон +15%');beep(950,.12,'triangle');vib(30)}}
- if(p.hp<=0)endBattle(false);
- else if(B.bots.every(b=>b.hp<=0))endBattle(true)
+ // ---- кубы силы ----
+ for(let i=B.cubes.length-1;i>=0;i--){
+  const c=B.cubes[i];
+  for(const e of B.ents){
+   if(!e.alive)continue;
+   if(Math.hypot(c.x-e.x,c.y-e.y)<e.r+18){
+    e.cubes++;e.mhp+=12;e.hp=Math.min(e.mhp,e.hp+12);
+    if(e.isP){toast('⚡ КУБ СИЛЫ! Урон +15%');beep(950,.12,'triangle');vib(30)}
+    B.cubes.splice(i,1);break
+   }
+  }
+ }
+ // ---- камера ----
+ const vw=cv.width/B.sc,vh=cv.height/B.sc;
+ B.camX=Math.max(0,Math.min(WW-vw,p.x-vw/2));
+ B.camY=Math.max(0,Math.min(WH-vh,p.y-vh/2));
+ // ---- конец боя ----
+ const alive=B.ents.filter(e=>e.alive);
+ const an=$('b-alive-n');if(an)an.textContent=alive.length;
+ if(!p.alive)endBattle(false,'Тебя выбили! Место: '+(alive.length+1));
+ else if(alive.length===1)endBattle(true,'Ты последний выживший!');
 }
-function rr2(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function draw(){
  if(!B)return;
- ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
- ctx.setTransform(B.sc,0,0,B.sc,B.ox,B.oy);
- for(let x=0;x<AW;x+=62.5)for(let y=0;y<AH;y+=62){ctx.fillStyle=((x/62.5+y/62)%2<1)?'#4a8f3c':'#438335';ctx.fillRect(x,y,62.5,62)}
- for(const b of B.bushes){ctx.fillStyle='#2c6e2a';ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,b.w/2,b.h/2,0,0,7);ctx.fill();
-  ctx.fillStyle='#3a8a34';for(let k=0;k<4;k++){ctx.beginPath();ctx.arc(b.x+30+k*36,b.y+b.h/2+(k%2?12:-8),26,0,7);ctx.fill()}}
- for(const bx of B.boxes){ctx.save();ctx.translate(bx.x,bx.y);ctx.rotate(bx.ang*.2);
-  ctx.fillStyle='#8a5a2a';ctx.fillRect(-20,-20,40,40);ctx.strokeStyle='#c98a3d';ctx.lineWidth=3;ctx.strokeRect(-20,-20,40,40);
-  ctx.strokeStyle='#6b3f18';ctx.beginPath();ctx.moveTo(-20,-20);ctx.lineTo(20,20);ctx.stroke();ctx.restore()}
- for(const c of B.cubes){const t=performance.now()*.004;ctx.fillStyle='#ffd23e';ctx.save();ctx.translate(c.x,c.y+Math.sin(t)*3);ctx.fillRect(-9,-9,18,18);ctx.fillStyle='#fff';ctx.fillRect(-3,-3,6,6);ctx.restore()}
- for(const s of B.shots){ctx.fillStyle=s.own==='p'?'#ffe16b':'#ff7b8e';ctx.beginPath();ctx.arc(s.x,s.y,7,0,7);ctx.fill();
-  ctx.fillStyle='#ffffffaa';ctx.beginPath();ctx.arc(s.x,s.y,3,0,7);ctx.fill()}
- for(const b of B.bots){
-  if(b.hp<=0)continue;
-  ctx.save();ctx.globalAlpha=inBush(b)?.55:1;
-  ctx.fillStyle=b.flash>0?'#fff':'#d43a55';ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.fill();
-  ctx.fillStyle='#0d1834';ctx.beginPath();ctx.arc(b.x-7,b.y-4,3.5,0,7);ctx.arc(b.x+7,b.y-4,3.5,0,7);ctx.fill();
-  ctx.fillStyle='#fff';ctx.font='900 9px Nunito';ctx.textAlign='center';ctx.fillText(b.name,b.x,b.y-b.r-16);
-  ctx.restore();
-  ctx.fillStyle='#00000090';ctx.fillRect(b.x-26,b.y-b.r-11,52,6);
-  ctx.fillStyle='#ff5a6e';ctx.fillRect(b.x-26,b.y-b.r-11,52*Math.max(0,b.hp/b.mhp),6)
- }
  const p=B.p;
- ctx.save();ctx.globalAlpha=inBush(p)?.55:1;
- if(nexImg.complete&&nexImg.naturalWidth){ctx.drawImage(nexImg,p.x-p.r-4,p.y-p.r-6,(p.r+4)*2,(p.r+4)*2+6)}
- else{ctx.fillStyle=p.flash>0?'#fff':'#7439dc';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();
-  ctx.fillStyle='#0d1834';ctx.beginPath();ctx.arc(p.x-7,p.y-4,3.5,0,7);ctx.arc(p.x+7,p.y-4,3.5,0,7);ctx.fill()}
- ctx.strokeStyle='#ffd23e88';ctx.lineWidth=3;ctx.setLineDash([8,8]);
- ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+Math.cos(p.ang)*90,p.y+Math.sin(p.ang)*90);ctx.stroke();ctx.setLineDash([]);
- ctx.restore();
- ctx.fillStyle='#00000090';ctx.fillRect(p.x-26,p.y-p.r-14,52,6);
- ctx.fillStyle='#5ecb63';ctx.fillRect(p.x-26,p.y-p.r-14,52*Math.max(0,p.hp/p.mhp),6);
- for(let i=B.hitFx.length-1;i>=0;i--){const f=B.hitFx[i];f.t-=.02;
+ const vw=cv.width/B.sc,vh=cv.height/B.sc;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+ ctx.setTransform(B.sc,0,0,B.sc,-B.camX*B.sc,-B.camY*B.sc);
+ const x0=Math.max(0,Math.floor(B.camX/TS)-1),x1=Math.min(MW-1,Math.ceil((B.camX+vw)/TS)+1);
+ const y0=Math.max(0,Math.floor(B.camY/TS)-1),y1=Math.min(MH-1,Math.ceil((B.camY+vh)/TS)+1);
+ // песок клетками
+ for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){
+  const t=MAP.tiles[ty][tx];
+  if(t===0){ctx.fillStyle=((tx+ty)%2<1)?'#b5713a':'#ad6834';ctx.fillRect(tx*TS,ty*TS,TS,TS)}
+ }
+ // точки спавна
+ for(const s of MAP.spawns){
+  ctx.strokeStyle='#ffffff44';ctx.lineWidth=3;ctx.setLineDash([6,6]);
+  ctx.beginPath();ctx.arc(s.x,s.y,20,0,7);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#ffffff22';ctx.beginPath();ctx.arc(s.x,s.y,20,0,7);ctx.fill();
+ }
+ // вода
+ for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++)if(MAP.tiles[ty][tx]===2){
+  ctx.fillStyle='#3a7bd5';ctx.fillRect(tx*TS,ty*TS,TS,TS);
+  ctx.fillStyle='#5a97e8';ctx.fillRect(tx*TS+6,ty*TS+6,TS-12,TS-12);
+ }
+ // кусты (рисуем после стен, до сущностей — потом ещё раз полупрозрачно сверху)
+ const bushesCells=[];
+ for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++)if(MAP.tiles[ty][tx]===3)bushesCells.push([tx,ty]);
+ // ящики
+ for(const bx of B.boxes){
+  ctx.fillStyle='#8a5a2a';ctx.fillRect(bx.x-20,bx.y-20,40,40);
+  ctx.strokeStyle='#c98a3d';ctx.lineWidth=3;ctx.strokeRect(bx.x-20,bx.y-20,40,40);
+  ctx.strokeStyle='#6b3f18';ctx.beginPath();ctx.moveTo(bx.x-20,bx.y-20);ctx.lineTo(bx.x+20,bx.y+20);ctx.stroke();
+ }
+ // стены
+ for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++)if(MAP.tiles[ty][tx]===1){
+  const X=tx*TS,Y=ty*TS;
+  ctx.fillStyle='#d98a3c';ctx.fillRect(X,Y,TS,TS);
+  ctx.fillStyle='#f2b25e';ctx.fillRect(X,Y,TS,10);
+  ctx.strokeStyle='#8a5218';ctx.lineWidth=3;ctx.strokeRect(X+1.5,Y+1.5,TS-3,TS-3);
+ }
+ // кубы
+ for(const c of B.cubes){const t=performance.now()*.004;
+  ctx.save();ctx.translate(c.x,c.y+Math.sin(t)*3);
+  ctx.fillStyle='#ffd23e';ctx.fillRect(-9,-9,18,18);
+  ctx.fillStyle='#fff';ctx.fillRect(-3,-3,6,6);ctx.restore()}
+ // снаряды
+ for(const s of B.shots){
+  ctx.fillStyle=s.owner===p?'#ffe16b':'#ff7b8e';
+  ctx.beginPath();ctx.arc(s.x,s.y,7,0,7);ctx.fill();
+  ctx.fillStyle='#ffffffaa';ctx.beginPath();ctx.arc(s.x,s.y,3,0,7);ctx.fill();
+ }
+ // сущности
+ for(const e of B.ents){
+  if(!e.alive)continue;
+  const hidden=!e.isP&&!canSee(p,e); // бот в кустах далеко — вообще не видно
+  if(hidden)continue;
+  ctx.save();ctx.globalAlpha=(inBush(e)&&!e.isP)?.6:inBush(e)&&e.isP?.75:1;
+  if(e.isP&&nexImg.complete&&nexImg.naturalWidth){
+   ctx.drawImage(nexImg,e.x-e.r-4,e.y-e.r-6,(e.r+4)*2,(e.r+4)*2+6);
+  }else{
+   ctx.fillStyle=e.flash>0?'#fff':(e.isP?'#7439dc':'#d43a55');
+   ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,7);ctx.fill();
+   ctx.fillStyle='#0d1834';ctx.beginPath();ctx.arc(e.x-7,e.y-4,3.5,0,7);ctx.arc(e.x+7,e.y-4,3.5,0,7);ctx.fill();
+  }
+  if(e.isP){ // прицел игрока
+   ctx.strokeStyle='#ffd23e88';ctx.lineWidth=3;ctx.setLineDash([8,8]);
+   ctx.beginPath();ctx.moveTo(e.x,e.y);
+   ctx.lineTo(e.x+Math.cos(e.ang)*Math.min(AR,90),e.y+Math.sin(e.ang)*Math.min(AR,90));
+   ctx.stroke();ctx.setLineDash([]);
+  }
+  ctx.restore();
+  ctx.fillStyle='#00000090';ctx.fillRect(e.x-26,e.y-e.r-14,52,6);
+  ctx.fillStyle=e.isP?'#5ecb63':'#ff5a6e';
+  ctx.fillRect(e.x-26,e.y-e.r-14,52*Math.max(0,e.hp/e.mhp),6);
+  ctx.fillStyle='#fff';ctx.font='900 10px Nunito';ctx.textAlign='center';
+  ctx.fillText(e.name,e.x,e.y-e.r-18);
+  if(e.cubes){ctx.fillStyle='#ffd23e';ctx.font='900 10px Nunito';ctx.fillText('⚡'+e.cubes,e.x+30,e.y-e.r-18)}
+ }
+ // кусты сверху — скрывают стоящих в них
+ for(const[tx,ty]of bushesCells){
+  ctx.fillStyle='#3f8f3acc';
+  ctx.beginPath();ctx.arc(tx*TS+TS*.3,ty*TS+TS*.4,26,0,7);ctx.fill();
+  ctx.beginPath();ctx.arc(tx*TS+TS*.7,ty*TS+TS*.6,26,0,7);ctx.fill();
+  ctx.fillStyle='#4fa84a';
+  ctx.beginPath();ctx.arc(tx*TS+TS*.5,ty*TS+TS*.5,22,0,7);ctx.fill();
+ }
+ // эффекты попаданий
+ for(let i=B.hitFx.length-1;i>=0;i--){
+  const f=B.hitFx[i];f.t-=.02;
   if(f.t<=0){B.hitFx.splice(i,1);continue}
-  ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.globalAlpha=f.t*3;ctx.beginPath();ctx.arc(f.x,f.y,(0.3-f.t)*90,0,7);ctx.stroke();ctx.globalAlpha=1}
- if(B.move.on){const j=$('joy-knob');const d=Math.min(45,Math.hypot(B.move.dx,B.move.dy));const a=Math.atan2(B.move.dy,B.move.dx);
-  j.style.left=(35+Math.cos(a)*d)+'px';j.style.top=(35+Math.sin(a)*d)+'px'}
- else{$('joy-knob').style.left='35px';$('joy-knob').style.top='35px'}
+  ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.globalAlpha=Math.min(1,f.t*3);
+  ctx.beginPath();ctx.arc(f.x,f.y,(0.6-f.t)*(f.big?160:90),0,7);ctx.stroke();ctx.globalAlpha=1
+ }
+ // мини-джойстик
+ if(B.move.on){
+  const j=$('joy-knob');const d=Math.min(45,Math.hypot(B.move.dx,B.move.dy));const a=Math.atan2(B.move.dy,B.move.dx);
+  j.style.left=(35+Math.cos(a)*d)+'px';j.style.top=(35+Math.sin(a)*d)+'px';
+ }else{$('joy-knob').style.left='35px';$('joy-knob').style.top='35px'}
  $('hp-pill').textContent=Math.max(0,Math.round(p.hp))+' / '+p.mhp+(p.cubes?' ⚡'+p.cubes:'')
 }
-function loop(){if(!B)return;step();draw();raf=requestAnimationFrame(loop)}
-function endBattle(win){
+function loop(){
+ if(!B)return;
+ step();draw();
+ raf=requestAnimationFrame(loop)
+}
+function endBattle(win,msg){
  if(!B||B.over)return;B.over=true;
  clearInterval(clock);cancelAnimationFrame(raf);
  B=null;
  questCheck();qAdd('fights');S.battles++;
  if(win){S.trophies+=8;S.coins+=30;S.pp+=3;S.xp+=40;S.wins++;S.drops++;qAdd('wins');
-  $('r-emoji').textContent='🏆';$('r-title').textContent='ПОБЕДА!';$('r-desc').textContent='Ты последний выживший на арене!';
+  $('r-emoji').textContent='🏆';$('r-title').textContent='ПОБЕДА!';$('r-desc').textContent=msg||'Одиночное сражение покорилось тебе!';
   $('r-reward').textContent='+8 🏆  +30 🪙  +3 ⚡  +1 ⭐'}
  else{S.trophies=Math.max(0,S.trophies-3);S.coins+=10;S.xp+=15;
-  $('r-emoji').textContent='💀';$('r-title').textContent='ПОРАЖЕНИЕ';$('r-desc').textContent='Не сдавайся, чемпион!';
+  $('r-emoji').textContent='💀';$('r-title').textContent='ПОРАЖЕНИЕ';$('r-desc').textContent=msg||'Не сдавайся, чемпион!';
   $('r-reward').textContent='−3 🏆  +10 🪙'}
  updateHUD();save();
  $('modal-result').classList.remove('hidden');
@@ -646,33 +812,35 @@ jz.addEventListener('pointermove',e=>{if(B&&B.move.on)mv(e)});
 jz.addEventListener('pointerup',()=>{if(B)B.move.on=0});
 jz.addEventListener('pointercancel',()=>{if(B)B.move.on=0});
 function mv(e){if(!B)return;const r=jz.getBoundingClientRect();B.move.dx=e.clientX-(r.left+r.width/2);B.move.dy=e.clientY-(r.top+r.height/2)}
-/* ПК: мышь — прицел, клик — выстрел */
+/* ПК: ЛКМ — атака (зажал — автоатака), мышь — прицел */
 cv.addEventListener('mousemove',e=>{
- if(!B)return;const r=cv.getBoundingClientRect();
- const wx=(e.clientX-r.left)/r.width*AW,wy=(e.clientY-r.top)/r.height*AH;
+ if(!B||!B.p.alive)return;
+ const r=cv.getBoundingClientRect();
+ const wx=B.camX+(e.clientX-r.left)/r.width*(cv.width/B.sc);
+ const wy=B.camY+(e.clientY-r.top)/r.height*(cv.height/B.sc);
  B.p.ang=Math.atan2(wy-B.p.y,wx-B.p.x)
 });
-cv.addEventListener('mousedown',()=>{if(B)shootP()});
+cv.addEventListener('mousedown',e=>{if(e.button===0&&B){e.preventDefault();B.attackHeld=true}});
+addEventListener('mouseup',()=>{if(B)B.attackHeld=false});
 const atk=$('btn-attack');
-atk.addEventListener('pointerdown',e=>{if(!B)return;atk.setPointerCapture(e.pointerId);B.aim={ox:e.clientX,oy:e.clientY,dx:0,dy:0}});
-atk.addEventListener('pointermove',e=>{if(B&&B.aim){B.aim.dx=e.clientX-B.aim.ox;B.aim.dy=e.clientY-B.aim.oy;
- const d=Math.hypot(B.aim.dx,B.aim.dy);if(d>18)B.p.ang=Math.atan2(B.aim.dy,B.aim.dx)}});
-atk.addEventListener('pointerup',()=>{if(B)shootP();B.aim=null});
-/* клавиатура ПК */
+atk.addEventListener('pointerdown',e=>{if(!B)return;e.preventDefault();atk.setPointerCapture(e.pointerId);B.attackHeld=true},{passive:false});
+atk.addEventListener('pointerup',()=>{if(B)B.attackHeld=false});
+atk.addEventListener('pointercancel',()=>{if(B)B.attackHeld=false});
 addEventListener('keydown',e=>{if(!B)return;
  if(e.code==='KeyA'||e.code==='ArrowLeft')B.keys.a=1;
  if(e.code==='KeyD'||e.code==='ArrowRight')B.keys.d=1;
  if(e.code==='KeyW'||e.code==='ArrowUp')B.keys.w=1;
  if(e.code==='KeyS'||e.code==='ArrowDown')B.keys.s=1;
- if(e.code==='Space'){e.preventDefault();shootP()}});
+ if(e.code==='Space'){e.preventDefault();B.attackHeld=true}});
 addEventListener('keyup',e=>{if(!B)return;
  if(e.code==='KeyA'||e.code==='ArrowLeft')B.keys.a=0;
  if(e.code==='KeyD'||e.code==='ArrowRight')B.keys.d=0;
  if(e.code==='KeyW'||e.code==='ArrowUp')B.keys.w=0;
- if(e.code==='KeyS'||e.code==='ArrowDown')B.keys.s=0});
+ if(e.code==='KeyS'||e.code==='ArrowDown')B.keys.s=0;
+ if(e.code==='Space')B.attackHeld=false});
 
 /* ===== СТАРТ ===== */
-const tips=['СОБИРАЙ КУБЫ СИЛЫ','ПРЯЧЬСЯ В КУСТАХ','ОТКРЫВАЙ КАПЛИ','СТАНЬ ЛЕГЕНДОЙ'];
+const tips=['ПРЯЧЬСЯ В КУСТАХ','СОБИРАЙ КУБЫ СИЛЫ','ВОДА НЕ ПУСКАЕТ — ОБХОДИ','10 БОЙЦОВ, ВЫЖИВЕТ ОДИН'];
 let prog=0;
 $('load-tip').textContent='СОВЕТ: '+tips[Math.floor(Math.random()*tips.length)];
 const li=setInterval(()=>{
@@ -680,7 +848,7 @@ const li=setInterval(()=>{
  if(prog>=100){
   clearInterval(li);
   if(!auth){if(S.name==='Боец')show('screen-auth');else show('screen-menu');updateHUD()}
-  else if(auth.currentUser){afterAuth(auth.currentUser)}
+  else if(auth.currentUser)afterAuth(auth.currentUser);
   else show('screen-auth')
  }
 },50);
